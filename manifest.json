@@ -1,7 +1,7 @@
 {
   "name": "The Chronicles",
   "short_name": "Chronicles",
-  "description": "An interactive world history timeline from Ādam AS to the present — 8 world regions and a thematic band, 25 sub-categories, every entry sourced. By Chaudhry Muhammad Rayyan Shahid.",
+  "description": "An interactive world history timeline from Ādam AS to the present — 800 sourced entries across 8 world regions and a thematic band, 25 sub-categories. By Chaudhry Muhammad Rayyan Shahid.",
   "id": "/",
   "start_url": "./",
   "scope": "./",

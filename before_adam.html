@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <script>/* Old GitHub Pages address: send visitors to the same page on thechronicles.live and stop this copy loading */if(/\.github\.io$/.test(location.hostname)){location.replace('https://thechronicles.live'+location.pathname.replace(/^\/THE-CHRONICLE/,'')+location.search+location.hash);document.write('<plaintext style="display:none">');}</script>
 <link rel="canonical" href="https://thechronicles.live/before_adam">
+<meta name="copyright" content="© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.">
+<link rel="license" href="https://thechronicles.live/LICENSE">
 <meta property="og:url" content="https://thechronicles.live/before_adam">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Before Adam AS — THE CHRONICLES &times; Polyhistors Institute</title>
@@ -93,16 +95,16 @@ a{color:inherit}
 
 /* ─── LIVING SKY ────────────────────────────────────────── */
 #sky{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   background:
     radial-gradient(ellipse 120% 70% at 50% -10%, rgba(30,52,110,0.42) 0%, transparent 62%),
     radial-gradient(ellipse 90% 55% at 82% 22%, rgba(88,48,140,0.20) 0%, transparent 60%),
     radial-gradient(ellipse 80% 50% at 14% 72%, rgba(20,74,110,0.20) 0%, transparent 60%),
     linear-gradient(180deg, var(--navy0) 0%, var(--void) 45%, #04070F 100%);
 }
-#starfield{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+#starfield{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
 #nebula{
-  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background:
     radial-gradient(circle at 24% 18%, rgba(120,86,190,.16) 0%, transparent 34%),
     radial-gradient(circle at 76% 62%, rgba(40,120,170,.14) 0%, transparent 36%),
@@ -725,7 +727,7 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
    which keeps every transition on the compositor.
    ═══════════════════════════════════════════════════════════ */
 #aurora{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   mix-blend-mode:screen;
   --a1:64,190,180; --a2:120,90,210; --a3:80,150,220;
   --i1:.17; --i2:.15; --i3:.12;
@@ -795,7 +797,7 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
 
 /* Corona — a rare, slow brightening across the whole sky. */
 #corona{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   mix-blend-mode:screen;opacity:0;
   background:radial-gradient(ellipse 130% 60% at 50% -12%, rgba(190,235,225,.16) 0%, transparent 60%);
   transition:opacity 4.5s ease-in-out;
@@ -830,7 +832,7 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
   transition:top .32s cubic-bezier(.4,0,.2,1);
 }
 #rail-marker::after{
-  content:'';position:absolute;inset:3px;border-radius:50%;
+  content:'';position:absolute;top:3px;right:3px;bottom:3px;left:3px;inset:3px;border-radius:50%;
   background:var(--gold-l);
   animation:railPulse 2.6s ease-in-out infinite;
 }
@@ -935,7 +937,7 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 .ev-copy.done{color:var(--hadith-l);border-color:var(--hadith);opacity:1}
 
 /* ─── CONSTELLATION CANVAS sits with the starfield ──────── */
-#links{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+#links{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
 
 /* ─── RESPONSIVE FOR THE INTERACTIVE LAYER ──────────────── */
 @media(min-width:1180px){ #rail{display:block} }
@@ -1300,9 +1302,11 @@ footer{
   .split,.cards{grid-template-columns:1fr 1fr}
   p,li,td{color:#222}
 }
+@media (prefers-contrast: more){:root{--t3:#B3AA92;--t4:#A39A84;--gold-d:#C9A84C;--quran:#D9A0F5;--hadith:#43D89A;--bible:#E8A87C;--sci:#57BEE4;--athar:#E8B76A;--caution:#E88A8A}}
 </style>
 <!-- ═══ THE CHRONICLES APP — install, icons, launch screens, offline + auto-update ═══ -->
 <link rel="manifest" href="manifest.json">
+<script>/* Samsung Internet builds its own app package from this manifest, and on newer Android phones Google Play Protect blocks it ("Unsafe app blocked … built for an older version of Android"). There the manifest is withdrawn, so Samsung offers only a plain home-screen shortcut; the app itself is installed from Chrome (see app/app.js and the App panel). */if(/SamsungBrowser\//.test(navigator.userAgent)){var chxM=document.querySelector('link[rel="manifest"]');if(chxM)chxM.parentNode.removeChild(chxM);}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="app/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1327,7 +1331,7 @@ footer{
 <script src="app/consent.js" defer></script>
 <script src="app/support.js" defer></script>
 <!-- ═══ /APP ═══ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Before Adam AS — What Existed Before the First Human","description":"Before Adam AS — 13.8 billion years of cosmic, geological and human history read alongside Qur'an, Hadith and Bible. A prelude to THE CHRONICLES.","url":"https://thechronicles.live/before_adam","mainEntityOfPage":"https://thechronicles.live/before_adam","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.","headline":"Before Adam AS — What Existed Before the First Human","description":"Before Adam AS — 13.8 billion years of cosmic, geological and human history read alongside Qur'an, Hadith and Bible. A prelude to THE CHRONICLES.","url":"https://thechronicles.live/before_adam","mainEntityOfPage":"https://thechronicles.live/before_adam","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
 </head>
 <body>
 
@@ -4141,7 +4145,7 @@ footer{
     </div>
 
     <div class="bridge">
-      <p><strong>Where this page hands over.</strong> Everything before Adam AS is preparation. Everything from Adam AS onward is history — and history is what THE CHRONICLES was built to hold. The prophetic register, the eight world regions and the thematic band of twenty-five columns, the dual BCE/CE and AH calendars, the 550 events and counting: all of it begins where this page ends.</p>
+      <p><strong>Where this page hands over.</strong> Everything before Adam AS is preparation. Everything from Adam AS onward is history — and history is what THE CHRONICLES was built to hold. The prophetic register, the eight world regions and the thematic band of twenty-five columns, the dual BCE/CE and AH calendars, the 800 events and counting: all of it begins where this page ends.</p>
       <p>The story of everything before Adam AS is the story of a world being made ready. The story of Adam AS is the story of a beginning. Every human being who has ever lived is a continuation of what began when the breath entered the clay — and history, in the only sense that concerns a <em>khalīfah</em>, started then.</p>
     </div>
   </div>
@@ -4904,7 +4908,7 @@ footer{
     13.8 BILLION YEARS &nbsp;·&nbsp; 32 CHAPTERS &nbsp;·&nbsp; SOURCED AND TIERED THROUGHOUT
   </div>
   <a class="footer-back" href="index.html">&larr; RETURN TO THE CHRONICLES</a>
-  <div class="chx-legal" style="margin:22px auto 0;max-width:680px;padding-inline:30px;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;line-height:1.6;color:var(--t2);letter-spacing:.01em;text-transform:none">© 2026 <span translate="no">Ahmad Maaz Ali</span> &amp; <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES × Polyhistors Institute</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
+  <div class="chx-legal" style="margin:22px auto 0;max-width:680px;padding-left:30px;padding-right:30px;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;line-height:1.6;color:var(--t2);letter-spacing:.01em;text-transform:none">© 2026 <span translate="no">Ahmad Maaz Ali</span> &amp; <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES × Polyhistors Institute</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
 </footer>
 
 <!-- DEEP-TIME RAIL -->
@@ -5317,7 +5321,8 @@ footer{
   // Correct the landing position if the page opens on a deep link.
   window.addEventListener('load', function(){
     if(location.hash){
-      var target = document.querySelector(location.hash);
+      var target = null;
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))) || document.querySelector(location.hash); } catch (e) {}
       if(target){
         setTimeout(function(){
           var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - headerOffset();

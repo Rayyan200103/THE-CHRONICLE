@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <script>/* Old GitHub Pages address: send visitors to the same page on thechronicles.live and stop this copy loading */if(/\.github\.io$/.test(location.hostname)){location.replace('https://thechronicles.live'+location.pathname.replace(/^\/THE-CHRONICLE/,'')+location.search+location.hash);document.write('<plaintext style="display:none">');}</script>
 <link rel="canonical" href="https://thechronicles.live/privacy">
+<meta name="copyright" content="© 2026 Chaudhry Muhammad Rayyan Shahid. All rights reserved.">
+<link rel="license" href="https://thechronicles.live/LICENSE">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Privacy Policy | THE CHRONICLES</title>
 <meta name="description" content="How THE CHRONICLES counts visits, which cookies Google Analytics sets, what is stored on your device, and the choices you have.">
@@ -27,9 +29,9 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:linear-gradient(180deg,#140307 0,var(--bg) 320px);color:var(--t1);font-family:var(--body);font-size:19px;line-height:1.62;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding-block:40px 64px;padding-inline:20px}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
 .brand{font-family:var(--display);font-weight:700;letter-spacing:.12em;color:var(--gold-l);text-decoration:none;font-size:17px}
 .back{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
@@ -55,7 +57,7 @@ tr:last-child td{border-bottom:0}
 .btn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--gold-l);border:1px solid var(--gold);border-radius:999px;padding:9px 16px;cursor:pointer}
 .btn:focus-visible,.back:focus-visible,a:focus-visible{outline:2px solid #FFF3D6;outline-offset:2px}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-align:center}
-@media (max-width:560px){ body{font-size:18px} .wrap{padding-block:28px 48px;padding-inline:16px} }
+@media (max-width:560px){ body{font-size:18px} .wrap{padding:28px 16px 48px} }
 </style>
 </head>
 <body>
@@ -68,7 +70,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-al
   <main>
     <p class="eyebrow">thechronicles.live</p>
     <h1>Privacy Policy</h1>
-    <p class="dated">Last updated 29 October 2026</p>
+    <p class="dated">Last updated 5 November 2026</p>
 
     <div class="summary">
       <p><b>In short:</b> there are no accounts, no sign-up forms and no advertising. The site counts visits in two ways: its own anonymous visit counter, which uses no cookies, and Google Analytics, which uses cookies. Visitors in the UK and Europe are asked first. You can change your choice at any time.</p>
@@ -102,7 +104,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;text-al
     <p>The Engagement Tracker in the header shows live readership. Each time a page opens it adds one to a set of public counts. It records only:</p>
     <ul>
       <li>the hour, day, week, month and year of the visit;</li>
-      <li>the country, looked up from your connection by GeoJS or country.is (which see your IP address to answer, and nothing is kept), or from your device’s time zone;</li>
+      <li>the country, read from your connection by the site’s own host, Netlify, and by GeoJS and country.is (which see your IP address to answer, and nothing is kept), or, if none answers, from your device’s time zone or language setting;</li>
       <li>which page was opened, the kind of place you came from (search, social media, direct), whether you used a phone, tablet or computer, and whether you used the installed app.</li>
     </ul>
     <p>It uses no cookies and no identifier, and stores no IP address. The counts are held in a Firebase database run by Google.</p>

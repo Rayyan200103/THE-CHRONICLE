@@ -89,16 +89,20 @@
     if (flagsOK) return '<span class="tk-flag" aria-hidden="true">' + String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65) + '</span>';
     return '<span class="tk-flag tk-flag-code" aria-hidden="true">' + cc + '</span>';
   }
+  // Every ISO 3166 country (and Kosovo) by continent, so a country too small to draw on the
+  // dot map still counts towards its continent.
+  var CC_CONT = {AF:"AOBFBIBJBWCDCFCGCICMCVDJDZEGEHERETGAGHGMGNGQGWKEKMLRLSLYMAMGMLMRMUMWMZNANENGRERWSCSDSHSLSNSOSSSTSZTDTGTNTZUGYTZAZMZW",AN:"AQBVHMTF",AS:"AEAFAMAZBDBHBNBTCCCNCXCYGEHKIDILINIOIQIRJOJPKGKHKPKRKWKZLALBLKMMMNMOMVMYNPOMPHPKPSQASASGSYTHTJTLTMTRTWUZVNYE",EU:"ADALATAXBABEBGBYCHCZDEDKEEESFIFOFRGBGGGIGRHRHUIEIMISITJELILTLULVMCMDMEMKMTNLNOPLPTRORSRUSESISJSKSMUAVAXK",NA:"AGAIAWBBBLBMBQBSBZCACRCUCWDMDOGDGLGPGTHNHTJMKNKYLCMFMQMSMXNIPAPMPRSVSXTCTTUSVCVGVI",OC:"ASAUCKFJFMGUKIMHMPNCNFNRNUNZPFPGPNPWSBTKTOTVUMVUWFWS",SA:"ARBOBRCLCOECFKGFGSGYPEPYSRUYVE"}, CONT_OF = {};
+  for (var ck0 in CC_CONT) for (var ci0 = 0; ci0 < CC_CONT[ck0].length; ci0 += 2) CONT_OF[CC_CONT[ck0].substr(ci0, 2)] = ck0;
   function continentOf(cc) {
     if (cc === 'EUROPE') return 'EU';
     var a = MAP && MAP.anchors[cc];
-    return a ? a[2] : '';
+    return (a && a[2]) || CONT_OF[cc] || '';
   }
   var CONT = { AS: 'Asia', EU: 'Europe', AF: 'Africa', NA: 'North America', SA: 'South America', OC: 'Oceania', AN: 'Antarctica' };
 
   /* ── styles ───────────────────────────────────────────────────────────── */
   var CSS = [
-    '.hx-ov{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:22px;',
+    '.hx-ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:22px;',
     'background:rgba(8,1,3,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .28s ease}',
     '.hx-ov.on{opacity:1}',
     '.hx-sheet{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);',
@@ -162,6 +166,7 @@
     'vertical-align:-5px;border:1px solid rgba(201,168,76,.45);background:rgba(0,0,0,.3);color:#F3DC98;font:600 12px/1 "JetBrains Mono",monospace}',
     '.ap-ic svg{width:14px;height:14px}',
     '.ap-note{font:italic 14px/1.5 "EB Garamond",Georgia,serif;color:#B7A47E;margin:10px 2px 0}',
+    '.hx-btn svg{flex:none;width:15px;height:15px}.ap-cta .hx-btn svg{width:17px;height:17px}.ap-cta a.hx-btn{text-decoration:none}',
     '.ap-warn{margin:0 0 12px;padding:10px 13px;border-radius:10px;border:1px solid rgba(224,120,90,.45);background:rgba(224,120,90,.1);',
     'font:400 14.5px/1.45 "EB Garamond",Georgia,serif;color:#F4D3C4}',
     '.ap-sec{margin-top:18px}',
@@ -240,6 +245,20 @@
     '.tk-ckey{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font:400 10px/1.3 "JetBrains Mono",monospace;color:#B8A882}',
     '.tk-ckey span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.tk-ckey span i{width:8px;height:8px;border-radius:2px;display:inline-block}',
     '.tk-countries{grid-column:span 4;display:flex;flex-direction:column}',
+    '.tk-cctl{display:flex;gap:6px;margin:0 0 8px}',
+    '.tk-cq{flex:1 1 auto;min-width:0;height:32px;border-radius:16px;border:1px solid rgba(201,168,76,.38);background:rgba(0,0,0,.28);color:#F0E6CC;padding:0 13px;font:400 14px/1 "EB Garamond",Georgia,serif;-webkit-appearance:none;appearance:none}',
+    '.tk-cq::placeholder{color:#9C8D70}.tk-cq:focus{outline:2px solid #E8C97A;outline-offset:1px}',
+    '.tk-sort{flex:none;height:32px;border-radius:16px;border:1px solid rgba(201,168,76,.38);background:rgba(0,0,0,.22);color:#E8C97A;padding:0 12px;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}',
+    '.tk-sort:focus-visible,.tk-chip:focus-visible,.tk-list li:focus-visible{outline:2px solid #E8C97A;outline-offset:1px}',
+    '.tk-chips{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 6px}',
+    '@media (min-width:1021px){.tk-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tk-chips::-webkit-scrollbar{display:none}.tk-chip{flex:none}.tk-cnote{margin-top:6px;font-size:12px;line-height:1.35}}',
+    '.tk-chip{border-radius:13px;border:1px solid rgba(201,168,76,.26);background:none;color:#C9B68C;padding:5px 9px;font:500 10px/1.1 "JetBrains Mono",monospace;cursor:pointer}',
+    '.tk-chip[aria-pressed=true]{background:rgba(232,201,122,.16);border-color:#E8C97A;color:#F3DC98}',
+    '.tk-list li[data-cc]{cursor:pointer;border-radius:8px;transition:background .2s ease}',
+    '.tk-list li[data-cc]:hover{background:rgba(232,201,122,.05)}',
+    '.tk-list li.sel{background:rgba(232,201,122,.1)}',
+    '.tk-cd{grid-column:1/-1;font:400 11.5px/1.55 "JetBrains Mono",monospace;color:#D8C79D;padding:2px 2px 4px 52px}',
+    '.tk-cnote{font:italic 13px/1.45 "EB Garamond",Georgia,serif;color:#A8997B;margin:8px 2px 0}',
     '.tk-list{list-style:none;margin:0;padding:0;overflow:auto;max-height:352px;scrollbar-width:thin;scrollbar-color:#7A5F28 transparent}',
     '.tk-list li{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(201,168,76,.08)}',
     '.tk-list li:last-child{border-bottom:none}',
@@ -258,7 +277,7 @@
     '.tk-chart{grid-column:span 6}',
     '.tk-read{font:400 10.5px/1.3 "JetBrains Mono",monospace;color:#D9C9A6;min-height:14px;margin:-2px 0 8px;letter-spacing:.03em}',
     '.tk-read b{color:#F3DC98;font-weight:600}',
-    '.tk-bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding:0 1px;border-bottom:1px solid rgba(201,168,76,.25);touch-action:pan-y}',
+    '.tk-bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding:0 1px;border-bottom:1px solid rgba(201,168,76,.25);touch-action:pan-y pinch-zoom}',
     '.tk-bars span{flex:1;min-width:0;position:relative;height:100%;display:flex;align-items:flex-end;cursor:pointer}',
     '.tk-bars span i{display:block;width:100%;border-radius:3px 3px 0 0;min-height:2px;background:linear-gradient(180deg,#E8C97A,#8A6424);',
     'opacity:.85;transition:height .8s cubic-bezier(.2,.8,.2,1),opacity .2s}',
@@ -395,13 +414,15 @@
         '</ol><p class="ap-note">Works in Safari on every iPhone and iPad; on iOS 16.4 and later, Chrome and Edge can also add it through their Share menu.</p>';
     }
     if (p === 'android') {
-      return (inApp && APP.isAndroid ? '<div class="ap-warn">You are inside another app’s browser. First open this page in <b>Chrome</b>: tap <b>' + I_DOTS_V + '</b>, then <b>Open in Chrome</b> (or <b>Open in browser</b>).</div>' : '') +
+      var samsungNow = APP.isSamsung && !inApp;
+      return (samsungNow ? '<div class="ap-warn"><b>Install it from Chrome.</b> Samsung Internet builds its own copy of the app, and on newer phones Google Play Protect blocks it as “built for an older version of Android”. The Chronicles itself is safe: Chrome builds the app with Google’s current tools. Use <b>Open in Chrome</b> above.</div>' : '') +
+        (inApp && APP.isAndroid ? '<div class="ap-warn">You are inside another app’s browser. First open this page in <b>Chrome</b>: tap <b>' + I_DOTS_V + '</b>, then <b>Open in Chrome</b> (or <b>Open in browser</b>).</div>' : '') +
         '<ol class="ap-steps">' +
         '<li>Open <b>thechronicles.live</b> in <b>Chrome</b>.</li>' +
         '<li>Tap <span class="ap-ic">' + I_DOTS_V + '</span> at the top right of the screen.</li>' +
         '<li>Tap <b>Add to home screen</b>, then <b>Install</b>. (If Chrome shows <b>Install app</b> instead, tap that.)</li>' +
         '<li>The Chronicles appears on your home screen and in your app drawer.</li>' +
-        '</ol><p class="ap-note">In Samsung Internet: tap <b>☰</b>, then <b>Add page to</b> → <b>Home screen</b>. In Edge: <b>•••</b> → <b>Add to phone</b>.</p>';
+        '</ol><p class="ap-note">On a Samsung phone, install from <b>Chrome</b>, not Samsung Internet: Samsung’s own installer is blocked by Google Play Protect on newer phones. In Edge: <b>•••</b> → <b>Add to phone</b>.</p>';
     }
     return '<ol class="ap-steps">' +
       '<li>Open <b>thechronicles.live</b> in <b>Chrome</b> or <b>Edge</b>.</li>' +
@@ -424,6 +445,10 @@
       else if (APP.installed) st = '<div class="ap-state">' + I_OK + '<div><b>Installed on this device.</b> Open it from your home screen, dock or Start menu.</div></div>';
 
       var cta = '';
+      if (!APP.standalone && !APP.canPrompt && APP.isSamsung && !inApp) {
+        cta = '<div class="ap-cta"><a class="hx-btn" href="' + APP.chromeURL(SITE_URL) + '">' + I_INSTALL + ' Open in Chrome to install</a>' +
+          '<small>Samsung Internet’s installer is blocked by Google Play Protect. Chrome installs it safely.</small></div>';
+      }
       if (!APP.standalone && APP.canPrompt) {
         cta = '<div class="ap-cta"><button type="button" class="hx-btn" id="apInstall">' + I_INSTALL + ' Install The Chronicles</button>' +
           '<small>One tap. Your browser will ask you to confirm.</small></div>';
@@ -496,7 +521,7 @@
   /* ═══════════════════════════════════════════════════════════════════════
      THE CHRONICLES ENGAGEMENT TRACKER
      ═══════════════════════════════════════════════════════════════════════ */
-  var tkState = { data: null, shown: {}, timer: 0, tick: 0, next: 0, firstHour: null, loading: false, updatedAt: 0, showAll: false };
+  var tkState = { data: null, shown: {}, timer: 0, tick: 0, next: 0, firstHour: null, loading: false, updatedAt: 0, showAll: false, q: '', sort: 'n', cont: 'all', sel: null };
 
   function q(path, params) {
     var url = TRK.base + '/v1/' + path + '.json';
@@ -520,7 +545,7 @@
       mNow: q('m/' + monthKey(now)),
       yNow: q('y/' + yearKey(now)),
       c: q('c'),
-      dc: q('dc', { orderBy: '"$key"', startAt: '"' + dayKey(now - 864e5) + '"', endAt: '"' + dayKey(now + 864e5) + '"' }),
+      dc: q('dc', { orderBy: '"$key"', startAt: '"' + dayKey(now - 6 * 864e5) + '"', endAt: '"' + dayKey(now + 864e5) + '"' }),
       p: q('p'), s: q('s'), a: q('a'), v: q('v')
     };
     if (tkState.firstHour === null) {
@@ -575,19 +600,33 @@
     m.last7 = last7; m.prev7 = prev7;
     // countries: live + carried-over figures
     // Only well-formed country codes are ever displayed, whatever the database holds.
+    // Countries only: real two-letter country codes. The regional figure carried over for
+    // Europe is kept apart (it belongs to no single country).
     var cs = {}, c = raw.c || {};
-    for (var cc in c) if (/^[A-Z]{2}$/.test(cc) && +c[cc] > 0) cs[cc] = (cs[cc] || 0) + (+c[cc] || 0);
+    for (var cc in c) if (/^[A-Z]{2}$/.test(cc) && cc !== 'ZZ' && continentOf(cc) && +c[cc] > 0) cs[cc] = (cs[cc] || 0) + (+c[cc] || 0);
     var bc = B.countries || {};
-    for (var cb in bc) if (/^[A-Z]{2}$|^EUROPE$/.test(cb)) cs[cb] = (cs[cb] || 0) + (+bc[cb] || 0);
+    for (var cb in bc) if (/^[A-Z]{2}$/.test(cb) && cb !== 'ZZ' && continentOf(cb)) cs[cb] = (cs[cb] || 0) + (+bc[cb] || 0);
+    m.regional = Math.max(0, +bc.EUROPE || 0);
+    var dcs = raw.dc || {}, today = {}, week = {};
+    for (var dk0 in dcs) {
+      var row = dcs[dk0] || {};
+      for (var c0 in row) {
+        var n0 = +row[c0] || 0;
+        week[c0] = (week[c0] || 0) + n0;
+        if (dk0 === dayKey(now)) today[c0] = (today[c0] || 0) + n0;
+      }
+    }
     m.countries = Object.keys(cs).filter(function (k) { return cs[k] > 0; }).map(function (k) {
-      return { cc: k, n: cs[k], live: +c[k] || 0, carried: +bc[k] || 0 };
+      return { cc: k, n: cs[k], live: +c[k] || 0, carried: +bc[k] || 0, today: today[k] || 0, week: week[k] || 0, cont: continentOf(k) };
     }).sort(function (a, b) { return b.n - a.n || a.cc.localeCompare(b.cc); });
-    m.countryCount = m.countries.filter(function (x) { return /^[A-Z]{2}$/.test(x.cc) && x.cc !== 'ZZ'; }).length;
-    var dcToday = (raw.dc || {})[dayKey(now)] || {};
-    m.countriesToday = Object.keys(dcToday).filter(function (k) { return k !== 'ZZ' && dcToday[k] > 0; }).length;
-    // continents
+    m.countries.forEach(function (x, i) { x.rank = i + 1; });
+    m.countryCount = m.countries.length;
+    m.countryVisits = m.countries.reduce(function (a, x) { return a + x.n; }, 0);
+    m.countriesToday = Object.keys(today).filter(function (k) { return k !== 'ZZ' && today[k] > 0; }).length;
+    // continents (the carried-over European figure counts towards Europe)
     var ct = {};
-    m.countries.forEach(function (x) { var k = continentOf(x.cc) || '??'; ct[k] = (ct[k] || 0) + x.n; });
+    m.countries.forEach(function (x) { ct[x.cont] = (ct[x.cont] || 0) + x.n; });
+    if (m.regional) ct.EU = (ct.EU || 0) + m.regional;
     m.continents = ct;
     // 24 hourly bars (oldest → now)
     m.bars24 = [];
@@ -694,7 +733,11 @@
       mapIdx.tip.classList.add('on');
     }
     svg.addEventListener('mousemove', show);
-    svg.addEventListener('click', show);
+    svg.addEventListener('click', function (e) {
+      show(e);
+      var t = e.target; var g = t && t.closest ? t.closest('[data-cc]') : null;
+      if (g && (mapIdx.counts || {})[g.getAttribute('data-cc')]) selectCountry(g.getAttribute('data-cc'), true);
+    });
     svg.addEventListener('mouseleave', function () { mapIdx.tip.classList.remove('on'); });
   }
   function project(lat, lon) {
@@ -705,7 +748,7 @@
     if (!mapIdx) return;
     var counts = {}; m.countries.forEach(function (x) { counts[x.cc] = x.n; });
     mapIdx.counts = counts;
-    var max = 1; m.countries.forEach(function (x) { if (x.cc !== 'EUROPE' && x.cc !== 'ZZ') max = Math.max(max, x.n); });
+    var max = 1; m.countries.forEach(function (x) { max = Math.max(max, x.n); });
     var lmax = Math.log(1 + max);
     $$('g[data-cc]', mapIdx.svg).forEach(function (g) {
       var n = counts[g.getAttribute('data-cc')] || 0;
@@ -734,6 +777,14 @@
           (x.cc === 'EUROPE' ? ' stroke-dasharray="2 2"' : '') + '/>');
       }
     });
+    if (tkState.sel) {
+      var sa = MAP.anchors[tkState.sel];
+      if (sa) {
+        var sp = project(sa[0], sa[1]);
+        marks.push('<circle cx="' + sp[0].toFixed(1) + '" cy="' + sp[1].toFixed(1) + '" r="13" fill="none" stroke="#FFF1C2" stroke-width="2.2">' +
+          (reduced ? '' : '<animate attributeName="r" values="11;17;11" dur="1.8s" repeatCount="indefinite"/>') + '</circle>');
+      }
+    }
     $('.tk-marks', mapIdx.svg).innerHTML = marks.join('');
   }
   function mix(a, b, t) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }); }
@@ -777,6 +828,69 @@
     });
   }
 
+  function contCounts(m) {
+    var o = {}; m.countries.forEach(function (x) { o[x.cont] = (o[x.cont] || 0) + 1; }); return o;
+  }
+  function renderCountries(m) {
+    var b = cur && cur.kind === 'tracker' && cur.body;
+    if (!b || !$('#tkList', b)) return;
+    var all = m.countries, sortBy = tkState.sort || 'n', cont = tkState.cont || 'all', q = String(tkState.q || '').trim().toLowerCase();
+    // header
+    $('#tkCHead', b).innerHTML = 'Countries <small>' + fmt(m.countryCount) + (m.countryCount === 1 ? ' country' : ' countries') +
+      (m.countriesToday ? ' · ' + m.countriesToday + ' today' : '') + '</small>';
+    // continent chips
+    var cc0 = contCounts(m), order = ['AS', 'EU', 'NA', 'AF', 'SA', 'OC', 'AN'];
+    if (cont !== 'all' && !cc0[cont]) cont = tkState.cont = 'all';
+    $('#tkChips', b).innerHTML = '<button type="button" class="tk-chip" data-cont="all" aria-pressed="' + (cont === 'all') + '">All · ' + m.countryCount + '</button>' +
+      order.filter(function (k) { return cc0[k]; }).map(function (k) {
+        return '<button type="button" class="tk-chip" data-cont="' + k + '" aria-pressed="' + (cont === k) + '">' + CONT[k] + ' · ' + cc0[k] + '</button>';
+      }).join('');
+    $('#tkSort', b).textContent = sortBy === 'az' ? 'A – Z' : (sortBy === 'today' ? 'Today' : 'Most visits');
+    // filter and sort
+    var list = all.filter(function (x) {
+      if (cont !== 'all' && x.cont !== cont) return false;
+      if (q && cname(x.cc).toLowerCase().indexOf(q) < 0 && x.cc.toLowerCase() !== q) return false;
+      return true;
+    });
+    list = list.slice().sort(sortBy === 'az' ? function (a, c2) { return cname(a.cc).localeCompare(cname(c2.cc)); }
+      : (sortBy === 'today' ? function (a, c2) { return c2.today - a.today || c2.n - a.n; } : function (a, c2) { return c2.n - a.n || a.cc.localeCompare(c2.cc); }));
+    var filtered = cont !== 'all' || !!q;
+    var shown = (tkState.showAll || filtered) ? list : list.slice(0, 12);
+    var topN = all.length ? all[0].n : 1;
+    $('#tkList', b).innerHTML = shown.length ? shown.map(function (x) {
+      var sel = tkState.sel === x.cc;
+      var bits = [];
+      if (x.today) bits.push(fmt(x.today) + ' today');
+      if (x.week) bits.push(fmt(x.week) + ' this week');
+      if (x.carried && x.live) bits.push(fmt(x.carried) + ' carried over · ' + fmt(x.live) + ' live');
+      var detail = sel ? '<div class="tk-cd">#' + x.rank + ' of ' + m.countryCount + ' · ' + (CONT[x.cont] || '') + ' · ' + pctTxt(x.n, m.countryVisits) + ' of country visits' +
+        ' · today ' + fmt(x.today) + ' · last 7 days ' + fmt(x.week) + (x.carried ? ' · ' + fmt(x.carried) + ' carried over, ' + fmt(x.live) + ' live' : '') + '</div>' : '';
+      return '<li data-cc="' + x.cc + '" tabindex="0" role="button" aria-pressed="' + sel + '" class="' + (sel ? 'sel' : '') + '"' +
+        ' aria-label="' + esc(cname(x.cc)) + ', ' + fmt(x.n) + (x.n === 1 ? ' visit' : ' visits') + ', rank ' + x.rank + '">' +
+        '<span class="tk-rk">' + x.rank + '</span>' + flag(x.cc) +
+        '<div class="tk-cn"><b title="' + esc(cname(x.cc)) + '">' + esc(cname(x.cc)) + '</b>' + (bits.length ? '<small>' + bits.join(' · ') + '</small>' : '') +
+        '<div class="tk-bar"><i style="width:' + pct(x.n, topN).toFixed(2) + '%"></i></div></div>' +
+        '<div class="tk-cv">' + fmt(x.n) + '<small>' + pctTxt(x.n, m.countryVisits) + '</small></div>' + detail + '</li>';
+    }).join('') : '<li class="tk-empty">' + (all.length ? 'No country matches “' + esc(q || CONT[cont] || '') + '”.' : 'Countries appear here as readers arrive.') + '</li>';
+    var more = $('#tkMore', b);
+    more.hidden = filtered || list.length <= 12;
+    more.textContent = tkState.showAll ? 'Show the top 12' : 'Show all ' + list.length + ' countries';
+    var note = $('#tkCNote', b);
+    if (m.regional) { note.hidden = false; note.textContent = 'Plus ' + fmt(m.regional) + ' earlier visits counted for Europe as a whole (to ' + fmtAsOf() + '), shown in Europe’s share.'; }
+    else note.hidden = true;
+  }
+  function selectCountry(cc, fromMap) {
+    tkState.sel = cc || null;
+    var m = tkState.m; if (!m) return;
+    if (cc && fromMap) {
+      var x = null; m.countries.forEach(function (y) { if (y.cc === cc) x = y; });
+      if (x) { tkState.cont = 'all'; tkState.q = ''; var qi = cur && $('#tkCQ', cur.body); if (qi) qi.value = ''; if (x.rank > 12) tkState.showAll = true; }
+    }
+    renderCountries(m); paintMap(m);
+    var li = cc && cur && $('#tkList li[data-cc="' + cc + '"]', cur.body);
+    if (li && fromMap && li.scrollIntoView) { try { li.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); } catch (e) { li.scrollIntoView(false); } }
+  }
+
   function renderTracker(m, prev) {
     var b = cur && cur.kind === 'tracker' && cur.body;
     if (!b || !tkState.built || !$('#tkTiles', b)) return;
@@ -813,30 +927,14 @@
     $('#tkMsT', b).innerHTML = '<span>Next milestone <b>' + fmt(ms.next) + '</b></span><span><b>' + fmt(ms.next - m.all) + '</b> to go</span>';
     $('#tkMsBar', b).style.width = Math.max(1.5, pct(m.all - ms.prev, ms.next - ms.prev)).toFixed(2) + '%';
 
-    // countries
-    var list = m.countries;
-    var shown = tkState.showAll ? list : list.slice(0, 12);
-    var topN = list.length ? list[0].n : 1;
-    var cHead = $('#tkCHead', b);
-    cHead.innerHTML = 'Countries &amp; regions <small>' + m.countryCount + (m.countryCount === 1 ? ' country' : ' countries') +
-      (list.some(function (x) { return x.cc === 'EUROPE'; }) ? ' + Europe' : '') + '</small>';
-    $('#tkList', b).innerHTML = shown.length ? shown.map(function (x, i) {
-      var note = x.cc === 'EUROPE' ? 'regional total, before country-level tracking' :
-        (x.carried && x.live ? fmt(x.carried) + ' carried over · ' + fmt(x.live) + ' live' : (x.carried ? 'carried over' : ''));
-      return '<li><span class="tk-rk">' + (i + 1) + '</span>' + flag(x.cc) +
-        '<div class="tk-cn"><b title="' + esc(cname(x.cc)) + '">' + esc(cname(x.cc)) + '</b>' + (note ? '<small>' + note + '</small>' : '') +
-        '<div class="tk-bar"><i style="width:' + pct(x.n, topN).toFixed(2) + '%"></i></div></div>' +
-        '<div class="tk-cv">' + fmt(x.n) + '<small>' + pctTxt(x.n, m.all) + '</small></div></li>';
-    }).join('') : '<li class="tk-empty">Countries appear here as readers arrive.</li>';
-    var more = $('#tkMore', b);
-    more.hidden = list.length <= 12;
-    more.textContent = tkState.showAll ? 'Show the top 12' : 'Show all ' + list.length;
+    renderCountries(m);
 
     // continents
     var ck = Object.keys(m.continents).sort(function (x, y) { return m.continents[y] - m.continents[x]; });
     var ctot = sum(m.continents);
-    $('#tkConts', b).innerHTML = ck.map(function (k) { return '<i style="width:' + pct(m.continents[k], ctot).toFixed(2) + '%;background:' + (CONT_COL[k] || '#6E6250') + '" title="' + (CONT[k] || 'Not determined') + '"></i>'; }).join('');
-    $('#tkCKey', b).innerHTML = ck.map(function (k) { return '<span><i style="background:' + (CONT_COL[k] || '#6E6250') + '"></i>' + (CONT[k] || 'Not determined') + ' ' + pctTxt(m.continents[k], ctot) + '</span>'; }).join('');
+    ck = ck.filter(function (k) { return CONT[k]; });
+    $('#tkConts', b).innerHTML = ck.map(function (k) { return '<i style="width:' + pct(m.continents[k], ctot).toFixed(2) + '%;background:' + (CONT_COL[k] || '#6E6250') + '" title="' + CONT[k] + ' · ' + fmt(m.continents[k]) + ' visits"></i>'; }).join('');
+    $('#tkCKey', b).innerHTML = ck.map(function (k) { return '<span><i style="background:' + (CONT_COL[k] || '#6E6250') + '"></i>' + CONT[k] + ' ' + pctTxt(m.continents[k], ctot) + '</span>'; }).join('');
     paintMap(m);
 
     // charts
@@ -897,8 +995,12 @@
       '<section class="tk-card tk-map" aria-label="Reader map"><div class="tk-h">Where readers are <small>brighter gold = more visits</small></div>' +
       '<div class="tk-mapw" id="tkMap"></div>' +
       '<div class="tk-conts" id="tkConts"></div><div class="tk-ckey" id="tkCKey"></div></section>' +
-      '<section class="tk-card tk-countries" aria-label="Countries"><div class="tk-h" id="tkCHead">Countries &amp; regions</div>' +
-      '<ul class="tk-list" id="tkList"></ul><button type="button" class="tk-more" id="tkMore" hidden></button></section>' +
+      '<section class="tk-card tk-countries" aria-label="Countries"><div class="tk-h" id="tkCHead">Countries</div>' +
+      '<div class="tk-cctl"><input class="tk-cq" id="tkCQ" type="search" placeholder="Find a country" aria-label="Find a country" autocomplete="off" spellcheck="false">' +
+      '<button type="button" class="tk-sort" id="tkSort" aria-label="Sort the list">Most visits</button></div>' +
+      '<div class="tk-chips" id="tkChips" role="group" aria-label="Show one continent"></div>' +
+      '<ul class="tk-list" id="tkList" aria-label="Countries readers have come from"></ul>' +
+      '<button type="button" class="tk-more" id="tkMore" hidden></button><p class="tk-cnote" id="tkCNote" hidden></p></section>' +
       '<section class="tk-card tk-chart"><div class="tk-h">The last 24 hours <small>visits per hour</small></div><div class="tk-read" id="tkRead24"></div>' +
       '<div class="tk-bars" id="tkBars24" role="img"></div><div class="tk-ax" id="tkAx24"></div></section>' +
       '<section class="tk-card tk-chart"><div class="tk-h">The last 30 days <small>visits per day, UTC</small></div><div class="tk-read" id="tkRead30"></div>' +
@@ -909,12 +1011,30 @@
       '<section class="tk-card tk-third" id="tkDev"></section>' +
       '<footer class="tk-foot"><div>' +
       '<p><b>What is counted.</b> Every opening of any page of The Chronicles — in a browser or in the installed app, anywhere in the world, however many times the same reader returns. Link previews and search-engine crawlers are not counted. Openings made offline in the app are counted when the connection returns.</p>' +
-      '<p><b>Privacy.</b> Anonymous by design: no cookies, no names, no identifiers, and no IP address is stored by The Chronicles. Only the time, the country, the page, how the visit arrived and the kind of device are tallied. The country is looked up from the connection by the free GeoJS or country.is services (which, like any website, see the connection’s address while answering) or, failing that, taken from the device’s time zone. The tally is kept in a Google Firebase database.</p>' +
+      '<p><b>Privacy.</b> Anonymous by design: no cookies, no names, no identifiers, and no IP address is stored by The Chronicles. Only the time, the country, the page, how the visit arrived and the kind of device are tallied. The country is read from the connection — by the site’s own host, Netlify, and by the free GeoJS and country.is services, which, like any website, see the connection’s address while answering — or, if none of them answers, from the device’s time zone or language. The tally is kept in a Google Firebase database.</p>' +
       '<p><b>Periods.</b> Hours, days, weeks (Monday to Sunday), months and years follow Coordinated Universal Time. Figures for the period up to ' + esc(fmtAsOf()) + ' were carried over from before live tracking began and are included in the totals and the country list; the charts, pages, arrivals and devices show live-tracked visits only. Refreshes every two minutes.</p>' +
       '</div><button type="button" class="hx-btn sm ghost" id="tkCopy">Copy summary</button></footer>' +
       '</div>';
     buildMap($('#tkMap', b));
-    $('#tkMore', b).addEventListener('click', function () { tkState.showAll = !tkState.showAll; if (tkState.m) renderTracker(tkState.m, tkState.m); });
+    $('#tkMore', b).addEventListener('click', function () { tkState.showAll = !tkState.showAll; if (tkState.m) renderCountries(tkState.m); });
+    var cq = $('#tkCQ', b);
+    cq.addEventListener('input', function () { tkState.q = cq.value; if (tkState.m) renderCountries(tkState.m); });
+    $('#tkSort', b).addEventListener('click', function () {
+      tkState.sort = tkState.sort === 'az' ? 'n' : (tkState.sort === 'n' ? 'today' : 'az');
+      if (tkState.m) renderCountries(tkState.m);
+    });
+    $('#tkChips', b).addEventListener('click', function (e) {
+      var ch = e.target && e.target.closest ? e.target.closest('[data-cont]') : null; if (!ch) return;
+      tkState.cont = ch.getAttribute('data-cont'); if (tkState.m) renderCountries(tkState.m);
+    });
+    var lst = $('#tkList', b);
+    function pickRow(e) {
+      var li = e.target && e.target.closest ? e.target.closest('li[data-cc]') : null; if (!li) return;
+      var cc = li.getAttribute('data-cc');
+      selectCountry(tkState.sel === cc ? null : cc, false);
+    }
+    lst.addEventListener('click', pickRow);
+    lst.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickRow(e); } });
     $('#tkCopy', b).addEventListener('click', function () {
       var m = tkState.m; if (!m) return;
       var t = 'The Chronicles — ' + fmt(m.all) + ' visits since launch, from ' + m.countryCount + ' countries' +
@@ -937,10 +1057,10 @@
     if (v.counted === false && !navigator.onLine) { el.innerHTML = flag(v.cc) + '<div>You are offline. <b>Your visit is saved</b> and will be counted when you reconnect.</div>'; return; }
     if (v.counted === false && v.queued) { el.innerHTML = flag(v.cc) + '<div><b>Your visit is saved</b> on this device and will be counted shortly.</div>'; return; }
     if (v.counted === false) { el.innerHTML = flag(v.cc) + '<div>Your visit could not be counted this time.</div>'; return; }
-    var where = v.cc && v.cc !== 'ZZ' ? 'from <b>' + esc(cname(v.cc)) + '</b>' : 'from an undetermined country';
+    var known = v.cc && /^[A-Z]{2}$/.test(v.cc) && v.cc !== 'ZZ';
     var how = v.app ? 'in the app' : 'in the browser';
     var dev = { phone: 'on a phone', tablet: 'on a tablet', desktop: 'on a computer' }[v.dev] || '';
-    el.innerHTML = flag(v.cc) + '<div>Your visit is counted — ' + where + ', ' + how + ' ' + dev + '.</div>';
+    el.innerHTML = (known ? flag(v.cc) : '<span class="tk-flag tk-flag-code" aria-hidden="true">✓</span>') + '<div>Your visit is counted — ' + (known ? 'from <b>' + esc(cname(v.cc)) + '</b>, ' : '') + how + ' ' + dev + '.</div>';
   }
 
   function setLive(on, text) {
@@ -1089,9 +1209,14 @@
       if (refused) done('cheat', true, 'Overwriting, deleting and inventing figures are all refused.');
       else done('cheat', false, 'The database accepted a change it should refuse — the rules are not the ones from the guide. Paste them again and Publish.');
     }).catch(function () {});
-    fetch('https://get.geojs.io/v1/ip/country', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.text(); })
-      .then(function (t) { t = String(t || '').trim(); if (/^[A-Z]{2}$/i.test(t)) done('geo', true, 'Country service answered: ' + esc(cname(t.toUpperCase())) + '.'); else throw 0; })
-      .catch(function () { done('geo', null, 'The country service did not answer from this browser (an ad-blocker can do this). Readers will still be counted; their country then comes from their time zone.'); });
+    fetch(new URL('cc', APP.ROOT).href, { cache: 'no-store', credentials: 'omit', redirect: 'follow' })
+      .then(function (r) { var mm = /[?&]c=([A-Za-z]{2})(?:&|$)/.exec(r.url || ''); if (!mm) throw 0; return mm[1].toUpperCase(); })
+      .then(function (t) { done('geo', true, 'The site’s own country service answered: ' + esc(cname(t)) + '.'); })
+      .catch(function () {
+        return fetch('https://get.geojs.io/v1/ip/country', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.text(); })
+          .then(function (t) { t = String(t || '').trim(); if (/^[A-Z]{2}$/i.test(t)) done('geo', true, 'Country service (GeoJS) answered: ' + esc(cname(t.toUpperCase())) + '. The site’s own service answers once the site is on Netlify.'); else throw 0; });
+      })
+      .catch(function () { done('geo', null, 'No country service answered from this browser (an ad-blocker can do this). Readers will still be counted; their country then comes from their time zone or language.'); });
     (function waitVisit(n) {
       var v = TRK && TRK.visit;
       if (v && v.counted === true) return done('visit', true, 'Counted from ' + esc(cname(v.cc)) + '.');

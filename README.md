@@ -26,13 +26,13 @@ Scroll **down** and the centuries pass. Scroll **across** and you cross the worl
 
 | | The Chronicles |
 |---|---|
-| **Timeline entries** | 731 sourced entries — 729 on the timeline grid, plus two deep-time overviews (Aboriginal Australia, the first peoples of the Americas) reached through Ask Rayyan |
+| **Timeline entries** | 802 sourced entries — 800 on the timeline grid, plus two deep-time overviews (Aboriginal Australia, the first peoples of the Americas) reached through Ask Rayyan |
 | **Structure** | 25 sub-categories (columns) in 9 bands — 8 world regions and 1 thematic band |
 | **Scale** | 13.8 billion years before Ādam AS · c. 300,000 years of *Homo sapiens* · 5,785 years from Ādam AS (in 2026; the header computes it each year) |
 | **Span** | 3800 BCE to the present |
 | **Calendar** | Dual — BCE/CE and AH, side by side, so no civilisation keeps time by another's reckoning |
 | **Companion documents** | *Before Adam* · *Karbala* · *Comparative Religion* · *About the Author* |
-| **Search** | *Ask Rayyan* — one search across all 788 entries in the timeline and the companion documents |
+| **Search** | *Ask Rayyan* — one search across all 859 entries in the timeline and the companion documents |
 | **Languages** | 248 languages through the header globe, in their own names and scripts; the panel itself speaks 23 of them |
 | **Views** | Laptop, phone portrait and phone landscape. All three show the full timeline grid; on a phone held upright it sits beneath the phone's own masthead, search and era filters, drawn slightly larger than in landscape, and scrolls freely in both directions |
 | **App** | Installable on iPhone, Android and desktop — full-screen, offline reading, automatic updates |
@@ -64,6 +64,7 @@ THE-CHRONICLE/
 │   ├── support.js              Help me run The Chronicles (Patreon, Gumroad, NayaPay) and The Chronicles Shop panels (the addresses are set here)
 │   ├── pay-qr.png              The NayaPay QR code for payments from Pakistan
 │   ├── tracker-config.js       The Engagement Tracker's settings — the database address (the only file you edit)
+│   ├── cc.txt                  The country answer the Engagement Tracker reads (see _redirects)
 │   ├── favicon.svg             The browser-tab icon — vector
 │   ├── logo.svg                The Chronicles book — vector master
 │   ├── icon-1024.png · icon-512.png · icon-192.png · icon-96.png
@@ -78,7 +79,10 @@ THE-CHRONICLE/
 ├── robots.txt                  Crawling rules — search engines and AI services welcome
 ├── llms.txt                    A plain summary of the site for AI assistants
 ├── LICENSE                     All rights reserved
-├── _redirects                  Netlify: forwards thechronicleslive.netlify.app to thechronicles.live
+├── _redirects                  Netlify: forwards thechronicleslive.netlify.app to thechronicles.live; the country rules for the tracker; security.txt
+├── _headers                    Netlify: security rules sent with every page (Content-Security-Policy and others)
+├── 404.html                    The page shown for a mistyped or old address
+├── security.txt                Where to report a security problem or a fake copy (served at /.well-known/security.txt)
 ├── .nojekyll                   Tells GitHub Pages to serve the files as-is   (empty)
 └── README.md                   This file
 ```
@@ -139,7 +143,7 @@ The timeline stands on a deep wine ground; the column-header strip stays near-bl
 
 ### Moving through it
 
-- **The overture** — the opening page: a night sky of more than a thousand stars over a dark chocolate-and-wine ground. Stars bloom where you click, and constellation lines surface as the cursor passes. *Tap for Introduction* opens the full origin story.
+- **The overture** — the opening page: a night sky of more than a thousand stars over a dark chocolate-and-wine ground. Stars bloom where you click, and constellation lines surface as the cursor passes. *Tap for Introduction* opens the full origin story. Scrolling down through it and then once more lifts the overture away: the mouse wheel or trackpad, the keyboard (↓, Page Down, Space, Enter), or a finger — on a phone or tablet the overture follows the finger as it rises and settles back if released early. Two-finger zoom and Ctrl/⌘-zoom are always left to the browser.
 - **Scroll to see the world** — a compass at the right edge of the screen, directly above *Ask Rayyan* and aligned with it, with an arrow on each side. Tap to move one screen; press and hold to glide continuously in that direction. The same in every view.
 - **Back closes the entry** — an open entry is one step in the browser's history, so the phone's back gesture or button (and the installed app's back) returns to the timeline rather than leaving the site.
 - **Ask Rayyan** — see below.
@@ -148,7 +152,7 @@ The timeline stands on a deep wine ground; the column-header strip stays near-bl
 
 ## Ask Rayyan
 
-A search assistant that reads the whole corpus at once: all 731 timeline entries and 57 entries drawn from the four companion documents — 788 in total.
+A search assistant that reads the whole corpus at once: all 802 timeline entries and 57 entries drawn from the four companion documents — 859 in total.
 
 Ask in plain words and it returns the best-matching entry, says where in the site it lives, quotes the relevant passage, and lists every other place the subject is covered. Results from the companion documents link straight to the exact chapter.
 
@@ -257,15 +261,17 @@ On iOS 16.4 and later, Chrome and Edge on iPhone offer the same option from thei
 2. Tap **Install** when the invitation appears — or tap the **⋮** menu → **Add to home screen** → **Install** (on some phones the menu says **Install app**).
 3. The Chronicles appears on the home screen and in the app drawer.
 
-Samsung Internet, Edge and Firefox on Android offer the same from their menus.
+Edge and Firefox on Android offer the same from their menus.
+
+**Samsung phones: install from Chrome.** Samsung Internet builds its own app package from the site, and on newer Android Google Play Protect blocks that package (*Unsafe app blocked — built for an older version of Android*). Since the 3 November 2026 update the site no longer offers Samsung Internet's installer: Samsung Internet readers see **Open in Chrome**, which opens the same page in Chrome (or Chrome's Play Store page if it is missing), and Chrome installs the app normally. Anyone who saw the warning can tap **Got it**, open the site in Chrome and install from there.
 
 **Laptop** — in Chrome or Edge, click the install icon at the right of the address bar.
 
-The site itself invites visitors to install: after the overture, Android shows an **Install** button and iPhone shows the steps with a **Show me** button that opens the full guide. A dismissed invitation stays away for 14 days, and never appears inside the installed app.
+The site itself invites visitors to install: after the overture, Android shows an **Install** button (Samsung Internet shows **Open in Chrome**) and iPhone shows the steps with a **Show me** button that opens the full guide. A dismissed invitation stays away for 14 days, and never appears inside the installed app.
 
 ### What the app does
 
-- **Opens the whole Chronicles** — the timeline, all 729 cells, the globe, Ask Rayyan and all four companion documents, exactly as on the site.
+- **Opens the whole Chronicles** — the timeline, all 800 cells, the globe, Ask Rayyan and all four companion documents, exactly as on the site.
 - **Stays in the app.** Links between the pages — the Karbala cell, *Before Adam*, *Comparative Religion*, About the Author — open inside the app rather than throwing the reader out to the browser. About the Author carries a *‹ THE CHRONICLES* button back to the timeline.
 - **Reads offline.** All five pages are saved on the phone when the app is installed, so the full timeline opens with no connection.
 - **Shortcuts (Android).** Long-press the icon for *Before Adam*, *Karbala — The Full Account* and *Comparative Religion*.
@@ -295,7 +301,7 @@ A live readership panel, opened from the header cell **The Chronicles Engagement
 
 - **Visits this hour, in the past 24 hours, this week, this month, this year and since launch** — each tile marks how much it has grown while the panel is open.
 - **Where readers are** — a dot-matrix world map in which each country lights up in gold as readers arrive from it (small states such as Singapore, Bahrain and Malta appear as markers), with the split by continent.
-- **Countries and regions** — ranked, with each country's total and share.
+- **Countries** — every country readers have come from, ranked, with its total, its share, and its visits today and this week. Search by name, sort by most visits, today or A–Z, show one continent at a time, and tap a country (in the list or on the map) to see its rank and figures and to mark it on the map. The European figure carried over from before country-level counting is noted separately; visits whose country could not be read at all are counted in the totals but never listed as a "country".
 - **The last 24 hours and the last 30 days** — visits per hour and per day; hover or tap a bar for the exact figure.
 - **Insights** — countries reached, the busiest hour (in the reader's own time), the busiest day, the daily average, the share opened in the installed app, and the last 7 days against the 7 before.
 - **What readers open, how they arrive (Google, Facebook, WhatsApp, Instagram, LinkedIn, direct…), and on what** — phone, computer or tablet; app or browser.
@@ -303,7 +309,7 @@ A live readership panel, opened from the header cell **The Chronicles Engagement
 
 **What is counted.** Every opening of any page — website or installed app, anywhere in the world, however many times the same reader returns. Search-engine crawlers and link previews are not counted. Openings made offline in the app are kept on the phone and counted, at the time they happened, once the connection returns.
 
-**Privacy.** No cookies, no names, no identifiers, and no IP address is stored. Each opening adds one to a small set of tallies — the hour, day, week, month and year (in UTC), the country, the page, how the visit arrived, the device class, and app-or-browser. The country is looked up from the connection by the free GeoJS or country.is services, or taken from the device's time zone if those are blocked.
+**Privacy.** No cookies, no names, no identifiers, and no IP address is stored. Each opening adds one to a small set of tallies — the hour, day, week, month and year (in UTC), the country, the page, how the visit arrived, the device class, and app-or-browser. The country is read from the connection: the site's own host (Netlify) answers at `/cc` with a redirect that carries the country code (the rules are in `_redirects`), and the free GeoJS and country.is services are asked at the same moment; the first good answer wins, so an ad-blocker or a slow service never costs the answer. Only if none answers is the country taken from the device's time zone, then from its language setting.
 
 **Where the figures live.** In the site owner's own Google Firebase Realtime Database on the free **Spark** plan — no card, no charges; if the free limits were ever reached the database pauses rather than billing. The database rules allow only one step up at a time on known keys: no one can lower, overwrite or delete a figure.
 
@@ -319,18 +325,19 @@ A live readership panel, opened from the header cell **The Chronicles Engagement
 |---|---|
 | **Stack** | Vanilla HTML, CSS and JavaScript. No framework, no dependencies, no build step. |
 | **Hosting** | Netlify, deployed automatically from this repository's `main` branch, served as static files at the custom domain thechronicles.live (DNS on Netlify). The old GitHub Pages address redirects every page to the same page on thechronicles.live. |
-| **External requests** | Google Fonts (*Cinzel*, *EB Garamond*, *JetBrains Mono*); once the tracker is on, one small write per opening to the site's Firebase database and one country lookup per visit (GeoJS, falling back to country.is). |
+| **External requests** | Google Fonts (*Cinzel*, *EB Garamond*, *JetBrains Mono*); once the tracker is on, one small write per opening to the site's Firebase database and one country lookup per visit (the site's own `/cc`, with GeoJS and country.is asked at the same moment). |
 | **Map data** | Natural Earth 1:110m land and boundaries, embedded directly — the globe works offline. |
 | **Rendering** | The overture sky and the globe are drawn on `<canvas>`, with static layers cached so each frame repaints only what moves. |
 | **Performance** | The timeline scroll is profiled at a steady 60 fps. Paint containment isolates each scrolling surface, and the timeline is taken out of the paint tree while the overture is showing. |
 | **Responsive** | Three layouts — laptop, phone portrait and phone landscape. |
-| **Accessibility** | Keyboard control of the introduction, header compass and globe; ARIA labels and states on interactive controls; `prefers-reduced-motion` respected throughout. |
-| **Browsers** | Current Chrome, Edge, Safari and Firefox. |
+| **Accessibility** | Keyboard control of the introduction, header compass and globe; the timeline lanes and every wide table scroll from the keyboard; button names match their visible words; ARIA labels and states on interactive controls; `prefers-reduced-motion` respected throughout, and small labels brighten when the reader asks for more contrast (`prefers-contrast: more`). Checked with axe-core (WCAG 2.1 AA). |
+| **Browsers** | Current Chrome, Edge, Safari, Samsung Internet and Firefox, on Windows, macOS, Android, iPhone and iPad. Fully supported back to the 2021 versions (Chrome and Edge 87, Safari 14.1 / iOS 14.5, Firefox 78, Samsung Internet 14); older browsers still open every page, with small spacing differences. Screens from 320 px wide. |
 | **App** | A Progressive Web App: `manifest.json` for installation (standalone display, maskable icons, shortcuts, install-dialog screenshots) and Apple's home-screen tags for iOS (touch icon, title, status bar, launch screens). |
 | **Service worker** | `sw.js`, scoped to the site folder. Network-first for the site's own files, revalidating with the server on every request (`cache: 'no-cache'`), with a six-second fallback to the saved copy and a styled offline screen for pages not yet saved. Google Fonts are cached for offline reading. It registers with `updateViaCache: 'none'`, so a new `sw.js` is never held back by the browser cache. |
 | **Engagement Tracker** | `app/app.js` sends one atomic multi-path update per opening to the Firebase Realtime Database REST API (`{".sv": {"increment": 1}}` on each tally). `app/hub.js` reads bounded key ranges (`orderBy="$key"`), computes the periods in UTC, applies carried-over figures only to their own periods, and renders the map from Natural Earth country shapes sampled on a 2° grid. Security rules permit only +1 steps on well-formed keys. Offline openings are queued in the browser and sent once, by one tab at a time. |
-| **Update notice** | `app/app.js` compares the open page's `Last-Modified` date with the live server's — on opening, on returning to the app, on reconnecting and every 15 minutes — and offers *Refresh* when a newer edition is live. |
+| **Update notice** | `app/app.js` compares the live page's version tag (Netlify's `ETag`, or `Last-Modified` where a server sends one) with the tag it saw when the page opened — on opening, on returning to the app, on reconnecting and every 15 minutes — and offers *Refresh* when a newer edition is live. |
 | **Analytics** | Google Analytics 4 through `app/consent.js`. Visitors whose device uses a European time zone are asked first and Analytics loads only on *Accept*; Google's consent defaults deny Analytics cookies for the EU, EEA, UK and Switzerland by location as a second check; everyone else is counted from the first visit. Advertising storage is always denied. *Cookie settings* in every footer reopens the panel; *Decline* deletes the `_ga` cookies. Nothing runs on the old GitHub Pages address or inside Google Translate's view. |
+| **Security** | `_headers` makes Netlify send, with every page: a Content-Security-Policy that lets the browser load scripts, styles, fonts and data only from the site and the services it really uses (Google Fonts, Google Analytics after consent, the Firebase tally, the two country lookups); `X-Frame-Options` and `frame-ancestors` so no other site can show The Chronicles inside a frame; `nosniff`; a referrer policy that shares only the domain; and a permissions policy that switches off camera, microphone, location, payment and USB. HTTPS-only (HSTS) is sent by Netlify. **If a new outside service is ever added** (a font, a widget, an embedded video), its address must be added to `_headers` as well, or browsers will block it. |
 | **Search and AI** | Each page carries schema.org JSON-LD (the site and its author on the timeline; an `Article` for each companion document, with its authors). `sitemap.xml` lists the pages, `robots.txt` admits search engines and AI crawlers by name, and `llms.txt` summarises the site for AI assistants. |
 | **App icon** | An original vector design — a dark maroon leather binding with gold tooling in the Islamic bookbinding tradition: a sunburst medallion (*shamsa*) with pendants, openwork corner pieces, a banded spine and an eight-point compass rose. Every PNG is rendered from `app/logo.svg`. |
 
@@ -358,7 +365,7 @@ The repository is the single source. **Netlify** deploys the `main` branch to **
 
 **Upload the contents, not the folder.** On your computer, open the folder that holds `index.html`, select everything inside it (Ctrl + A on Windows, ⌘ + A on a Mac) and drag that selection onto *Upload files*. Dragging the folder itself creates a second folder inside the repository, and the live site keeps showing the old files. The `app` folder is part of that selection and arrives with everything inside it.
 
-**Files whose names start with a dot or an underscore.** GitHub's drag-and-drop upload can silently skip `.nojekyll`. If it is ever missing from the repository, recreate it with **Add file → Create new file**, name it `.nojekyll`, leave it empty and commit. `_redirects` must also stay in the root.
+**Files whose names start with a dot or an underscore.** GitHub's drag-and-drop upload can silently skip `.nojekyll`. If it is ever missing from the repository, recreate it with **Add file → Create new file**, name it `.nojekyll`, leave it empty and commit. `_redirects` and `_headers` must also stay in the root.
 
 **`.nojekyll` must stay in the repository root.** It tells GitHub Pages to serve these hand-written files exactly as they are, rather than passing them through Jekyll. Without it, Pages can build the site from `README.md` instead and show this file in place of the timeline. The file is intentionally empty.
 
@@ -368,7 +375,7 @@ The repository is the single source. **Netlify** deploys the `main` branch to **
 
 **The app files.** `manifest.json` and `sw.js` must stay in the repository root, next to `index.html` — the service worker only covers the folder it sits in. The `app/` folder must keep its name and its `splash/` subfolder.
 
-**Updating content never touches the app files.** Replace the pages as usual and every installed app picks up the change. Only if the caching logic or the list of saved files inside `sw.js` is ever changed should its `VERSION` line be raised (it is `'v5'` since the 27 October 2026 update, which added `app/support.js`), so phones discard the old saved copies.
+**Updating content never touches the app files.** Replace the pages as usual and every installed app picks up the change. Only if the caching logic or the list of saved files inside `sw.js` is ever changed should its `VERSION` line be raised (it is `'v6'` since the 3 November 2026 update, which made the saved copies match Netlify's lower-case addresses such as `/aboutme`), so phones discard the old saved copies.
 
 **Adding a new companion page.** Copy the block between `<!-- ═══ THE CHRONICLES APP` and `<!-- ═══ /APP ═══ -->` from any existing page into the new page's `<head>`, and add the file name to the `PRECACHE` list in `sw.js` (then raise `VERSION`) if it should be readable offline.
 
@@ -396,7 +403,7 @@ The site stays free; readers can help run it through **Patreon** ([patreon.com/T
 
 ## Copyright, analytics and privacy
 
-**Copyright.** Every page carries its notice in the footer (on the timeline, in the masthead and on the opening screen): © 2026 Chaudhry Muhammad Rayyan Shahid for the timeline, *Karbala* and About the Author; © 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid for *Before Adam* and *Comparative Religion*. `LICENSE` states the terms: all rights reserved, short quotation with attribution and a link welcome.
+**Copyright.** Every page carries its notice in the footer (on the timeline, in the masthead and on the opening screen): © 2026 Chaudhry Muhammad Rayyan Shahid for the timeline, *Karbala* and About the Author; © 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid for *Before Adam* and *Comparative Religion*. `LICENSE` states the terms: all rights reserved, short quotation with attribution and a link welcome. Each page also names its copyright holder and links `LICENSE` in its head and structured data, so search engines and AI services attribute it correctly; `llms.txt` gives AI assistants the same terms and the form of citation. A passage of 200 characters or more copied from any page carries its source (title, author, address and copyright line) beneath it. `security.txt` gives the address for reporting a security problem, a fake copy of the site, or anyone asking for money in its name, and the Help panel tells readers that The Chronicles never asks for money by message, call, email or social media.
 
 **Analytics.** The Google Analytics property is *The Chronicles* (Measurement ID `G-BKRDH90677`), set on the `GA_ID` line of `app/consent.js`. With no real ID there, the file does nothing. After the first deploy, link the property to Search Console in Google Analytics (Admin → Product links → Search Console links) to see search queries beside visits.
 

@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <script>/* Old GitHub Pages address: send visitors to the same page on thechronicles.live and stop this copy loading */if(/\.github\.io$/.test(location.hostname)){location.replace('https://thechronicles.live'+location.pathname.replace(/^\/THE-CHRONICLE/,'')+location.search+location.hash);document.write('<plaintext style="display:none">');}</script>
 <link rel="canonical" href="https://thechronicles.live/comparative_religion">
+<meta name="copyright" content="© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.">
+<link rel="license" href="https://thechronicles.live/LICENSE">
 <meta property="og:url" content="https://thechronicles.live/comparative_religion">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Comparative Religion — THE CHRONICLES × POLYHISTORS INSTITUTE</title>
@@ -119,18 +121,18 @@ a{color:inherit}
 
 /* ─── LIVING SKY ────────────────────────────────────────── */
 #sky{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   background:
     radial-gradient(ellipse 120% 70% at 50% -10%, rgba(30,52,110,0.42) 0%, transparent 62%),
     radial-gradient(ellipse 90% 55% at 82% 22%, rgba(88,48,140,0.20) 0%, transparent 60%),
     radial-gradient(ellipse 80% 50% at 14% 72%, rgba(20,74,110,0.20) 0%, transparent 60%),
     linear-gradient(180deg, var(--navy0) 0%, var(--void) 45%, #04070F 100%);
 }
-#starfield{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
-#geometry{position:fixed;inset:0;z-index:0;pointer-events:none;display:block;opacity:.5}
-#links{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+#starfield{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
+#geometry{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block;opacity:.5}
+#links{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
 #nebula{
-  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.68;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;opacity:.68;
   background:
     radial-gradient(circle at 24% 18%, rgba(120,86,190,.16) 0%, transparent 34%),
     radial-gradient(circle at 76% 62%, rgba(40,120,170,.14) 0%, transparent 36%),
@@ -146,13 +148,13 @@ a{color:inherit}
    Each pulses on its own long cycle so the sky is never twice the
    same: emerald cool, violet warm, and a rare sapphire spike. */
 #aurora{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   mix-blend-mode:screen;overflow:hidden;
 }
 #aurora::before,
 #aurora::after,
 #aurora > i{
-  content:'';position:absolute;inset:-10% -10% 30% -10%;
+  content:'';position:absolute;top:-10%;right:-10%;bottom:30%;left:-10%;inset:-10% -10% 30% -10%;
   filter:blur(38px);pointer-events:none;
 }
 /* Emerald sheet — biggest, longest cycle, most of the time visible */
@@ -915,7 +917,7 @@ th[data-ch="oth"]{color:var(--oth-l)}
   transition:top .32s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s;
 }
 #rail-marker::after{
-  content:'';position:absolute;inset:3px;border-radius:50%;
+  content:'';position:absolute;top:3px;right:3px;bottom:3px;left:3px;inset:3px;border-radius:50%;
   background:var(--gold-l);animation:railPulse 2.6s ease-in-out infinite;
 }
 @keyframes railPulse{0%,100%{opacity:.55;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
@@ -1008,7 +1010,7 @@ body.no-script .ev-pl{display:none}
 
 /* ─── SEARCH ────────────────────────────────────────────── */
 #searchwrap{
-  position:fixed;inset:0;z-index:420;display:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:420;display:none;
   background:rgba(3,6,15,.86);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   padding:12vh 20px 20px;
@@ -1467,7 +1469,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 
 /* Keyboard shortcut overlay */
 #keys{
-  position:fixed;inset:0;z-index:520;display:none;
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:520;display:none;
   align-items:center;justify-content:center;padding:24px;
   background:rgba(3,6,15,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
@@ -1703,9 +1705,14 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   .gbar-fill,.ring-arc,.demo2-fill,.proj-line{animation:none!important;transition:none!important}
 }
 
+
+/* Narrowest phones (320 px): the header fits without sideways scrolling */
+@media (max-width:350px){header{padding:8px 8px 6px;gap:5px}.hdr-back{padding:5px 6px;letter-spacing:.05em}.hdr-brand-title{letter-spacing:.03em}.hdr-brand-collab,.hdr-brand-sub{letter-spacing:0}}
+@media (prefers-contrast: more){:root{--t3:#B3AA92;--t4:#A39A84;--gold-d:#C9A84C;--jud:#9CC0F0;--chr:#F09CB0;--isl:#43D89A;--hin:#F7A480;--bud:#F5CE72;--sik:#8FE0EC;--oth:#C6BAF0;--acad:#57BEE4;--cont:#E88A8A}.pin-hint{opacity:1}}
 </style>
 <!-- ═══ THE CHRONICLES APP — install, icons, launch screens, offline + auto-update ═══ -->
 <link rel="manifest" href="manifest.json">
+<script>/* Samsung Internet builds its own app package from this manifest, and on newer Android phones Google Play Protect blocks it ("Unsafe app blocked … built for an older version of Android"). There the manifest is withdrawn, so Samsung offers only a plain home-screen shortcut; the app itself is installed from Chrome (see app/app.js and the App panel). */if(/SamsungBrowser\//.test(navigator.userAgent)){var chxM=document.querySelector('link[rel="manifest"]');if(chxM)chxM.parentNode.removeChild(chxM);}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="app/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1730,7 +1737,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 <script src="app/consent.js" defer></script>
 <script src="app/support.js" defer></script>
 <!-- ═══ /APP ═══ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Comparative Religion — Their Claims, Their Texts, and Where They Genuinely Differ","description":"Comparative Religion — the living traditions in their own vocabulary, with graded sources. Judaism, Christianity and Islam in depth, alongside the Dharmic, East Asian and Indigenous traditions. THE CHRONICLES in collaboration with POLYHISTORS INSTITUTE.","url":"https://thechronicles.live/comparative_religion","mainEntityOfPage":"https://thechronicles.live/comparative_religion","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.","headline":"Comparative Religion — Their Claims, Their Texts, and Where They Genuinely Differ","description":"Comparative Religion — the living traditions in their own vocabulary, with graded sources. Judaism, Christianity and Islam in depth, alongside the Dharmic, East Asian and Indigenous traditions. THE CHRONICLES in collaboration with POLYHISTORS INSTITUTE.","url":"https://thechronicles.live/comparative_religion","mainEntityOfPage":"https://thechronicles.live/comparative_religion","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
 </head>
 <body>
 
@@ -1966,7 +1973,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   and observed that traditions weight them very differently. It is the framework this page follows,
   and it explains why some chapters below spend more space on law than on doctrine.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Dimension, What it covers, A tradition that leans on it heavily — scroll sideways to see every column">
   <table>
     <thead><tr><th style="width:34px">#</th><th>Dimension</th><th>What it covers</th><th>A tradition that leans on it heavily</th></tr></thead>
     <tbody>
@@ -3103,7 +3110,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   <p>The intuitive order is wrong. Letters come before gospels, and the earliest Christian writings we
   possess were composed by a man who never met Jesus during his lifetime.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Text, Usual scholarly date, Note — scroll sideways to see every column">
   <table>
     <thead><tr><th>Text</th><th>Usual scholarly date</th><th>Note</th></tr></thead>
     <tbody>
@@ -3257,7 +3264,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   recognise two, baptism and the Lord's Supper, and frequently call them <em>ordinances</em> rather
   than sacraments, which is not a synonym but a different account of what is happening.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Position, Held by, What is claimed about the bread and wine — scroll sideways to see every column">
   <table>
     <thead><tr><th>Position</th><th>Held by</th><th>What is claimed about the bread and wine</th></tr></thead>
     <tbody>
@@ -3487,7 +3494,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 
   <div class="section-label">THE SIX ARTICLES OF FAITH &mdash; ARKĀN AL-ĪMĀN</div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Article, What is affirmed, Why it matters in practice — scroll sideways to see every column">
   <table>
     <thead><tr><th style="width:34px">#</th><th>Article</th><th>What is affirmed</th><th>Why it matters in practice</th></tr></thead>
     <tbody>
@@ -3520,7 +3527,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   up. One is a statement, one is bodily, one is financial, one is appetitive, one is a journey.
   Between them they claim the tongue, the body, the wealth, the desires and the time of a life.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Pillar, What it requires, The point of it — scroll sideways to see every column">
   <table>
     <thead><tr><th style="width:34px">#</th><th>Pillar</th><th>What it requires</th><th>The point of it</th></tr></thead>
     <tbody>
@@ -4245,7 +4252,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 
   <div class="section-label">5 &middot; IS PROPHECY CLOSED?</div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Tradition, Position, Consequence — scroll sideways to see every column">
   <table>
     <thead><tr><th>Tradition</th><th>Position</th><th>Consequence</th></tr></thead>
     <tbody>
@@ -4752,7 +4759,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
     <span class="ev-ref" translate="no">Chāndogya Upaniṣad 6.8.7 &middot; tat tvam asi &middot; one of the four MAHĀVĀKYAS, the &lsquo;great sayings,&rsquo; and the text every school below must account for</span>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: School, Founder &amp; date, The relation of self to ultimate reality — scroll sideways to see every column">
   <table>
     <thead><tr><th>School</th><th>Founder &amp; date</th><th>The relation of self to ultimate reality</th><th>What liberation is</th></tr></thead>
     <tbody>
@@ -5028,7 +5035,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 
   <div class="section-label">THREE VEHICLES &mdash; DIFFERENT GOALS, NOT JUST DIFFERENT STYLES</div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Vehicle, Where, Canon — scroll sideways to see every column">
   <table>
     <thead><tr><th>Vehicle</th><th>Where</th><th>Canon</th><th>The ideal</th></tr></thead>
     <tbody>
@@ -5860,7 +5867,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   petition, praise, obligation, recitation, meditation and remembrance, and in several traditions on
   this page it is aimed at no one at all.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Tradition, Daily requirement, Posture &amp; direction — scroll sideways to see every column">
   <table>
     <thead><tr><th>Tradition</th><th>Daily requirement</th><th>Posture &amp; direction</th><th>Language</th><th>What the act primarily is</th></tr></thead>
     <tbody>
@@ -5907,7 +5914,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   reveals what it thinks a person is. Read the death column first: it is the most diagnostic of the
   four.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Tradition, Birth, Coming of age — scroll sideways to see every column">
   <table>
     <thead><tr><th>Tradition</th><th>Birth</th><th>Coming of age</th><th>Marriage</th><th>Death</th></tr></thead>
     <tbody>
@@ -5951,7 +5958,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   <h3 class="chapter-title">The Traditions Side by Side</h3>
   <div class="chapter-when">NINE TRADITIONS &middot; SEVEN QUESTIONS &middot; AND A TOOL FOR ANY PAIR</div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Tradition, Ultimate reality, Central texts — scroll sideways to see every column">
   <table>
     <thead><tr><th>Tradition</th><th>Ultimate reality</th><th>Central texts</th><th>The human problem</th><th>The solution</th><th>Where it ends</th></tr></thead>
     <tbody>
@@ -6290,7 +6297,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   redundancy architecture, and it is the reason the manuscript question, which dominates the study of
   the New Testament, occupies a structurally different place in the study of the Qur'an.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Manuscript, Radiocarbon range, What it shows — scroll sideways to see every column">
   <table>
     <thead><tr><th>Manuscript</th><th>Radiocarbon range</th><th>What it shows</th></tr></thead>
     <tbody>
@@ -6546,7 +6553,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
     <span class="ev-ref" translate="no">Mark 12:29, quoting Deuteronomy 6:4 &middot; the single most important datum in this section. Asked to name the greatest commandment, he answers with the Jewish declaration of divine unity — and the scribe agrees with him, adding <em>there is no other besides Him</em> (12:32), and is told he is not far from the kingdom</span>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Reference, What is said, What it establishes — scroll sideways to see every column">
   <table>
     <thead><tr><th>Reference</th><th>What is said</th><th>What it establishes</th></tr></thead>
     <tbody>
@@ -6707,7 +6714,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
     <p>What follows is what the record <em>does</em> support, and it is more than enough.</p>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Date, Event, What actually changed — scroll sideways to see every column">
   <table>
     <thead><tr><th>Date</th><th>Event</th><th>What actually changed</th></tr></thead>
     <tbody>
@@ -7096,7 +7103,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   neighbours. Read a row across and notice who was alive at the same time. Dates before roughly 500
   BCE are approximate and several are actively disputed; the disputed ones are marked.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Table: Period, West Asia &amp; the Abrahamic line, South Asia — scroll sideways to see every column">
   <table>
     <thead><tr><th>Period</th><th>West Asia &amp; the Abrahamic line</th><th>South Asia</th><th>East Asia &amp; elsewhere</th></tr></thead>
     <tbody>
@@ -7674,7 +7681,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
     <a class="footer-back" href="AboutMe.html">About</a>
     <a class="footer-back" href="#top">&uarr; Top</a>
   </div>
-  <div class="chx-legal" style="margin:22px auto 0;max-width:680px;padding-inline:30px;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;line-height:1.6;color:var(--t2);letter-spacing:.01em;text-transform:none">© 2026 <span translate="no">Ahmad Maaz Ali</span> &amp; <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES × Polyhistors Institute</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
+  <div class="chx-legal" style="margin:22px auto 0;max-width:680px;padding-left:30px;padding-right:30px;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;line-height:1.6;color:var(--t2);letter-spacing:.01em;text-transform:none">© 2026 <span translate="no">Ahmad Maaz Ali</span> &amp; <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES × Polyhistors Institute</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
 </footer>
 
 <button id="totop" type="button" aria-label="Back to top">&uarr;</button>

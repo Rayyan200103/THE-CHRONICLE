@@ -577,7 +577,8 @@
   var PROXY = /\.translate\.goog$/i.test(host);                 // inside Google's translated view
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host);    // a test copy on this computer
   var QS = new URLSearchParams(location.search);
-  var PAGE = decodeURIComponent(location.pathname.split('/').pop() || 'index.html');
+  var PAGE = location.pathname.split('/').pop() || 'index.html';
+  try { PAGE = decodeURIComponent(PAGE); } catch (e) {}
   if (!PAGE || PAGE === 'index') PAGE = 'index.html';
   else if (!/\.html?$/i.test(PAGE)) PAGE = PAGE + '.html';       // hosts that serve pages without ".html"
 
@@ -712,7 +713,7 @@
       'font:600 9.5px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;white-space:nowrap;' +
       'transition:border-color .2s,background .2s,color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}',
     '.chl-globe svg{width:15px;height:15px;flex:none;display:block}',
-    '.chl-globe{position:relative}.chl-globe::before{content:"";position:absolute;inset:-8px -4px}',
+    '.chl-globe{position:relative}.chl-globe::before{content:"";position:absolute;top:-8px;right:-4px;bottom:-8px;left:-4px;inset:-8px -4px}',
     '.chl-globe:hover{border-color:var(--chl-gold-l);background:rgba(201,168,76,.15);color:#FFE7A3}',
     '.chl-globe:focus-visible{outline:none;border-color:var(--chl-gold-l);box-shadow:0 0 0 3px rgba(201,168,76,.28)}',
     '.chl-globe .chl-code{display:inline-block;padding-top:1px}',
@@ -729,7 +730,7 @@
     '.chl-at-float{position:fixed;top:12px;right:12px;z-index:2147482000;background:rgba(14,5,3,.8)}',
     '@media (max-width:720px){.chl-globe{height:26px;padding:0 8px 0 7px;font-size:9px;gap:5px}.chl-globe svg{width:14px;height:14px}header>.chl-at-hdr{padding:0 7px}header>.chl-at-hdr .chl-code{display:none}}',
     /* the panel */
-    '.chl-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));' +
+    '.chl-ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));' +
       'background:rgba(6,2,3,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .22s ease}',
     '.chl-ov.on{opacity:1}',
     'html.chl-open body{overflow:hidden}',
@@ -759,7 +760,7 @@
     '.chl-pn[dir=rtl] .chl-q input{padding:0 38px 0 14px}',
     '.chl-q input::placeholder{color:rgba(168,148,110,.8)}',
     '.chl-q input:focus{border-color:var(--chl-gold-l);box-shadow:0 0 0 3px rgba(201,168,76,.18)}',
-    '.chl-q svg{position:absolute;top:50%;inset-inline-start:13px;width:16px;height:16px;transform:translateY(-50%);color:var(--chl-mut);pointer-events:none}',
+    '.chl-q svg{position:absolute;top:50%;left:13px;inset-inline-start:13px;width:16px;height:16px;transform:translateY(-50%);color:var(--chl-mut);pointer-events:none}',
     '.chl-msg{margin:0 22px 10px;padding:12px 14px;border-radius:12px;border:1px solid rgba(201,168,76,.32);background:rgba(201,168,76,.08);font-size:15px;line-height:1.55;color:var(--chl-ink)}',
     '.chl-msg .chl-alt{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}',
     '.chl-msg .chl-alt button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid rgba(201,168,76,.5);color:var(--chl-gold-l);font:15px/1.2 system-ui,"Noto Sans",sans-serif}',
@@ -844,7 +845,7 @@
     var c = TR || 'en';
     var code = (canon(c) || c).split('-')[0].toUpperCase();
     b.querySelector('.chl-code').textContent = code;
-    var lbl = T('lang') + (T('lang') !== 'Language' ? ' · Language' : '') + ' — ' + (TR ? own(TR) : 'English');
+    var lbl = code + ' · ' + T('lang') + (T('lang') !== 'Language' ? ' · Language' : '') + ' — ' + (TR ? own(TR) : 'English');
     b.setAttribute('aria-label', lbl);
     b.title = lbl;
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(b); });

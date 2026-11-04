@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <script>/* Old GitHub Pages address: send visitors to the same page on thechronicles.live and stop this copy loading */if(/\.github\.io$/.test(location.hostname)){location.replace('https://thechronicles.live'+location.pathname.replace(/^\/THE-CHRONICLE/,'')+location.search+location.hash);document.write('<plaintext style="display:none">');}</script>
 <link rel="canonical" href="https://thechronicles.live/karbala">
+<meta name="copyright" content="© 2026 Chaudhry Muhammad Rayyan Shahid. All rights reserved.">
+<link rel="license" href="https://thechronicles.live/LICENSE">
 <meta property="og:url" content="https://thechronicles.live/karbala">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070604">
@@ -39,12 +41,12 @@
   --crimson:#A02840;--navy:#2A4A88;--purple:#7A4A9A;--green:#2E7A46;
   --nav-w:296px;
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'EB Garamond',Georgia,serif;background:var(--bg0);color:var(--t1);
   line-height:1.78;font-size:16.5px;-webkit-font-smoothing:antialiased;
   background-image:radial-gradient(ellipse at 22% -8%,rgba(201,168,76,.05) 0%,transparent 52%),
                    radial-gradient(ellipse at 82% 108%,rgba(160,40,64,.045) 0%,transparent 52%)}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+body::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.16) 3px)}
 
 /* ═══ PROGRESS ═══ */
@@ -104,8 +106,8 @@ header{position:fixed;top:0;left:0;right:0;height:62px;z-index:100;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nv2:hover{color:var(--t2);background:rgba(201,168,76,.035)}
 .nv2.on{color:var(--gold);border-left-color:var(--gold-d)}
-#navOv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:89;
-  backdrop-filter:blur(3px)}
+#navOv{display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(0,0,0,.72);z-index:89;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 
 /* ═══ MAIN ═══ */
 main{margin-left:var(--nav-w);padding:62px 0 96px;position:relative;z-index:1}
@@ -328,9 +330,13 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
   .tbl-scroll,.fig-wrap{overflow:visible;border:1px solid #bbb}
   .kb-svg{min-width:0}
 }
+
+/* Narrowest phones (320 px): the header fits without sideways scrolling */
+@media (max-width:350px){header{padding:0 7px;gap:5px}.h-act{gap:4px}.hlink{padding:5px 6px;letter-spacing:.06em}.hb-t{letter-spacing:.06em}.hb-s{letter-spacing:.08em}}
 </style>
 <!-- ═══ THE CHRONICLES APP — install, icons, launch screens, offline + auto-update ═══ -->
 <link rel="manifest" href="manifest.json">
+<script>/* Samsung Internet builds its own app package from this manifest, and on newer Android phones Google Play Protect blocks it ("Unsafe app blocked … built for an older version of Android"). There the manifest is withdrawn, so Samsung offers only a plain home-screen shortcut; the app itself is installed from Chrome (see app/app.js and the App panel). */if(/SamsungBrowser\//.test(navigator.userAgent)){var chxM=document.querySelector('link[rel="manifest"]');if(chxM)chxM.parentNode.removeChild(chxM);}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="app/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -355,7 +361,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <script src="app/consent.js" defer></script>
 <script src="app/support.js" defer></script>
 <!-- ═══ /APP ═══ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Karbala — The Full Story: Causes, Events, Aftermath, and Significance","description":"Karbala — the full sourced account: causes, events, aftermath, Shia theological significance and the Sunni perspective. 10 Muharram 61 AH / 10 October 680 CE. Part of THE CHRONICLES by Chaudhry Rayyan.","url":"https://thechronicles.live/karbala","mainEntityOfPage":"https://thechronicles.live/karbala","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Chaudhry Muhammad Rayyan Shahid. All rights reserved.","headline":"Karbala — The Full Story: Causes, Events, Aftermath, and Significance","description":"Karbala — the full sourced account: causes, events, aftermath, Shia theological significance and the Sunni perspective. 10 Muharram 61 AH / 10 October 680 CE. Part of THE CHRONICLES by Chaudhry Rayyan.","url":"https://thechronicles.live/karbala","mainEntityOfPage":"https://thechronicles.live/karbala","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"}}</script>
 </head>
 <body>
 
@@ -588,7 +594,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <p>“Hurr, as thy mother has named thee Hurr (a free man), thou art Hurr in this world and the hereafter.” — Husayn, on Hurr's death in battle.</p>
 </section>
 <section id="part-4-the-day-of-ashura-10-muharram-61-ah-10-octobe" class="sec">
-<h2 class="h1"><span class="h1-i">Ⅳ</span>Part 4 — The Day of Ashura: 10 Muharram, 61 <span class="ah">AH</span> (10 October, 680 CE)</h2>
+<h2 class="h1"><span class="h1-i">Ⅳ</span><span>Part 4 — The Day of Ashura: 10 Muharram, 61 <span class="ah">AH</span> (10 October, 680 CE)</span></h2>
 <h3 id="4-1-the-battle-s-shape" class="h2">4.1 The battle's shape</h3>
 <p>The numerical mismatch is the most consistently reported fact across every source tier, though the exact figures vary: Husayn's retinue mustered perhaps 72 fighting men, against an Umayyad force early sources put around 4,000 and some Shia sources put far higher (up to 30,000). The lower figure (~4,000) is closer to what the earliest chronicles (Tabari, drawing on Abu Mikhnaf) support.</p>
 <h3 id="4-2-the-fighting" class="h2">4.2 The fighting</h3>

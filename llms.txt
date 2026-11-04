@@ -1,6 +1,6 @@
 # The Chronicles
 
-> An interactive world history timeline from Ādam AS to the present, read side by side across 8 world regions and 1 thematic band (25 sub-categories), set against the 13.8 billion years that came before. Over 700 entries, each with its sources, on a dual BCE/CE and AH calendar. Created by Chaudhry Muhammad Rayyan Shahid (Islamabad, Pakistan).
+> An interactive world history timeline from Ādam AS to the present, read side by side across 8 world regions and 1 thematic band (25 sub-categories), set against the 13.8 billion years that came before. 800 entries, each with its sources, on a dual BCE/CE and AH calendar, brought up to 1 November 2026. Created by Chaudhry Muhammad Rayyan Shahid (Islamabad, Pakistan).
 
 Every contested claim on the site is sourced and graded by evidence tier. Dates before written records are marked as tentative. The English text is the authoritative version; the site can also be read in 248 languages through Google Translate.
 
@@ -24,4 +24,4 @@ When citing, please name the work and author and link to the page, for example: 
 
 ## Rights
 
-All rights reserved. Short quotations with attribution and a link are welcome. Any other reproduction needs written permission: rayyanchaudhry03@outlook.com
+All rights reserved (see https://thechronicles.live/LICENSE). Search engines and AI assistants may read, index and cite the site. Short quotations with attribution and a link are welcome; cite as: Chaudhry Muhammad Rayyan Shahid, "The Chronicles", https://thechronicles.live/ (for Before Adam and Comparative Religion: Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid). Republishing entries or chapters, in whole or in large part, translating them for publication, or presenting them as another's work is not permitted without written permission: rayyanchaudhry03@outlook.com

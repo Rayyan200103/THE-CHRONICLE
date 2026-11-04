@@ -23,9 +23,13 @@
    kept for offline use, and a page opened without ".html"
    (thechronicles.live/karbala) shares the saved copy of karbala.html.
    v5 (27 Oct 2026): the Support panel (support.js) is kept for offline use.
+   v6 (3 Nov 2026): saved copies are filed under lower-case addresses, so About Me
+   (served by Netlify at /aboutme) opens offline too.
+   v7 (5 Nov 2026): the tracker's country answer (/cc and app/cc.txt) always goes to
+   the network and is never saved, since it differs for every reader.
    ═══════════════════════════════════════════════════════════════════════ */
 
-const VERSION = 'v5';
+const VERSION = 'v7';
 const CORE    = 'chronicles-core-'    + VERSION;   // pages + app shell
 const FONTS   = 'chronicles-fonts-'   + VERSION;   // Google Fonts (CSS + files)
 const KEEP    = [CORE, FONTS];
@@ -65,7 +69,7 @@ self.addEventListener('install', event => {
     await Promise.all(PRECACHE.map(async url => {
       try {
         const res = await fetch(new Request(url, { cache: 'reload' }));
-        if (res.ok) await cache.put(url, await clean(res));
+        if (res.ok) await cache.put(cacheKey(new URL(url, self.location.href).href), await clean(res));
       } catch (e) { /* offline or missing — skip, it will be cached on first visit */ }
     }));
     await self.skipWaiting();      // a new worker takes over at once
@@ -105,6 +109,9 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   const scope = new URL(self.registration.scope);
   if (!url.pathname.startsWith(scope.pathname)) return;
+  // The reader's country (Engagement Tracker) is different for everyone: never saved.
+  const rest = url.pathname.slice(scope.pathname.length);
+  if (rest === 'cc' || rest === 'app/cc.txt') return;
 
   event.respondWith(networkFirst(event));
 });
@@ -184,8 +191,9 @@ async function staleWhileRevalidate(req, name, event) {
 function cacheKey(href) {
   const u = new URL(href);
   u.search = ''; u.hash = '';
+  u.pathname = u.pathname.toLowerCase();
   const scope = new URL(self.registration.scope);
-  if (u.pathname === scope.pathname) u.pathname = scope.pathname + 'index.html';
+  if (u.pathname === scope.pathname.toLowerCase()) u.pathname = scope.pathname.toLowerCase() + 'index.html';
   // A page asked for without its extension is the same saved file.
   else if (/\/[^\/.]+$/.test(u.pathname)) u.pathname += '.html';
   return u.href;

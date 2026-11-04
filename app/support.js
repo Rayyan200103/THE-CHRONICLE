@@ -122,7 +122,7 @@
 
   /* ── styles ───────────────────────────────────────────────────────────── */
   var CSS = [
-    '.sp-ov{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:22px;',
+    '.sp-ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:22px;',
     'background:rgba(8,1,3,.82);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .28s ease}',
     '.sp-ov[hidden]{display:none!important}.sp-ov.on{opacity:1}',
     '.sp-sheet{position:relative;display:flex;flex-direction:column;width:min(880px,100%);max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);',
@@ -446,6 +446,7 @@
       (LOCAL_PAY ? pakistanHtml() : '') +
       '<div class="sp-founders"><div class="sp-k">Founding supporters</div>' + founders + '</div>' +
       '<p class="sp-contact"><b>Business collaborations, feedback and exclusive sessions:</b> please write to ' + mail('The Chronicles: collaboration') + '.</p>' +
+      '<p class="sp-contact sp-safe"><b>Safe giving.</b> The Chronicles asks for support only here, on thechronicles.live, through the Patreon and Gumroad buttons and the details shown in this panel. It never asks for money by message, call, email or social media. If anyone does, it is not The Chronicles: please report it to ' + mail('Report a suspected scam') + '.</p>' +
       '<div class="sp-share"><p>Cannot support right now? <b>Sharing The Chronicles helps just as much.</b></p>' +
         '<button type="button" class="sp-btn ghost" data-sp-share>Share the site</button></div>';
 

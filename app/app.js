@@ -48,6 +48,18 @@
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
+  // Samsung Internet builds its own app package, which Google Play Protect blocks on newer
+  // Android; there the reader is sent to Chrome to install (the manifest is withdrawn in each page).
+  var isSamsung = /SamsungBrowser\//.test(ua);
+  var CHROME_STORE = 'https://play.google.com/store/apps/details?id=com.android.chrome';
+  // An Android 'intent' address: opens the page in Chrome, or Chrome's Play Store page if it is missing.
+  function chromeURL(href) {
+    try {
+      var u = new URL(href || location.href, location.href);
+      return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;' +
+        'S.browser_fallback_url=' + encodeURIComponent(CHROME_STORE) + ';end';
+    } catch (e) { return CHROME_STORE; }
+  }
 
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
@@ -166,7 +178,7 @@
   }
 
   /* ── 3 · a way home from About Me, inside the app ────────────────────── */
-  if (standalone && /^AboutMe\.html$/i.test(PAGE)) {
+  if (standalone && /^aboutme(\.html)?$/i.test(PAGE)) {
     document.addEventListener('DOMContentLoaded', function () {
       var a = document.createElement('a');
       a.className = 'chx-home';
@@ -185,14 +197,20 @@
   // (from GitHub, or from the phone's kept copy when offline). A HEAD request
   // asks GitHub for the date of the current file without downloading it.
   var shown = Date.parse(document.lastModified);
-  var lastCheck = 0, updateShown = false;
+  var lastCheck = 0, updateShown = false, firstTag = null;
+  // Netlify answers with an ETag and no Last-Modified. The first answer after opening is the
+  // edition on screen; a different tag later means a new edition has been deployed.
+  function tagOf(r) { return String(r.headers.get('etag') || '').replace(/^W\//, '').replace(/-df"?$/, '').replace(/"/g, ''); }
   function checkForEdition() {
-    if (PROXY || updateShown || !/^https?:$/.test(location.protocol) || !navigator.onLine || isNaN(shown)) return;
+    if (PROXY || updateShown || !/^https?:$/.test(location.protocol) || !navigator.onLine) return;
     lastCheck = Date.now();
     fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' })
       .then(function (r) {
-        var lm = r.ok ? Date.parse(r.headers.get('last-modified') || '') : NaN;
-        if (!isNaN(lm) && lm - shown > 2000) {
+        if (!r.ok) return;
+        var lm = Date.parse(r.headers.get('last-modified') || ''), tag = tagOf(r);
+        var newer = (!isNaN(lm) && !isNaN(shown) && lm - shown > 2000) || (tag && firstTag && tag !== firstTag);
+        if (tag && !firstTag) firstTag = tag;
+        if (newer) {
           updateShown = true;
           if (swReg) swReg.update().catch(function () {});
           toast({
@@ -233,7 +251,7 @@
   var SHARE_ICON = '<svg class="chx-share" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.5 1v8.6M3.6 3.8 6.5 1l2.9 2.8" fill="none" stroke="#F0D98E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 6H2.2v7.8h8.6V6H8.6" fill="none" stroke="#F0D98E" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 
   // The browser's own install dialog, where the browser offers one (Chrome,
-  // Edge, Samsung Internet). Resolves 'accepted', 'dismissed' or 'unavailable'.
+  // Edge; not Samsung Internet, where the manifest is withdrawn). Resolves 'accepted', 'dismissed' or 'unavailable'.
   function promptInstall() {
     var p = deferredPrompt;
     if (!p) return Promise.resolve('unavailable');
@@ -258,6 +276,15 @@
         text: 'Add it to your home screen — opens full-screen, reads offline, and updates itself.',
         buttons: [
           { label: 'Install', action: function () { hideToast(); promptInstall(); } },
+          { label: 'Not now', ghost: true, action: dismiss }
+        ]
+      });
+    } else if (isSamsung) {
+      toast({
+        title: 'INSTALL WITH CHROME',
+        text: 'Samsung Internet’s own app installer is blocked by Google Play Protect on newer phones. Open The Chronicles in <b>Chrome</b> to install it safely.',
+        buttons: [
+          { label: 'Open in Chrome', action: function () { store(DISMISS_KEY, String(Date.now())); hideToast(); location.href = chromeURL(location.href); } },
           { label: 'Not now', ghost: true, action: dismiss }
         ]
       });
@@ -421,29 +448,63 @@
       .catch(function (e) { clearTimeout(t); throw e; });
   }
 
-  // The country, from the connection (GeoJS, then country.is — both free and
-  // keyless), falling back to the device's time zone. Kept for the session so a
-  // reader moving between pages is looked up once.
+  // The device's language region (en-GB → GB), used only when the time zone gives nothing.
+  function langCountry() {
+    try {
+      var l = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < l.length; i++) {
+        var m = /^[a-z]{2,3}(?:[-_][A-Za-z]{4})?[-_]([A-Za-z]{2})(?:$|[-_])/.exec(String(l[i] || ''));
+        if (m && !NOT_COUNTRIES[m[1].toUpperCase()]) return m[1].toUpperCase();
+      }
+    } catch (e) {}
+    return null;
+  }
+  function localCountry() { return tzCountry() || langCountry(); }
+
+  // The site's own address answers with the reader's country: Netlify's edge knows it from
+  // the connection and redirects /cc to /app/cc.txt?c=XX (rules in _redirects). Being part
+  // of the site itself, it is not blocked as a third-party tracker.
+  function firstPartyCountry() {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 2600);
+    return fetch(new URL('cc', ROOT).href, { cache: 'no-store', credentials: 'omit', redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(t);
+        var m = /[?&]c=([A-Za-z]{2})(?:&|$)/.exec(r.url || '');
+        if (!m) throw new Error('no country');
+        return m[1];
+      }, function (e) { clearTimeout(t); throw e; });
+  }
+
+  // The country of every opening, from the connection: the site's own edge, GeoJS and
+  // country.is are asked at the same moment and the first good answer wins (one blocked
+  // or slow service never costs the answer). Only if all three fail does the device's
+  // time zone decide, then its language. Kept for the session, so a reader moving
+  // between pages is looked up once.
   function detectCountry(cb) {
     var cached = sstore('chx-cc');
-    if (cached && /^[A-Z]{2}$/.test(cached)) return cb(cached, sstore('chx-cc-how') || 'cache');
-    var done = false;
+    if (cached && /^[A-Z]{2}$/.test(cached) && !NOT_COUNTRIES[cached]) return cb(cached, sstore('chx-cc-how') || 'cache');
+    var done = false, pending = 0, guard = null;
+    function good(cc) { cc = String(cc || '').trim().toUpperCase(); return (/^[A-Z]{2}$/.test(cc) && !NOT_COUNTRIES[cc]) ? cc : null; }
     function fin(cc, how) {
-      if (done) return; done = true;
-      cc = String(cc || '').trim().toUpperCase();
-      if (!/^[A-Z]{2}$/.test(cc) || NOT_COUNTRIES[cc]) { cc = tzCountry() || 'ZZ'; how = cc === 'ZZ' ? 'unknown' : 'timezone'; }
-      if (how !== 'unknown') { sstore('chx-cc', cc); sstore('chx-cc-how', how); }
+      if (done) return; done = true; if (guard) clearTimeout(guard);
+      cc = good(cc);
+      if (!cc) { cc = tzCountry(); how = 'timezone'; }
+      if (!cc) { cc = langCountry(); how = 'language'; }
+      if (!cc) { cc = 'ZZ'; how = 'unknown'; }
+      if (how === 'connection') { sstore('chx-cc', cc); sstore('chx-cc-how', how); }
       cb(cc, how);
     }
-    var guard = setTimeout(function () { fin(null); }, 2600);
-    if (!navigator.onLine) { clearTimeout(guard); return fin(null); }
-    timed('https://get.geojs.io/v1/ip/country', 1500, true)
-      .then(function (t) { if (!/^\s*[A-Za-z]{2}\s*$/.test(t)) throw 0; clearTimeout(guard); fin(t, 'connection'); })
-      .catch(function () {
-        return timed('https://api.country.is/', 1000, false)
-          .then(function (j) { if (!j || !/^[A-Za-z]{2}$/.test(j.country || '')) throw 0; clearTimeout(guard); fin(j.country, 'connection'); });
-      })
-      .catch(function () { clearTimeout(guard); fin(null); });
+    if (!navigator.onLine) return fin(null);
+    guard = setTimeout(function () { fin(null); }, 3400);
+    function ask(p) {
+      pending++;
+      p.then(function (cc) { if (good(cc)) fin(cc, 'connection'); else if (--pending === 0) fin(null); },
+             function () { if (--pending === 0) fin(null); });
+    }
+    try { if (!PROXY) ask(firstPartyCountry()); } catch (e) {}
+    ask(timed('https://get.geojs.io/v1/ip/country', 2600, true));
+    ask(timed('https://api.country.is/', 2600, false).then(function (j) { return j && j.country; }));
   }
 
   function dbBase(cfg) {
@@ -600,7 +661,7 @@
     }
     // A reader who leaves within the second or two the country lookup takes is
     // still counted: the opening goes out at once with the time-zone country.
-    window.addEventListener('pagehide', function () { if (!sent) go(tzCountry() || 'ZZ', 'timezone', true); });
+    window.addEventListener('pagehide', function () { if (!sent) go(localCountry() || 'ZZ', 'timezone', true); });
     detectCountry(function (cc, how) { go(cc, how, false); });
     window.addEventListener('online', flushQueue);
   }
@@ -632,6 +693,45 @@
     on: function (ev, fn) { trk.listeners.push({ ev: ev, fn: fn }); if (ev === 'ready' && trk.booted) fn(trk); }
   };
 
+  /* ── 6b · copied passages carry their source ──────────────────────────────
+     A passage of 200 characters or more copied from any page is copied with the
+     work's name, author, address and copyright line beneath it. Quotation with
+     attribution is welcome (see LICENSE); this keeps the attribution attached. */
+  (function () {
+    var OWNERS = {
+      before_adam: 'Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute)',
+      comparative_religion: 'Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute)'
+    };
+    function title() {
+      var t = String(document.title || 'THE CHRONICLES').split(' | ')[0].split(' — THE CHRONICLES')[0];
+      return t.length > 90 ? t.slice(0, 87) + '…' : t;
+    }
+    document.addEventListener('copy', function (e) {
+      try {
+        if (PROXY || !e.clipboardData) return;
+        var a = document.activeElement;
+        if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;
+        var sel = window.getSelection ? window.getSelection() : null;
+        if (!sel || sel.isCollapsed) return;
+        var n = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+        if (n && n.closest && n.closest('.hx-ov,.sp-ov,.chl-ov,.ar-panel input,[data-chx-nocredit]')) return;
+        var text = String(sel.toString());
+        if (text.replace(/\s+/g, ' ').trim().length < 200) return;
+        var key = PAGE.toLowerCase().replace(/\.html?$/, '');
+        var who = OWNERS[key] || 'Chaudhry Muhammad Rayyan Shahid';
+        var url = location.origin + location.pathname;
+        if (!/^https?:/.test(url)) url = 'https://thechronicles.live/';
+        var credit = '\n\n— From “' + title() + '”, THE CHRONICLES, by ' + who + '. ' + url +
+          '\n© 2026 ' + who.replace(/ \(.*\)$/, '') + '. All rights reserved. Quoted with attribution; not for republication without written permission.';
+        e.clipboardData.setData('text/plain', text + credit);
+        var box = document.createElement('div'); box.appendChild(sel.getRangeAt(0).cloneContents());
+        e.clipboardData.setData('text/html', box.innerHTML + '<p>— From “' + title().replace(/</g, '&lt;') + '”, <a href="' + url + '">THE CHRONICLES</a>, by ' +
+          who.replace(/</g, '&lt;') + '. © 2026. All rights reserved.</p>');
+        e.preventDefault();
+      } catch (err) {}
+    });
+  })();
+
   /* ── 7 · the two header panels ──────────────────────────────────────── */
   window.ChroniclesApp = {
     ROOT: ROOT.href,
@@ -639,6 +739,8 @@
     get standalone() { return standalone; },
     isIOS: isIOS,
     isAndroid: isAndroid,
+    isSamsung: isSamsung,
+    chromeURL: chromeURL,
     get canPrompt() { return !!deferredPrompt; },
     get installed() { return standalone || !!store('chronicles-installed'); },
     promptInstall: promptInstall,
@@ -693,7 +795,7 @@
     var job = null;
     try { job = JSON.parse(raw); } catch (e) { return; }
     if (!job || !job.text || !job.t || Date.now() - job.t > 60000) return;
-    var want = String(job.page || '').replace(/\.html$/, ''), here = PAGE.replace(/\.html$/, '');
+    var want = String(job.page || '').replace(/\.html$/i, '').toLowerCase(), here = PAGE.replace(/\.html$/i, '').toLowerCase();
     if (!want || want !== here) return;
     function norm(s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }
     function smallest(sel, key) {

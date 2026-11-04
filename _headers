@@ -1,0 +1,36 @@
+# THE CHRONICLES — Netlify response headers (security)
+# Netlify reads this file on every deploy and adds these lines to each answer.
+#
+# Content-Security-Policy: the browser may load scripts, styles, fonts and data only
+#   from this site and from the few services the site really uses: Google Fonts,
+#   Google Analytics (only after a reader accepts), the Firebase tally of the
+#   Engagement Tracker, and the two free country lookups (geojs.io, country.is).
+#   Anything injected from anywhere else (a hijacked browser extension, a
+#   tampered network, a copied page trying to frame this one) is refused.
+# X-Frame-Options / frame-ancestors: other websites cannot show the site inside a
+#   frame (stops "clickjacking" look-alike pages built around it).
+# X-Content-Type-Options: files are only ever read as what they are.
+# Referrer-Policy: other sites see only "thechronicles.live", never the page path.
+# Permissions-Policy: camera, microphone, location, payment and USB are switched off;
+#   the site uses none of them, so nothing on it can ever ask.
+# Cross-Origin-Opener-Policy: a page opened from another site cannot reach back into
+#   this one (protects against look-alike pages swapping a tab behind the reader).
+# HTTPS-only (HSTS) is already sent by Netlify itself.
+#
+# If a new outside service is ever added to the site (a new font, a widget, an
+# embedded video), its address has to be added to the policy below as well.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app https://get.geojs.io https://api.country.is https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Permitted-Cross-Domain-Policies: none
+
+/LICENSE
+  Content-Type: text/plain; charset=utf-8
+
+/security.txt
+  Content-Type: text/plain; charset=utf-8
