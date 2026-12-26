@@ -8,8 +8,9 @@ When citing, please name the work and author and link to the page, for example: 
 
 ## Pages
 
-- [The Chronicles: the timeline](https://thechronicles.live/): the main interactive timeline, with the prophetic register, the 8 world regions and the thematic band, and Ask Rayyan, a search across every entry.
+- [The Chronicles: the timeline](https://thechronicles.live/): the main interactive timeline, with the prophetic register, the 8 world regions and the thematic band, and Ask Rayyan, a search across every entry and every companion page. The corner above the years goes straight to any period. Three equal links beneath its header open Before Adam, Adam & Hawwa's Lineage and Comparative Religion.
 - [Before Adam AS](https://thechronicles.live/before_adam): 13.8 billion years of cosmic, geological and human history read alongside the Qur'an, Hadith and Bible. By Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute).
+- [Adam & Hawwa's Lineage](https://thechronicles.live/adam_hawwa_lineage): how the lineage of Adam AS and Hawwa AS began — every Sunni, Imami, Biblical and Jewish account weighed by evidence, all 44 narrations of Bihar al-Anwar vol. 11 ch. 5 examined, eighteen misconceptions checked, and a dated, vertical lineage map from Adam AS to Muhammad ﷺ and two centuries of his descendants (to 212 AH), with every prophet of the Qur'an and the Bible, marriages by wife, a BCE/CE/AH calendar rail, seven filters, a register of names in English, Arabic, Urdu and Hebrew, and the site's 248-language reader (globe in the header).
 - [Karbala: The Full Account](https://thechronicles.live/karbala): causes, events, aftermath, Shia theological significance and the Sunni perspective of 10 Muharram 61 AH / 10 October 680 CE, with every major claim traced to its source.
 - [Comparative Religion](https://thechronicles.live/comparative_religion): the living traditions in their own vocabulary, with graded sources; Judaism, Christianity and Islam in depth, alongside the Dharmic, East Asian and Indigenous traditions. By Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid.
 
@@ -19,7 +20,7 @@ When citing, please name the work and author and link to the page, for example: 
 
 ## About
 
-- [About the author](https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/): Chaudhry Muhammad Rayyan Shahid, international relations and development professional.
+- [About the author](https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/): Chaudhry Muhammad Rayyan Shahid, international relations and development professional; MA in Global Development, University of East Anglia; Partnerships and Communications Coordinator at maNGOma, coordinating 21 partner organisations across 14 countries.
 - [Privacy policy](https://thechronicles.live/privacy)
 
 ## Rights

@@ -63,6 +63,19 @@
       ]
     },
     {
+      "name": "Adam & Hawwa’s Lineage",
+      "short_name": "Adam’s Lineage",
+      "description": "How the first family became humanity, and the line of the prophets",
+      "url": "adam_hawwa_lineage.html",
+      "icons": [
+        {
+          "src": "app/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Karbala — The Full Account",
       "short_name": "Karbala",
       "description": "The full sourced account of 10 Muharram 61 AH",

@@ -9,10 +9,13 @@
 <meta property="og:url" content="https://thechronicles.live/karbala">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070604">
-<meta name="description" content="Karbala — the full sourced account: causes, events, aftermath, Shia theological significance and the Sunni perspective. 10 Muharram 61 AH / 10 October 680 CE. Part of THE CHRONICLES by Chaudhry Rayyan.">
-<meta name="author" content="Chaudhry Rayyan">
+<meta name="description" content="Karbala — the full sourced account: causes, events, aftermath, Shia theological significance and the Sunni perspective. 10 Muharram 61 AH / 10 October 680 CE. Part of THE CHRONICLES by Chaudhry Muhammad Rayyan Shahid.">
+<meta name="author" content="Chaudhry Muhammad Rayyan Shahid">
 <title>Karbala — The Full Account | THE CHRONICLES</title>
 <meta property="og:type" content="article">
+<meta name="publish_date" property="og:publish_date" content="2026-07-29T00:36:22+01:00">
+<meta property="article:published_time" content="2026-07-29T00:36:22+01:00">
+<meta property="article:modified_time" content="2026-12-26T00:00:00+05:00">
 <meta property="og:title" content="Karbala — The Full Account | THE CHRONICLES">
 <meta property="og:description" content="10 Muharram 61 AH · 10 October 680 CE. The causes, the march, the siege, the day of Ashura and its aftermath, with the Shia and Sunni perspectives and every major claim traced to its evidentiary tier. By Chaudhry Muhammad Rayyan Shahid.">
 <meta property="og:site_name" content="The Chronicles">
@@ -50,14 +53,13 @@ body::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;inset:0;poi
   background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.16) 3px)}
 
 /* ═══ PROGRESS ═══ */
-#prog{position:fixed;top:0;left:0;height:2.5px;width:0;z-index:120;
+#prog{position:fixed;top:0;left:0;height:2.5px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;z-index:120;
   background:linear-gradient(90deg,var(--gold-d),var(--gold-l));
-  box-shadow:0 0 9px rgba(201,168,76,.6);transition:width .08s linear}
+  }
 
 /* ═══ HEADER ═══ */
 header{position:fixed;top:0;left:0;right:0;height:62px;z-index:100;
-  background:linear-gradient(180deg,rgba(7,6,4,.985) 0%,rgba(7,6,4,.94) 100%);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,#070604 0%,#080705 100%);
   border-bottom:1px solid var(--border);display:flex;align-items:center;
   padding:0 22px;gap:16px}
 .hb{display:flex;flex-direction:column;min-width:0}
@@ -72,6 +74,8 @@ header{position:fixed;top:0;left:0;right:0;height:62px;z-index:100;
   text-decoration:none;color:var(--t3);border:1px solid var(--border);
   padding:7px 13px;border-radius:4px;transition:.2s;white-space:nowrap;background:rgba(0,0,0,.3)}
 .hlink:hover{color:var(--gold-l);border-color:var(--borderB);background:rgba(201,168,76,.08)}
+/* the Adam's Lineage link gives way on narrower screens, so the title line keeps its room (it stays in the footer) */
+@media (max-width:1060px){ .hlink.sec-l2{display:none} }
 .hlink.pri{color:var(--gold);border-color:var(--gold-d)}
 #navBtn{display:none;background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--gold);
   width:36px;height:34px;border-radius:4px;cursor:pointer;font-size:15px;line-height:1}
@@ -106,8 +110,7 @@ header{position:fixed;top:0;left:0;right:0;height:62px;z-index:100;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nv2:hover{color:var(--t2);background:rgba(201,168,76,.035)}
 .nv2.on{color:var(--gold);border-left-color:var(--gold-d)}
-#navOv{display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(0,0,0,.72);z-index:89;
-  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#navOv{display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(0,0,0,.76);z-index:89}
 
 /* ═══ MAIN ═══ */
 main{margin-left:var(--nav-w);padding:62px 0 96px;position:relative;z-index:1}
@@ -361,7 +364,134 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <script src="app/consent.js" defer></script>
 <script src="app/support.js" defer></script>
 <!-- ═══ /APP ═══ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Chaudhry Muhammad Rayyan Shahid. All rights reserved.","headline":"Karbala — The Full Story: Causes, Events, Aftermath, and Significance","description":"Karbala — the full sourced account: causes, events, aftermath, Shia theological significance and the Sunni perspective. 10 Muharram 61 AH / 10 October 680 CE. Part of THE CHRONICLES by Chaudhry Rayyan.","url":"https://thechronicles.live/karbala","mainEntityOfPage":"https://thechronicles.live/karbala","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Chaudhry Muhammad Rayyan Shahid. All rights reserved.","headline":"Karbala — The Full Story: Causes, Events, Aftermath, and Significance","description":"Karbala — the full sourced account: causes, events, aftermath, Shia theological significance and the Sunni perspective. 10 Muharram 61 AH / 10 October 680 CE. Part of THE CHRONICLES by Chaudhry Muhammad Rayyan Shahid.","url":"https://thechronicles.live/karbala","mainEntityOfPage":"https://thechronicles.live/karbala","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"datePublished":"2026-07-29","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"}}</script>
+<script>
+/* ═══ THE SMOOTH-READING KIT (December 2026) ═══
+   The same block sits in the head of every page of The Chronicles. It keeps the
+   design moving without ever taking a frame away from the reader:
+   · while the page is being scrolled, everything decorative stands still;
+   · the skies are drawn at the pace the eye needs (about 20 times a second; 60 while a
+     meteor crosses), never while the tab is hidden;
+   · a decoration only runs while it is on the screen;
+   · if a computer still cannot keep up, the kit notices by itself and leaves the sky
+     still for the rest of the visit ("chx-lite"). Nothing to switch on, nothing lost. */
+(function(w,d){
+'use strict';
+var root=d.documentElement, K=w.CHXSmooth={scrolling:false,lite:false,reduced:false,speed:0};
+root.classList.add('chx-js');
+try{ K.reduced=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+var raf=w.requestAnimationFrame?function(f){return w.requestAnimationFrame(f);}:function(f){return setTimeout(function(){f(+new Date());},16);};
+var loops=[], endT=0, strikes=0, lastT=0, seen=0, slow=0;
+function wake(){ for(var i=0;i<loops.length;i++) loops[i].wake(); }
+function lite(){
+  if(K.lite) return; K.lite=true; root.classList.add('chx-lite');
+  try{ sessionStorage.setItem('chx-lite','1'); }catch(e){}
+  for(var i=0;i<loops.length;i++) loops[i].still();
+}
+K.goLite=lite;
+try{ if(sessionStorage.getItem('chx-lite')==='1') lite(); }catch(e){}
+/* The rhythm of the frames is timed only while the reader scrolls. */
+function probe(t){
+  if(!K.scrolling){ if(seen>17){ if(slow/seen>.4){ if(++strikes>1) lite(); } else if(strikes) strikes--; } lastT=seen=slow=0; return; }
+  if(lastT&&t-lastT<900){ seen++; if(t-lastT>42) slow++; }
+  lastT=t; raf(probe);
+}
+function ended(){ endT=0; K.scrolling=false; root.classList.remove('chx-scrolling'); wake(); }
+var py=0, pt=0;
+function moved(e){
+  if(!e||e.target===d){ var y=w.pageYOffset||0, n=+new Date(); if(n-pt>12){ K.speed=n-pt<400?Math.abs(y-py)/(n-pt):0; py=y; pt=n; } }
+  if(!K.scrolling){ K.scrolling=true; root.classList.add('chx-scrolling'); if(!K.lite&&!d.hidden){ lastT=seen=slow=0; raf(probe); } }
+  if(endT) clearTimeout(endT); endT=setTimeout(ended,150);
+}
+d.addEventListener('scroll',moved,w.addEventListener&&('PointerEvent' in w||'ontouchstart' in w)?{passive:true,capture:true}:true);
+d.addEventListener('visibilitychange',function(){ if(!d.hidden) wake(); });
+/* A drawing loop. rate() says how many frames a second are wanted now; 0 rests until woken.
+   draw(t,still) is given still=true when a single, motionless picture is all that is needed. */
+K.loop=function(draw,rate){
+  // cost: what one picture really takes, the painting included (the message arrives after the
+  // frame is finished). A sky may use a quarter of the computer's time at most: on a slow one
+  // it is simply drawn less often.
+  var waiting=0, due=0, cost=0, t0=0, port=null, L={
+    wake:function(){ if(waiting||d.hidden||K.scrolling||K.lite||K.reduced) return;
+      var r=rate(); if(!r) return; waiting=1; var gap=r>=50&&cost<4?0:Math.max(0,due-(+new Date()));
+      if(gap>4) setTimeout(function(){ raf(run); },gap-4); else raf(run); },
+    still:function(){ raf(function(t){ draw(t,true); }); } };
+  if('MessageChannel' in w){ port=new MessageChannel(); port.port1.onmessage=function(){ var c=Math.min(120,+new Date()-t0); cost=cost?cost*.8+c*.2:c; }; }
+  function run(t){ waiting=0; if(d.hidden||K.scrolling||K.lite) return; t0=+new Date();
+    due=t0+Math.max(1000/(rate()||20),cost*4); if(port) port.port2.postMessage(0); draw(t,false); L.wake(); }
+  loops.push(L); if(K.lite||K.reduced) L.still(); else L.wake(); return L;
+};
+/* Decorations that run only while they are on the screen: the class chx-on starts them. */
+K.ambient=function(sel){
+  var els=[].slice.call(d.querySelectorAll(sel)), i;
+  if(!('IntersectionObserver' in w)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList[e.isIntersecting?'add':'remove']('chx-on'); }); },{rootMargin:'40px'});
+  for(i=0;i<els.length;i++) io.observe(els[i]);
+};
+/* Blocks that fade in as they arrive. A block is only made ready (.arm) when it is about a screen
+   away; until then it is plain text, so the browser has nothing extra to carry. When the reader is
+   moving quickly, or has jumped ahead, the blocks are simply there. */
+K.reveal=function(els){
+  els=[].slice.call(els); var i;
+  if(!('IntersectionObserver' in w)||K.reduced){ for(i=0;i<els.length;i++) els[i].classList.add('vis','vis-now'); return; }
+  var arrive=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target.classList;
+    if(K.lite||(K.scrolling&&K.speed>1.5)) c.add('vis-now'); c.add('vis'); arrive.unobserve(e.target); }); },{rootMargin:'0px 0px 6% 0px'});
+  var near=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target.classList;
+    near.unobserve(e.target);
+    if(K.lite||K.scrolling&&K.speed>1.5||e.boundingClientRect.top<w.innerHeight*1.06){ c.add('vis-now','vis'); return; }
+    c.add('arm'); arrive.observe(e.target); }); },{rootMargin:'0px 0px 110% 0px'});
+  for(i=0;i<els.length;i++) near.observe(els[i]);
+};
+/* The positions of the sections, read once and kept until the page changes height, instead
+   of being measured again on every step of the scroll. */
+K.tops=function(els){
+  var T=null; function drop(){ T=null; }
+  if(w.ResizeObserver){ try{ new ResizeObserver(drop).observe(d.body); }catch(e){} }
+  w.addEventListener('resize',drop); w.addEventListener('load',drop); if(d.fonts&&d.fonts.ready) d.fonts.ready.then(drop);
+  return function(){ if(!T||!w.ResizeObserver){ var y=w.pageYOffset||0; T=[]; for(var i=0;i<els.length;i++) T.push(els[i]?els[i].getBoundingClientRect().top+y:1e9); } return T; };
+};
+/* The light that crosses the golden titles: one pass every few seconds instead of a repaint
+   on every frame. Only while the title is on the screen and the page is at rest. */
+K.gilt=function(sel,every,cls){
+  var els=[].slice.call(d.querySelectorAll(sel)); cls=cls||'chx-gilt'; if(!els.length||K.reduced) return;
+  (function pass(){ setTimeout(function(){
+    if(!K.lite&&!K.scrolling&&!d.hidden) els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.bottom<0||r.top>w.innerHeight||!r.width) return;
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); });
+    pass(); },every); })();
+};
+/* The northern lights. The curtains used to be four or five full-screen layers, each blurred
+   again on every frame. They are now painted on a sheet about 200 pixels wide and enlarged,
+   which gives the same softness for almost no work.
+   curtain: box [left,top,width,height] of the screen (fractions), ellipses [cx,cy,rx,ry,stop,colour,strength]
+   (fractions of the box), keys [at,x,y,scaleX,scaleY,skew(deg),opacity], seconds, alternate. */
+K.curtains=function(list){
+  var c=d.createElement('canvas'), g=c.getContext&&c.getContext('2d'), start=+new Date()-Math.random()*4e4;
+  function mix(a,b,k){ return a+(b-a)*k; }
+  return function(ctx,W,H,level,still){
+    if(!g||level<=.004) return; var w=200, h=Math.max(60,Math.round(200*H/W)); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); var now=(+new Date()-start)/1000;
+    list.forEach(function(q){
+      var p=still?.3:(now/q.dur), whole=Math.floor(p); p-=whole; if(q.alt&&whole%2) p=1-p;
+      var ks=q.keys, i=0; while(i<ks.length-2&&p>ks[i+1][0]) i++;
+      var a=ks[i], b=ks[i+1], k=(p-a[0])/((b[0]-a[0])||1); k=k<0?0:k>1?1:k; k=k*k*(3-2*k);
+      var op=mix(a[6],b[6],k); if(op<=.003) return;
+      var bx=q.box[0]*w, by=q.box[1]*h, bw=q.box[2]*w, bh=q.box[3]*h;
+      g.save(); g.globalAlpha=op;
+      g.translate(bx+bw/2+mix(a[1],b[1],k)*bw,by+bh/2+mix(a[2],b[2],k)*bh); g.scale(mix(a[3],b[3],k),mix(a[4],b[4],k)); g.transform(1,0,Math.tan(mix(a[5],b[5],k)*Math.PI/180),1,0,0);
+      q.el.forEach(function(e){ var col=typeof e[5]==='function'?e[5]():e[5], st=typeof e[6]==='function'?e[6]():e[6];
+        var rx=e[2]*bw, ry=e[3]*bh; if(!e[3]) rx=ry=Math.sqrt(Math.pow(Math.max(e[0],1-e[0])*bw,2)+Math.pow(Math.max(e[1],1-e[1])*bh,2));   // a circle to the farthest corner
+        g.save(); g.translate((e[0]-.5)*bw,(e[1]-.5)*bh); g.scale(rx*e[4]*1.12,ry*e[4]*1.12);
+        var r=g.createRadialGradient(0,0,0,0,0,1), s=[[0,.9],[.22,.76],[.45,.5],[.68,.23],[.86,.07],[1,0]];
+        for(var n=0;n<6;n++) r.addColorStop(s[n][0],'rgba('+col+','+(st*s[n][1]).toFixed(4)+')');
+        g.fillStyle=r; g.fillRect(-1,-1,2,2); g.restore(); });
+      g.restore(); });
+    ctx.save(); ctx.globalAlpha=level; ctx.imageSmoothingEnabled=true; ctx.drawImage(c,0,0,W,H); ctx.restore();
+  };
+};
+/* An even approach to a target, used for lights that arrive and withdraw. */
+K.ease=function(from,seconds){ var v=from,last=0; return function(to){ var n=+new Date(), dt=last?Math.min(.25,(n-last)/1000):0; last=n; var step=dt/seconds; v=v<to?Math.min(to,v+step):Math.max(to,v-step); return v*v*(3-2*v); }; };
+})(window,document);
+</script>
 </head>
 <body>
 
@@ -376,6 +506,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
   <div class="h-sp"></div>
   <div class="h-act">
     <a class="hlink sec-l" href="before_adam.html">BEFORE ADAM</a>
+    <a class="hlink sec-l sec-l2" href="adam_hawwa_lineage.html">ADAM&rsquo;S LINEAGE</a>
     <a class="hlink sec-l" href="AboutMe.html">ABOUT ME</a>
     <a class="hlink pri" href="index.html">← TIMELINE</a>
   </div>
@@ -475,7 +606,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <section id="mind-map-structural-overview" class="sec">
 <h2 class="h1"><span class="h1-i">◈</span>Mind Map — Structural Overview</h2>
 <p>A visual map of the eight major branches of the Karbala narrative: causes, the march, the siege, the battle, the aftermath, political fallout, Shia theological significance, and ritual memory. Use this as a navigation aid alongside the full sourced narrative that follows.</p>
-<figure class="fig"><div class="fig-wrap"><svg viewBox="0 0 1180 1010" xmlns="http://www.w3.org/2000/svg" class="kb-svg" role="img" aria-label="Mind map of the Karbala narrative">
+<figure class="fig"><div class="fig-wrap" tabindex="0"><svg viewBox="0 0 1180 1010" xmlns="http://www.w3.org/2000/svg" class="kb-svg" role="img" aria-label="Mind map of the Karbala narrative">
 <defs>
   <radialGradient id="mmCore" cx="50%" cy="45%">
     <stop offset="0%" stop-color="#3A2A12"/><stop offset="100%" stop-color="#1A1108"/>
@@ -528,7 +659,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <section id="a-note-on-method-upfront" class="sec">
 <h2 class="h1"><span class="h1-i">⚖</span>A Note on Method, Upfront</h2>
 <p>Before the narrative: Karbala is unusual among comparative-religion topics because, unlike Adam-to-Ibrahim, it is not ancient or legendary — it is a 7th-century historical event with real chains of transmission, some very early. But the sourcing still needs to be tiered, because the tradition has three distinct layers that get blended together in popular retellings.</p>
-<div class="tbl-scroll"><table><thead><tr><th>Tier</th><th>What it is</th></tr></thead><tbody><tr><td>1. Early historical chronicles</td><td>Al-Tabari (d. 923 CE), compiling earlier material including Abu Mikhnaf's Kitab Maqtal al-Husayn (Abu Mikhnaf died ~774 CE, less than a century after the event), al-Baladhuri, and Ibn Sa'd. The closest thing to primary sources; used by Sunni and secular historians alike.</td></tr><tr><td>2. Later Shia devotional literature (maqtal genre)</td><td>Works like Ibn Tawus (d. 1266) and the Persian Rawdat al-Shuhada of Husayn Kashefi (d. 1504), several centuries after the event. These add emotionally vivid detail that may be devotionally true and spiritually formative but is not independently attested in the earliest chronicles.</td></tr><tr><td>3. Independent external corroboration</td><td>The Syriac Christian chronicler Theophilus of Edessa (chief astrologer in the Abbasid court, 775–785), partially preserved in Michael the Syrian and Theophanes the Confessor, corroborates the death of Husayn and most of his men at Karbala after suffering from thirst — a non-Muslim, non-partisan source confirming the core event within a century.</td></tr></tbody></table></div>
+<div class="tbl-scroll" tabindex="0"><table><thead><tr><th>Tier</th><th>What it is</th></tr></thead><tbody><tr><td>1. Early historical chronicles</td><td>Al-Tabari (d. 923 CE), compiling earlier material including Abu Mikhnaf's Kitab Maqtal al-Husayn (Abu Mikhnaf died ~774 CE, less than a century after the event), al-Baladhuri, and Ibn Sa'd. The closest thing to primary sources; used by Sunni and secular historians alike.</td></tr><tr><td>2. Later Shia devotional literature (maqtal genre)</td><td>Works like Ibn Tawus (d. 1266) and the Persian Rawdat al-Shuhada of Husayn Kashefi (d. 1504), several centuries after the event. These add emotionally vivid detail that may be devotionally true and spiritually formative but is not independently attested in the earliest chronicles.</td></tr><tr><td>3. Independent external corroboration</td><td>The Syriac Christian chronicler Theophilus of Edessa (chief astrologer in the Abbasid court, 775–785), partially preserved in Michael the Syrian and Theophanes the Confessor, corroborates the death of Husayn and most of his men at Karbala after suffering from thirst — a non-Muslim, non-partisan source confirming the core event within a century.</td></tr></tbody></table></div>
 <p>Modern scholars concur that the fundamental outline of the Battle of Karbala — Husayn's refusal to pledge allegiance to Yazid, his march toward Kufa, interception by Umayyad forces, and the massacre on 10 Muharram — is historically attested and reliable, based on early reports that predate significant doctrinal elaboration, with historians such as Wilferd Madelung emphasizing the coherence of the narrative across pro-Alid and Umayyad-leaning accounts.</p>
 <p>The compressed version, if you only remember one sentence: a 48-year-old family rivalry over who should lead the Muslim community, between two branches of the same Quraysh clan, ended with one branch's army killing the other branch's leader and his family at Karbala in 680 CE — and that single event is the central, defining trauma that separates Shia identity from Sunni identity to this day.</p>
 <h4 class="h3">The Buildup — In Brief</h4><p class="note-src">A condensed sequence of the political chain that led to Karbala. Each step is treated in full, with sources, in Parts 1 and 2 below.</p>
@@ -663,7 +794,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <h2 class="h1"><span class="h1-i">◉</span>Understanding This Visually — Family Trees, Lineages, and Memory Aids</h2>
 <p>Everything above this point is unchanged from the original document. This new section adds three things requested for deeper understanding: the complete family tree of the Twelve Imams placed alongside the Umayyad line so the mind map in Part 7 makes full visual sense, the background and lineage of Yazid I, and the background and lineage of the Umayyad dynasty as a whole — followed by a one-page visual summary you can use to explain the whole event to someone else clearly.</p>
 <h3 id="a-the-combined-family-tree-banu-hashim-and-banu-umay" class="h2">A. The Combined Family Tree: Banu Hashim and Banu Umayya</h3>
-<figure class="fig"><div class="fig-wrap"><svg viewBox="0 0 1200 1060" xmlns="http://www.w3.org/2000/svg" class="kb-svg" role="img" aria-label="Combined family tree of Banu Hashim and Banu Umayya">
+<figure class="fig"><div class="fig-wrap" tabindex="0"><svg viewBox="0 0 1200 1060" xmlns="http://www.w3.org/2000/svg" class="kb-svg" role="img" aria-label="Combined family tree of Banu Hashim and Banu Umayya">
 <text x="600" y="30" text-anchor="middle" fill="#C9A84C" font-size="19" font-weight="700" letter-spacing="1.6" font-family="Cinzel,serif">ONE FAMILY, TWO DESTINIES — BANU HASHIM vs BANU UMAYYA</text>
 <text x="600" y="52" text-anchor="middle" fill="#7A7060" font-size="11.5" font-style="italic" font-family="EB Garamond,serif">Common ancestor Abd Manaf ibn Qusayy — the split that became the Sunni–Shia civil war</text>
 
@@ -695,13 +826,13 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 </ul>
 <h3 id="b-the-twelve-imams-full-detail-table" class="h2">B. The Twelve Imams — Full Detail Table</h3>
 <p>The mind map and the brief list in Part 7 give you the names and order. Here is the detail behind each one — who their parents were, how long they lived, and critically, how they died, since this pattern itself is theologically central to Shia belief: Shia tradition holds that none of the first eleven Imams died of natural causes — all were either killed in battle or assassinated by poison, almost always attributed to the ruling Umayyad or later Abbasid authorities who saw them as a permanent rival claim to legitimate leadership.</p>
-<div class="tbl-scroll"><table><thead><tr><th>#</th><th>Name</th><th>Father</th><th>Mother</th><th>Lifespan (CE)</th><th>Death / Status</th></tr></thead><tbody><tr><td>1</td><td>Ali ibn Abi Talib</td><td>Abu Talib</td><td>Fatimah bint Asad</td><td>600–661</td><td>Assassinated (Kharijite, in mosque at Kufa)</td></tr><tr><td>2</td><td>Hasan ibn Ali</td><td>Ali (1st Imam)</td><td>Fatimah bint Muhammad</td><td>625–670</td><td>Poisoned (by his own wife, allegedly instigated by Mu'awiya)</td></tr><tr><td>3</td><td>Husayn ibn Ali</td><td>Ali (1st Imam)</td><td>Fatimah bint Muhammad</td><td>626–680</td><td>Martyred in battle — Karbala, 10 Muharram 61 <span class="ah">AH</span></td></tr><tr><td>4</td><td>Ali Zayn al-Abidin</td><td>Husayn (3rd Imam)</td><td>Shahrbanu</td><td>658–712</td><td>Poisoned (survived Karbala due to illness)</td></tr><tr><td>5</td><td>Muhammad al-Baqir</td><td>Ali Zayn al-Abidin</td><td>Fatimah bint Hasan</td><td>677–732</td><td>Poisoned</td></tr><tr><td>6</td><td>Ja'far al-Sadiq</td><td>Muhammad al-Baqir</td><td>Umm Farwah</td><td>702–765</td><td>Poisoned; founder of Ja'fari jurisprudence</td></tr><tr><td>7</td><td>Musa al-Kadhim</td><td>Ja'far al-Sadiq</td><td>Hamidah Khatun</td><td>744–799</td><td>Poisoned, while imprisoned by the Abbasids</td></tr><tr><td>8</td><td>Ali al-Rida</td><td>Musa al-Kadhim</td><td>Najmah Khatun</td><td>765–817</td><td>Poisoned; shrine in Mashhad, Iran</td></tr><tr><td>9</td><td>Muhammad al-Taqi (al-Jawad)</td><td>Ali al-Rida</td><td>Khayzuran</td><td>811–835</td><td>Poisoned at approx. age 25</td></tr><tr><td>10</td><td>Ali al-Hadi</td><td>Muhammad al-Taqi</td><td>Samana</td><td>827–868</td><td>Poisoned</td></tr><tr><td>11</td><td>Hasan al-Askari</td><td>Ali al-Hadi</td><td>Hudayth</td><td>846–874</td><td>Poisoned at approx. age 28; lived under house arrest</td></tr><tr><td>12</td><td>Muhammad al-Mahdi</td><td>Hasan al-Askari</td><td>Narjis Khatun</td><td>b. 869 — occultation</td><td>Believed to remain alive, hidden, awaited as the promised Mahdi</td></tr></tbody></table></div>
+<div class="tbl-scroll" tabindex="0"><table><thead><tr><th>#</th><th>Name</th><th>Father</th><th>Mother</th><th>Lifespan (CE)</th><th>Death / Status</th></tr></thead><tbody><tr><td>1</td><td>Ali ibn Abi Talib</td><td>Abu Talib</td><td>Fatimah bint Asad</td><td>600–661</td><td>Assassinated (Kharijite, in mosque at Kufa)</td></tr><tr><td>2</td><td>Hasan ibn Ali</td><td>Ali (1st Imam)</td><td>Fatimah bint Muhammad</td><td>625–670</td><td>Poisoned (by his own wife, allegedly instigated by Mu'awiya)</td></tr><tr><td>3</td><td>Husayn ibn Ali</td><td>Ali (1st Imam)</td><td>Fatimah bint Muhammad</td><td>626–680</td><td>Martyred in battle — Karbala, 10 Muharram 61 <span class="ah">AH</span></td></tr><tr><td>4</td><td>Ali Zayn al-Abidin</td><td>Husayn (3rd Imam)</td><td>Shahrbanu</td><td>658–712</td><td>Poisoned (survived Karbala due to illness)</td></tr><tr><td>5</td><td>Muhammad al-Baqir</td><td>Ali Zayn al-Abidin</td><td>Fatimah bint Hasan</td><td>677–732</td><td>Poisoned</td></tr><tr><td>6</td><td>Ja'far al-Sadiq</td><td>Muhammad al-Baqir</td><td>Umm Farwah</td><td>702–765</td><td>Poisoned; founder of Ja'fari jurisprudence</td></tr><tr><td>7</td><td>Musa al-Kadhim</td><td>Ja'far al-Sadiq</td><td>Hamidah Khatun</td><td>744–799</td><td>Poisoned, while imprisoned by the Abbasids</td></tr><tr><td>8</td><td>Ali al-Rida</td><td>Musa al-Kadhim</td><td>Najmah Khatun</td><td>765–817</td><td>Poisoned; shrine in Mashhad, Iran</td></tr><tr><td>9</td><td>Muhammad al-Taqi (al-Jawad)</td><td>Ali al-Rida</td><td>Khayzuran</td><td>811–835</td><td>Poisoned at approx. age 25</td></tr><tr><td>10</td><td>Ali al-Hadi</td><td>Muhammad al-Taqi</td><td>Samana</td><td>827–868</td><td>Poisoned</td></tr><tr><td>11</td><td>Hasan al-Askari</td><td>Ali al-Hadi</td><td>Hudayth</td><td>846–874</td><td>Poisoned at approx. age 28; lived under house arrest</td></tr><tr><td>12</td><td>Muhammad al-Mahdi</td><td>Hasan al-Askari</td><td>Narjis Khatun</td><td>b. 869 — occultation</td><td>Believed to remain alive, hidden, awaited as the promised Mahdi</td></tr></tbody></table></div>
 <div class="cal islamic"><div class="cal-t">☾ Theological point<span class="tier tth">THEOLOGY</span></div><p><strong>Why Husayn breaks the father-to-son pattern</strong></p><p>Every Imam is the direct son of the one before him, with exactly one exception — Husayn succeeded his brother Hasan, not his father, because Hasan died without his own succession being passed to a son in that moment; leadership passed sideways to his younger brother instead. This is the only branch-point in the entire twelve-link chain.</p></div>
 <p>A note on the Mahdi and Karbala's unfinished business, theologically speaking: Many Shia traditions tie the eventual return of the 12th Imam to a final, ultimate reckoning for the injustice of Karbala — the Mahdi's mission is described as bringing perfect justice to the world, which in the devotional imagination directly answers the injustice done to Husayn. This is theological framing, not something to treat as established historical prediction.</p>
 <h3 id="c-yazid-i-lineage-and-background" class="h2">C. Yazid I — Lineage and Background</h3>
 <h4 class="h3">Full name and direct line</h4>
 <p>Yazid ibn Mu'awiya ibn Abi Sufyan ibn Harb ibn Umayya. Born c. 645–647 CE in Syria; died 11 November 683 CE in Damascus, after ruling roughly three and a half years.</p>
-<div class="tbl-scroll"><table><thead><tr><th>Relation</th><th>Who they were</th></tr></thead><tbody><tr><td>Great-grandfather</td><td>Harb ibn Umayya — a chief of the Quraysh</td></tr><tr><td>Grandfather</td><td>Abu Sufyan ibn Harb — the Quraysh's principal military and political leader against the Prophet for most of his life; accepted Islam only after the conquest of Mecca in 630 CE</td></tr><tr><td>Grandmother</td><td>Hind bint Utbah — Abu Sufyan's wife; famously hostile to early Islam during the Meccan period, including at the Battle of Uhud</td></tr><tr><td>Father</td><td>Mu'awiya I — governor of Syria under Caliphs Umar, Uthman; founder of the Umayyad Caliphate after the First Fitna; ruled 661–680</td></tr><tr><td>Mother</td><td>Maysun bint Bahdal — a Bedouin from the Banu Kalb tribe, of a Christian/polytheist-influenced background before Islam; Mu'awiya later divorced her, and Yazid was raised partly among her tribe</td></tr><tr><td>Sons</td><td>Mu'awiya II (briefly succeeded him, then abdicated), Khalid ibn Yazid (later known for interest in alchemy), Abdullah ibn Yazid</td></tr></tbody></table></div>
+<div class="tbl-scroll" tabindex="0"><table><thead><tr><th>Relation</th><th>Who they were</th></tr></thead><tbody><tr><td>Great-grandfather</td><td>Harb ibn Umayya — a chief of the Quraysh</td></tr><tr><td>Grandfather</td><td>Abu Sufyan ibn Harb — the Quraysh's principal military and political leader against the Prophet for most of his life; accepted Islam only after the conquest of Mecca in 630 CE</td></tr><tr><td>Grandmother</td><td>Hind bint Utbah — Abu Sufyan's wife; famously hostile to early Islam during the Meccan period, including at the Battle of Uhud</td></tr><tr><td>Father</td><td>Mu'awiya I — governor of Syria under Caliphs Umar, Uthman; founder of the Umayyad Caliphate after the First Fitna; ruled 661–680</td></tr><tr><td>Mother</td><td>Maysun bint Bahdal — a Bedouin from the Banu Kalb tribe, of a Christian/polytheist-influenced background before Islam; Mu'awiya later divorced her, and Yazid was raised partly among her tribe</td></tr><tr><td>Sons</td><td>Mu'awiya II (briefly succeeded him, then abdicated), Khalid ibn Yazid (later known for interest in alchemy), Abdullah ibn Yazid</td></tr></tbody></table></div>
 <h4 class="h3">How he came to power</h4>
 <p>Mu'awiya I nominated Yazid as his heir in 676 CE (56 <span class="ah">AH</span>) — a decision opposed by several senior Muslim figures from the Hejaz, including Husayn and Abdullah ibn al-Zubayr. This was the first hereditary succession to the caliphate in Islamic history; previous transitions had involved some form of nomination-plus-acclamation by senior Muslims, not father-to-son inheritance as a fixed rule. When Mu'awiya died in April 680, Yazid demanded the oath of allegiance (bay'ah) from Husayn and other dissenters, ordering the governor of Medina: “force al-Husayn to give allegiance and if he refuses, send me his head.”</p>
 <h4 class="h3">What he actually did during his reign (beyond Karbala)</h4>
@@ -718,7 +849,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 <h4 class="h3">Pre-Islamic standing</h4>
 <p>Umayya ibn Abd Shams was a respected pre-Islamic leader known for his wealth and trade influence in Mecca. His descendants, including Harb and Abu Sufyan, remained powerful Quraysh nobility through the rise of Islam — and largely on the opposing side. Abu Sufyan led Quraysh resistance to Muhammad for nearly two decades (including command at the Battle of Uhud, where Muslims suffered a serious defeat) before submitting to Islam at the conquest of Mecca in 630 CE.</p>
 <h4 class="h3">The two ruling branches of the dynasty</h4>
-<div class="tbl-scroll"><table><thead><tr><th>Branch</th><th>Dates</th><th>Key rulers</th><th>What happened</th></tr></thead><tbody><tr><td>Sufyanid branch</td><td>661–684 CE</td><td>Mu'awiya I → Yazid I → Mu'awiya II</td><td>Descendants of Abu Sufyan directly. Ends when Mu'awiya II abdicates after only weeks in power, reportedly cursing his own father's legacy and refusing to rule, leaving no heir.</td></tr><tr><td>Marwanid branch</td><td>684–750 CE</td><td>Marwan I → Abd al-Malik → al-Walid I → ...continues to Marwan II</td><td>A different line of the same wider Umayyad clan (descended from Marwan ibn al-Hakam, a cousin rather than direct descendant of Abu Sufyan). Took over after the Sufyanid line ran out of viable heirs, restored Umayyad control after the Second Fitna, and ruled until the Abbasid Revolution overthrew the dynasty in 750 CE.</td></tr></tbody></table></div>
+<div class="tbl-scroll" tabindex="0"><table><thead><tr><th>Branch</th><th>Dates</th><th>Key rulers</th><th>What happened</th></tr></thead><tbody><tr><td>Sufyanid branch</td><td>661–684 CE</td><td>Mu'awiya I → Yazid I → Mu'awiya II</td><td>Descendants of Abu Sufyan directly. Ends when Mu'awiya II abdicates after only weeks in power, reportedly cursing his own father's legacy and refusing to rule, leaving no heir.</td></tr><tr><td>Marwanid branch</td><td>684–750 CE</td><td>Marwan I → Abd al-Malik → al-Walid I → ...continues to Marwan II</td><td>A different line of the same wider Umayyad clan (descended from Marwan ibn al-Hakam, a cousin rather than direct descendant of Abu Sufyan). Took over after the Sufyanid line ran out of viable heirs, restored Umayyad control after the Second Fitna, and ruled until the Abbasid Revolution overthrew the dynasty in 750 CE.</td></tr></tbody></table></div>
 <h4 class="h3">How the dynasty actually started ruling</h4>
 <p>The Umayyad family had first come to real power under the third Rashidun caliph, Uthman ibn Affan (r. 644–656), himself an early companion of Muhammad from the Umayyad clan, who appointed several Umayyad relatives to governorships. The dynasty proper, however, was founded by Mu'awiya ibn Abi Sufyan, the long-serving governor of Syria, who refused to recognize Ali as caliph after Uthman's assassination, fought the First Fitna against him, and after Ali's death and Hasan's abdication, became the first Umayyad caliph in 661 CE, with Damascus as his capital — a deliberate shift away from Medina and the Hejaz, the heartland of the old Muslim elite and the Prophet's own family.</p>
 <h4 class="h3">What the dynasty is remembered for, beyond Karbala</h4>
@@ -731,7 +862,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 </ul>
 <h3 id="e-visual-timeline-from-the-prophet-s-death-to-karbal" class="h2">E. Visual Timeline: From the Prophet's Death to Karbala</h3>
 <p>A single linear timeline tying everything in sections A-D together chronologically — use this as the version you walk someone through verbally, point by point, left to right.</p>
-<figure class="fig"><div class="fig-wrap"><svg viewBox="0 0 1300 400" xmlns="http://www.w3.org/2000/svg" class="kb-svg" role="img" aria-label="Timeline from the Prophet's death to Karbala">
+<figure class="fig"><div class="fig-wrap" tabindex="0"><svg viewBox="0 0 1300 400" xmlns="http://www.w3.org/2000/svg" class="kb-svg" role="img" aria-label="Timeline from the Prophet's death to Karbala">
 <text x="650" y="30" text-anchor="middle" fill="#C9A84C" font-size="18" font-weight="700" letter-spacing="1.6" font-family="Cinzel,serif">TIMELINE — FROM THE PROPHET’S DEATH TO KARBALA (632–680 CE)</text>
 <line x1="60" y1="112" x2="1240" y2="112" stroke="#7A5F28" stroke-width="2.5"/>
 <circle cx="95" cy="112" r="8" fill="#1A1208" stroke="#C9A84C" stroke-width="2.5"/>
@@ -827,7 +958,7 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 </section>
 <section id="quick-sourcing-index" class="sec">
 <h2 class="h1"><span class="h1-i">✦</span>Quick Sourcing Index</h2>
-<div class="tbl-scroll"><table><thead><tr><th>Claim Type</th><th>Primary Basis</th></tr></thead><tbody><tr><td>Core sequence of events (refusal, march, interception, massacre)</td><td translate="no">Al-Tabari, Abu Mikhnaf (earliest maqtal), corroborated independently by the Christian chronicler Theophilus of Edessa</td></tr><tr><td>Water blockade, negotiations, Hurr's defection</td><td translate="no">Early historical chronicles (Tabari, Baladhuri)</td></tr><tr><td>Abbas's specific death scene (arms severed at the river)</td><td translate="no">Al-Mufid (d. 1022) — early-to-mid Shia source, not earliest chronicles</td></tr><tr><td>Ali Asghar's death by arrow, exact dialogue throughout</td><td translate="no">Later maqtal devotional literature (Ibn Tawus, 13th c.; Kashefi, 16th c.)</td></tr><tr><td>Ruqayya's existence and death in Damascus</td><td translate="no">Contested — absent from earliest sources; emerges in later Shia devotional literature; shrine dates to 1133 CE</td></tr><tr><td>Zaynab's and Ali Zayn al-Abidin's sermons (substance)</td><td translate="no">Ibn Tayfur (9th c.) — relatively early, cross-sectarian</td></tr><tr><td>Imamate doctrine, Twelve Imams</td><td translate="no">Standard Twelver Shia theological sources (al-Mufid, Allamah al-Hilli, and onward)</td></tr><tr><td>Karbala Paradigm / mourning's social function</td><td translate="no">Modern academic scholarship (Michael Fischer, Olmo Gölz)</td></tr><tr><td>Tatbir's origin and controversy</td><td translate="no">Historical/anthropological sourcing; explicitly NOT mainstream clerical consensus</td></tr></tbody></table></div>
+<div class="tbl-scroll" tabindex="0"><table><thead><tr><th>Claim Type</th><th>Primary Basis</th></tr></thead><tbody><tr><td>Core sequence of events (refusal, march, interception, massacre)</td><td translate="no">Al-Tabari, Abu Mikhnaf (earliest maqtal), corroborated independently by the Christian chronicler Theophilus of Edessa</td></tr><tr><td>Water blockade, negotiations, Hurr's defection</td><td translate="no">Early historical chronicles (Tabari, Baladhuri)</td></tr><tr><td>Abbas's specific death scene (arms severed at the river)</td><td translate="no">Al-Mufid (d. 1022) — early-to-mid Shia source, not earliest chronicles</td></tr><tr><td>Ali Asghar's death by arrow, exact dialogue throughout</td><td translate="no">Later maqtal devotional literature (Ibn Tawus, 13th c.; Kashefi, 16th c.)</td></tr><tr><td>Ruqayya's existence and death in Damascus</td><td translate="no">Contested — absent from earliest sources; emerges in later Shia devotional literature; shrine dates to 1133 CE</td></tr><tr><td>Zaynab's and Ali Zayn al-Abidin's sermons (substance)</td><td translate="no">Ibn Tayfur (9th c.) — relatively early, cross-sectarian</td></tr><tr><td>Imamate doctrine, Twelve Imams</td><td translate="no">Standard Twelver Shia theological sources (al-Mufid, Allamah al-Hilli, and onward)</td></tr><tr><td>Karbala Paradigm / mourning's social function</td><td translate="no">Modern academic scholarship (Michael Fischer, Olmo Gölz)</td></tr><tr><td>Tatbir's origin and controversy</td><td translate="no">Historical/anthropological sourcing; explicitly NOT mainstream clerical consensus</td></tr></tbody></table></div>
 <h3 id="where-to-go-next" class="h2">Where to Go Next</h3>
 <p>The natural next step in this same rigor would be a dedicated piece on the Imamate doctrine itself — the theological case Twelver Shia scholars make for it, the Sunni counter-arguments, and the actual hadith both sides cite — e.g., the Hadith of the Twelve Successors, which appears in both Sunni (Sahih Bukhari, Sahih Muslim) and Shia hadith collections but is interpreted very differently by each, since that's the doctrinal engine underneath everything in Part 7 of this document.</p>
 </section>
@@ -843,11 +974,13 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
   <div class="f-l">
     <a class="hlink pri" href="index.html">← RETURN TO THE TIMELINE</a>
     <a class="hlink" href="before_adam.html">BEFORE ADAM</a>
+    <a class="hlink" href="adam_hawwa_lineage.html">ADAM&rsquo;S LINEAGE</a>
     <a class="hlink" href="AboutMe.html">ABOUT ME</a>
   </div>
   <div class="f-c">BY CHAUDHRY RAYYAN &nbsp;·&nbsp; ALL SOURCES CITED IN TEXT</div>
   <div class="chx-legal" style="margin:18px auto 0;max-width:640px;font-family:'EB Garamond',serif;font-size:13.5px;line-height:1.6;color:var(--t3)">© 2026 <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
 </footer>
+<div id="chx-end" aria-hidden="true"></div>
 
 <button id="top" aria-label="Back to top">↑</button>
 
@@ -855,42 +988,45 @@ footer{margin-left:var(--nav-w);border-top:1px solid var(--border);padding:44px 
 // ═══ Reading progress ═══
 const prog = document.getElementById('prog');
 function updProg(){
-  const h = document.documentElement;
-  const max = h.scrollHeight - h.clientHeight;
-  prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  const t = spots(), max = t[t.length - 1] - innerHeight;
+  prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0).toFixed(4) + ')';
 }
 
 // ═══ Scroll-spy ═══
 const links = [...document.querySelectorAll('#nav a')];
 const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1)))
                      .filter(Boolean);
+// The places of the headings are read once and kept (see the kit in the head of the page).
+const spots = window.CHXSmooth.tops([...targets, document.getElementById('chx-end')]);
+const linkOf = {}; links.forEach(l => { const k = l.getAttribute('href').slice(1); if (!linkOf[k]) linkOf[k] = l; });
+let lit = [], litFor = null;
 function spy(){
-  const y = window.scrollY + 108;
+  const y = window.scrollY + 108, t = spots();
   let cur = null;
-  for (const t of targets){ if (t.offsetTop <= y) cur = t; else break; }
-  links.forEach(a => a.classList.remove('on'));
-  if (cur){
-    const a = links.find(l => l.getAttribute('href') === '#' + cur.id);
-    if (a){
-      a.classList.add('on');
-      // also light the parent section link
-      if (a.classList.contains('nv2')){
-        for (let i = links.indexOf(a); i >= 0; i--){
-          if (links[i].classList.contains('nv1')){ links[i].classList.add('on'); break; }
-        }
-      }
-      const nv = document.getElementById('nav');
-      const r = a.getBoundingClientRect(), nr = nv.getBoundingClientRect();
-      if (r.top < nr.top + 46 || r.bottom > nr.bottom - 46){
-        nv.scrollTop += r.top - nr.top - nv.clientHeight / 2.4;
-      }
+  for (let i = 0; i < targets.length; i++){ if (t[i] <= y) cur = targets[i]; else break; }
+  if (cur === litFor) return;
+  litFor = cur;
+  lit.forEach(a => a.classList.remove('on')); lit = [];
+  const a = cur && linkOf[cur.id];
+  if (!a) return;
+  a.classList.add('on'); lit.push(a);
+  // also light the parent section link
+  if (a.classList.contains('nv2')){
+    for (let i = links.indexOf(a); i >= 0; i--){
+      if (links[i].classList.contains('nv1')){ links[i].classList.add('on'); lit.push(links[i]); break; }
     }
+  }
+  const nv = document.getElementById('nav');
+  const r = a.getBoundingClientRect(), nr = nv.getBoundingClientRect();
+  if (r.top < nr.top + 46 || r.bottom > nr.bottom - 46){
+    nv.scrollTop += r.top - nr.top - nv.clientHeight / 2.4;
   }
 }
 
 // ═══ Back to top ═══
 const topBtn = document.getElementById('top');
-function updTop(){ topBtn.classList.toggle('on', window.scrollY > 620); }
+let topOn = null;
+function updTop(){ const on = window.scrollY > 620; if (on !== topOn) topBtn.classList.toggle('on', topOn = on); }
 topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
 let tick = false;

@@ -31,10 +31,10 @@ Scroll **down** and the centuries pass. Scroll **across** and you cross the worl
 | **Scale** | 13.8 billion years before Ādam AS · c. 300,000 years of *Homo sapiens* · 5,785 years from Ādam AS (in 2026; the header computes it each year) |
 | **Span** | 3800 BCE to the present |
 | **Calendar** | Dual — BCE/CE and AH, side by side, so no civilisation keeps time by another's reckoning |
-| **Companion documents** | *Before Adam* · *Karbala* · *Comparative Religion* · *About the Author* |
-| **Search** | *Ask Rayyan* — one search across all 859 entries in the timeline and the companion documents |
+| **Companion documents** | *Before Adam* · *Adam & Hawwa's Lineage* · *Karbala* · *Comparative Religion* · *About the Author* |
+| **Search** | *Ask Rayyan* — one search across 922 entries: the 802 of the timeline and 120 sections of the companion documents |
 | **Languages** | 248 languages through the header globe, in their own names and scripts; the panel itself speaks 23 of them |
-| **Views** | Laptop, phone portrait and phone landscape. All three show the full timeline grid; on a phone held upright it sits beneath the phone's own masthead, search and era filters, drawn slightly larger than in landscape, and scrolls freely in both directions |
+| **Views** | Laptop, phone portrait and phone landscape. All three show the full timeline grid; on a phone held upright it sits beneath the phone's own masthead and search, drawn slightly larger than in landscape, and scrolls freely in both directions |
 | **App** | Installable on iPhone, Android and desktop — full-screen, offline reading, automatic updates |
 | **Readership** | The Engagement Tracker — live counts by hour, day, week, month, year and country, on a world map |
 | **Build** | Hand-written HTML, CSS and JavaScript — no framework, no build step; one free database (Firebase, Spark plan) holds the visit counts |
@@ -47,8 +47,9 @@ Scroll **down** and the centuries pass. Scroll **across** and you cross the worl
 
 ```
 THE-CHRONICLE/
-├── index.html                  The Chronicles — the main timeline            (~2.6 MB)
-├── before_adam.html            Before Adam — creation before humanity        (~400 KB)
+├── index.html                  The Chronicles — the main timeline            (~3.1 MB)
+├── before_adam.html            Before Adam — creation before humanity        (~410 KB)
+├── adam_hawwa_lineage.html     Adam & Hawwa's Lineage — the first family     (~455 KB)
 ├── karbala.html                Karbala — the full sourced account            (~125 KB)
 ├── comparative_religion.html   Comparative Religion — the traditions         (~590 KB)
 ├── AboutMe.html                The author                                    (~1.0 MB)
@@ -57,7 +58,7 @@ THE-CHRONICLE/
 ├── manifest.json               The app's identity — name, icon, colours, shortcuts
 ├── sw.js                       The service worker — offline reading and automatic updates
 ├── app/
-│   ├── app.js                  The app layer shared by all five pages — install, offline, updates, visit counting
+│   ├── app.js                  The app layer shared by every page — install, offline, updates, visit counting
 │   ├── hub.js                  The two header panels — The Chronicles App and the Engagement Tracker
 │   ├── lang.js                 The language globe — 248 languages, read through Google Translate
 │   ├── consent.js              Google Analytics and the cookie panel (the Measurement ID is set here)
@@ -72,6 +73,7 @@ THE-CHRONICLE/
 │   ├── apple-touch-icon.png    The iPhone home-screen icon (180 × 180)
 │   ├── favicon-64.png · favicon-48.png · favicon-32.png · favicon-16.png   Browser-tab icons, pixel-fitted
 │   ├── social-card.png         The preview shown when the link is shared (1200 × 630)
+│   ├── card-before-adam.png · card-adam-lineage.png · card-karbala.png · card-comparative-religion.png   The previews for the companion pages
 │   ├── screenshot-narrow.png · screenshot-wide.png        Shown in Android's install dialog
 │   └── splash/                 14 iPhone launch screens, one per screen size
 │
@@ -109,7 +111,7 @@ The world is divided into **nine bands**. The first is thematic — the discipli
 | **The Americas** | North America · Mesoamerica & Caribbean · South America |
 | **Oceania** | Australia, New Zealand & Pacific Islands |
 
-A fixed year spine runs down the left edge and stays aligned with the rows as you scroll; it is sized to its widest label, so no screen loses a character and none carries dead space. **22 era filters** — from *Ancient World* and *Axial Age* through the *Rashidun*, *Umayyad* and *Abbasid* periods, the *Crusades*, *Mongol*, *Ottoman* and *Mughal* eras, to the *World Wars*, *Cold War* and *Contemporary* — narrow the timeline to a single period.
+A fixed year spine runs down the left edge. It stands inside the same scrolling surface as the events, so the years and the rows always move as one; it is sized to its widest label, so no screen loses a character and none carries dead space. The band names (the 8 world regions and the thematic band) head the grid in a larger type, with the column names beneath them, and both stay in view as you scroll. The timeline always shows the whole of history: any period is reached by scrolling, by the search box on phones, or by asking *Ask Rayyan* (the row of era filters was retired on 7 November 2026, giving the grid that height).
 
 ### The cells
 
@@ -137,6 +139,8 @@ Under the title and byline, three lines state the project in numbers:
 - **The structure** — 8 world regions + 1 thematic band · 25 sub-categories · the number of entries · the dual calendar. Columns, regions and entries are counted from the data that draws the grid.
 - **The dating note** — *Some dates are tentative/approximate and are updated as the research confirms their accuracy.*
 
+Beneath them, three links of equal size open the companion works: **Before Adam · Adam's Lineage · Comparative Religion**. On narrow phones each label sits on two lines so the three stay one size.
+
 At the far left of the masthead sit two cells: **The Chronicles App** (how to install it, the link to share, a QR code) and **The Chronicles Engagement Tracker** (the live readership, with the running total on the cell itself). At the far right, mirroring them, sit **Help me run The Chronicles** (Patreon memberships and one-time gifts) and **The Chronicles Shop** (coming soon). On phones the four cells sit in two rows of two above the title.
 
 The timeline stands on a deep wine ground; the column-header strip stays near-black so every region keeps its true colour.
@@ -145,14 +149,17 @@ The timeline stands on a deep wine ground; the column-header strip stays near-bl
 
 - **The overture** — the opening page: a night sky of more than a thousand stars over a dark chocolate-and-wine ground. Stars bloom where you click, and constellation lines surface as the cursor passes. *Tap for Introduction* opens the full origin story. Scrolling down through it and then once more lifts the overture away: the mouse wheel or trackpad, the keyboard (↓, Page Down, Space, Enter), or a finger — on a phone or tablet the overture follows the finger as it rises and settles back if released early. Two-finger zoom and Ctrl/⌘-zoom are always left to the browser.
 - **Scroll to see the world** — a compass at the right edge of the screen, directly above *Ask Rayyan* and aligned with it, with an arrow on each side. Tap to move one screen; press and hold to glide continuously in that direction. The same in every view.
-- **Back closes the entry** — an open entry is one step in the browser's history, so the phone's back gesture or button (and the installed app's back) returns to the timeline rather than leaving the site.
+- **Go to a period** — the corner above the years opens a list of periods, from the beginning (Adam AS) to the newest entries, and takes the reader straight there. Nothing is filtered; the timeline stays whole.
+- **Take hold of the timeline** — with a mouse, press on the grid and pull it in any direction; let go while moving and it glides to rest. A click on a cell still opens it. The wheel, the trackpad, a finger and the arrow keys work as before, and the keys work as soon as the opening page lifts.
+- **The place is kept** — a page that is reloaded opens where the reader had reached (kept in the tab only, forgotten when it closes).
+- **Escape closes the entry** — as does the ✕, a click outside it, or the back button: an open entry is one step in the browser's history, so the phone's back gesture or button (and the installed app's back) returns to the timeline rather than leaving the site.
 - **Ask Rayyan** — see below.
 
 ---
 
 ## Ask Rayyan
 
-A search assistant that reads the whole corpus at once: all 802 timeline entries and 57 entries drawn from the four companion documents — 859 in total.
+A search assistant that reads the whole corpus at once: all 802 timeline entries and 120 sections of the five companion documents (*Before Adam* 34, *Adam & Hawwa's Lineage* 36, *Comparative Religion* 33, *Karbala* 14, About the Author 3) — 922 in total. It answers the common and the uncommon questions on the lineage too: whether the children of Adam married one another, what *Bihar al-Anwar* records, Qabil and Habil, Shith, the ten fathers to Nuh, every prophet's name in four languages.
 
 Ask in plain words and it returns the best-matching entry, says where in the site it lives, quotes the relevant passage, and lists every other place the subject is covered. Results from the companion documents link straight to the exact chapter.
 
@@ -177,6 +184,25 @@ Where a question falls outside everything The Chronicles holds, it says so plain
 | 11 – 19 | **The earth prepared** — the six stages; water and first life; the four eons; from one cell to many; the great diversification; the five great extinctions; the hominin line; the threshold of mind |
 | 20 – 27 | **Ādam AS** — was there mankind before Ādam; the announcement of the *khalīfah*; the clay; the breath, the names and the prostration; Ḥawwāʾ AS; the Trust, the Tree and the descent; where they landed; the lineage to Nūḥ AS |
 | 28 – 32 | **The reckoning** — the two accounts side by side; where scholars genuinely differ; other traditions; the full correlated timeline; conclusion |
+| — | **Evidence tiers and the full bibliography** |
+
+### Adam & Hawwa's Lineage — `adam_hawwa_lineage.html`
+
+*How one couple became humanity, and how the prophets descend from them.* By **Chaudhry Muhammad Rayyan Shahid**. It opens with the direct answer, then weighs every serious account, each tradition's narrations graded by that tradition's own criteria, in five evidence tiers. Opened from **Adam's Lineage** in the timeline's header.
+
+| Part | Chapters |
+|---|---|
+| — | **The direct answer** — what is certain, what is not stated, the strongest case, the serious minority, what is rejected, and the question of sin |
+| I · The First Pair | 1 – 5: created, not born; which garden; three readings of Hawwa AS created "from it"; the tree, the slip and the return; the descent and the first union |
+| II · The Question | 6 – 8: the problem stated precisely; Account A (twins of different pregnancies, then the prohibition); Account B (wives from Paradise and the jinn) |
+| III · *Bihar al-Anwar* | 9 – 11: all forty-four narrations of volume 11, chapter 5, as a filterable dossier; where they contradict; what al-Majlisi himself said |
+| IV · The Verdict | 12 – 14: weighing the evidence; sin, law and the sanctity of the line; the answer, graded |
+| V · Misconceptions | 15: eighteen claims, checked |
+| VI · Two Books | 16 – 17: the Qur'an and Genesis theme by theme, and where they contradict |
+| VII · The First Sons | 18 – 20: Qabil and Habil; Shith AS, *Hibat Allah*; the death of Adam AS |
+| VIII · Ten Fathers | 21 – 24: Adam to Nuh; the lines of Shith and Qabil; how two became millions (a growth calculator); Nuh AS, the second beginning |
+| IX · The Prophetic Line | 25 – 30: Nuh to Ibrahim; the sons of Ibrahim; the House of Israel; the House of Ismaʿil to the Seal; the books revealed; the prophetic era, dated |
+| X · Lineage, Mind Map & Register | a vertical, filterable lineage map from Adam AS to Muhammad ﷺ and two centuries of his descendants, with a BCE/CE/AH rail; a register of every figure in English, Arabic, Urdu and Hebrew |
 | — | **Evidence tiers and the full bibliography** |
 
 ### Karbala — `karbala.html`
@@ -206,7 +232,7 @@ The Chronicles distinguishes what the sources say from what later tradition says
 
 ## Languages
 
-A small globe sits at the bottom right of every page's header — on the timeline, *Before Adam*, *Karbala*, *Comparative Religion* and *About the Author* — and on the opening screen. It opens a panel of **248 languages**, each shown under its own name and in its own script, searchable in any of them:
+A small globe sits at the bottom right of every page's header — on the timeline, *Before Adam*, *Adam & Hawwa's Lineage*, *Karbala*, *Comparative Religion* and *About the Author* — and on the opening screen. It opens a panel of **248 languages**, each shown under its own name and in its own script, searchable in any of them:
 
 | Group | What it holds |
 |---|---|
@@ -228,7 +254,7 @@ A small globe sits at the bottom right of every page's header — on the timelin
 **What is never machine-translated.** The English original remains the authoritative text, and these stay exactly as written in every language:
 
 - scripture in its original languages — Arabic, Hebrew, Syriac, Greek and the Devanagari originals — so the Arabic of the Qur'an is never re-worded by a machine;
-- the published English renderings of scripture quoted in *Before Adam* and *Comparative Religion*, which a machine would otherwise re-translate at second hand;
+- the published English renderings of scripture quoted in *Before Adam*, *Adam & Hawwa's Lineage* and *Comparative Religion*, which a machine would otherwise re-translate at second hand, and the Arabic, Urdu and Hebrew names of the lineage register;
 - every entry's **SOURCES** and the bibliographies, so titles of books and articles can still be found;
 - the names of the project, its authors and Polyhistors Institute.
 
@@ -271,10 +297,10 @@ The site itself invites visitors to install: after the overture, Android shows a
 
 ### What the app does
 
-- **Opens the whole Chronicles** — the timeline, all 800 cells, the globe, Ask Rayyan and all four companion documents, exactly as on the site.
-- **Stays in the app.** Links between the pages — the Karbala cell, *Before Adam*, *Comparative Religion*, About the Author — open inside the app rather than throwing the reader out to the browser. About the Author carries a *‹ THE CHRONICLES* button back to the timeline.
-- **Reads offline.** All five pages are saved on the phone when the app is installed, so the full timeline opens with no connection.
-- **Shortcuts (Android).** Long-press the icon for *Before Adam*, *Karbala — The Full Account* and *Comparative Religion*.
+- **Opens the whole Chronicles** — the timeline, all 800 cells, the globe, Ask Rayyan and all five companion documents, exactly as on the site.
+- **Stays in the app.** Links between the pages — the Karbala cell, *Before Adam*, *Adam's Lineage*, *Comparative Religion*, About the Author — open inside the app rather than throwing the reader out to the browser. About the Author carries a *‹ THE CHRONICLES* button back to the timeline.
+- **Reads offline.** All six pages (and the privacy page) are saved on the phone when the app is installed, so the full timeline opens with no connection.
+- **Shortcuts (Android).** Long-press the icon for *Before Adam*, *Adam & Hawwa's Lineage*, *Karbala — The Full Account* and *Comparative Religion*.
 - **Launch screens (iPhone).** The book appears on the dark ground while the app opens, sized for every iPhone screen from the SE to the Air and the Pro Max.
 
 ### How updates reach every phone
@@ -289,7 +315,7 @@ No one has to reinstall, and nothing in the app files needs to change when the c
 
 ### Sharing
 
-A link to the site shared on WhatsApp, X, LinkedIn or Facebook shows a preview card with the book, the title and the byline (`app/social-card.png`).
+A link to the site shared on WhatsApp, X, LinkedIn or Facebook shows a preview card with the book, the title and the byline (`app/social-card.png`); each companion page has its own card (`app/card-*.png`).
 
 ---
 
@@ -313,6 +339,8 @@ A live readership panel, opened from the header cell **The Chronicles Engagement
 
 **Where the figures live.** In the site owner's own Google Firebase Realtime Database on the free **Spark** plan — no card, no charges; if the free limits were ever reached the database pauses rather than billing. The database rules allow only one step up at a time on known keys: no one can lower, overwrite or delete a figure.
 
+**A page added later.** The rules list each page's tally by name. *Adam & Hawwa's Lineage* sends its own tally (`p/lineage`) as a second, separate step, so every opening of it is counted in all the other tallies at once, and in its own row of *What readers open* as soon as `lineage` is added to the rules (Firebase → Realtime Database → Rules: under `"p"`, copy the line for `"about"`, change the name to `"lineage"`, and Publish).
+
 **Carried-over figures.** Totals supplied from before live tracking began (30 September 2026) are set in `app/tracker-config.js` and each applies only to the period it describes — the month figure to September 2026, the week figure to the week of 28 September – 4 October, the year figure to 2026; the past-24-hours figure leaves the window one hour at a time over the first day. The charts, pages, arrivals and devices show live-tracked visits only, and the panel says so.
 
 **Switching it on.** Paste the database address into `app/tracker-config.js` (the only line to edit). Until then the tracker is off and its header cell stays hidden. To confirm everything works, open **[thechronicles.live/?tracker-check](https://thechronicles.live/?tracker-check)** — a self-check that tests reading, counting and the security rules against the live database and explains any fix in plain words.
@@ -328,13 +356,13 @@ A live readership panel, opened from the header cell **The Chronicles Engagement
 | **External requests** | Google Fonts (*Cinzel*, *EB Garamond*, *JetBrains Mono*); once the tracker is on, one small write per opening to the site's Firebase database and one country lookup per visit (the site's own `/cc`, with GeoJS and country.is asked at the same moment). |
 | **Map data** | Natural Earth 1:110m land and boundaries, embedded directly — the globe works offline. |
 | **Rendering** | The overture sky and the globe are drawn on `<canvas>`, with static layers cached so each frame repaints only what moves. |
-| **Performance** | The timeline scroll is profiled at a steady 60 fps. Paint containment isolates each scrolling surface, and the timeline is taken out of the paint tree while the overture is showing. |
+| **Performance** | One small script, the *smooth-reading kit*, sits in the head of every page (`window.CHXSmooth`). While the page is being scrolled, everything decorative stands still; the skies are drawn on a single canvas, about 20 times a second and never more than a quarter of the computer's time; ornaments run only while they are on the screen; section positions are read once and kept rather than measured on every step of the scroll. If a computer still cannot keep up, the kit notices and leaves the sky still for the rest of the visit (`html.chx-lite`). The timeline is one scroller: the year spine and the column headers are held by `position: sticky`, empty places in the grid carry no elements (about 7,300 in the page instead of 25,700), and rows are grouped in blocks of sixteen with paint containment. No page uses `backdrop-filter` or animated `blur()`. Measured on a processor slowed fourfold with no graphics card: 57 to 60 frames a second while scrolling on every page. |
 | **Responsive** | Three layouts — laptop, phone portrait and phone landscape. |
 | **Accessibility** | Keyboard control of the introduction, header compass and globe; the timeline lanes and every wide table scroll from the keyboard; button names match their visible words; ARIA labels and states on interactive controls; `prefers-reduced-motion` respected throughout, and small labels brighten when the reader asks for more contrast (`prefers-contrast: more`). Checked with axe-core (WCAG 2.1 AA). |
 | **Browsers** | Current Chrome, Edge, Safari, Samsung Internet and Firefox, on Windows, macOS, Android, iPhone and iPad. Fully supported back to the 2021 versions (Chrome and Edge 87, Safari 14.1 / iOS 14.5, Firefox 78, Samsung Internet 14); older browsers still open every page, with small spacing differences. Screens from 320 px wide. |
 | **App** | A Progressive Web App: `manifest.json` for installation (standalone display, maskable icons, shortcuts, install-dialog screenshots) and Apple's home-screen tags for iOS (touch icon, title, status bar, launch screens). |
 | **Service worker** | `sw.js`, scoped to the site folder. Network-first for the site's own files, revalidating with the server on every request (`cache: 'no-cache'`), with a six-second fallback to the saved copy and a styled offline screen for pages not yet saved. Google Fonts are cached for offline reading. It registers with `updateViaCache: 'none'`, so a new `sw.js` is never held back by the browser cache. |
-| **Engagement Tracker** | `app/app.js` sends one atomic multi-path update per opening to the Firebase Realtime Database REST API (`{".sv": {"increment": 1}}` on each tally). `app/hub.js` reads bounded key ranges (`orderBy="$key"`), computes the periods in UTC, applies carried-over figures only to their own periods, and renders the map from Natural Earth country shapes sampled on a 2° grid. Security rules permit only +1 steps on well-formed keys. Offline openings are queued in the browser and sent once, by one tab at a time. |
+| **Engagement Tracker** | `app/app.js` sends one atomic multi-path update per opening (and, from *Adam & Hawwa's Lineage*, a second +1 for its page tally) to the Firebase Realtime Database REST API (`{".sv": {"increment": 1}}` on each tally). `app/hub.js` reads bounded key ranges (`orderBy="$key"`), computes the periods in UTC, applies carried-over figures only to their own periods, and renders the map from Natural Earth country shapes sampled on a 2° grid. Security rules permit only +1 steps on well-formed keys. Offline openings are queued in the browser and sent once, by one tab at a time. |
 | **Update notice** | `app/app.js` compares the live page's version tag (Netlify's `ETag`, or `Last-Modified` where a server sends one) with the tag it saw when the page opened — on opening, on returning to the app, on reconnecting and every 15 minutes — and offers *Refresh* when a newer edition is live. |
 | **Analytics** | Google Analytics 4 through `app/consent.js`. Visitors whose device uses a European time zone are asked first and Analytics loads only on *Accept*; Google's consent defaults deny Analytics cookies for the EU, EEA, UK and Switzerland by location as a second check; everyone else is counted from the first visit. Advertising storage is always denied. *Cookie settings* in every footer reopens the panel; *Decline* deletes the `_ga` cookies. Nothing runs on the old GitHub Pages address or inside Google Translate's view. |
 | **Security** | `_headers` makes Netlify send, with every page: a Content-Security-Policy that lets the browser load scripts, styles, fonts and data only from the site and the services it really uses (Google Fonts, Google Analytics after consent, the Firebase tally, the two country lookups); `X-Frame-Options` and `frame-ancestors` so no other site can show The Chronicles inside a frame; `nosniff`; a referrer policy that shares only the domain; and a permissions policy that switches off camera, microphone, location, payment and USB. HTTPS-only (HSTS) is sent by Netlify. **If a new outside service is ever added** (a font, a widget, an embedded video), its address must be added to `_headers` as well, or browsers will block it. |
@@ -371,13 +399,15 @@ The repository is the single source. **Netlify** deploys the `main` branch to **
 
 **Pages settings:** *Settings → Pages → Build and deployment* should read **Deploy from a branch**, branch **`main`**, folder **`/ (root)`**.
 
-**File names are links.** The pages link to one another by exact file name — `before_adam.html`, `karbala.html`, `comparative_religion.html`, `AboutMe.html`. Renaming any of them breaks the links to it.
+**File names are links.** The pages link to one another by exact file name — `before_adam.html`, `adam_hawwa_lineage.html`, `karbala.html`, `comparative_religion.html`, `AboutMe.html`. Renaming any of them breaks the links to it.
 
 **The app files.** `manifest.json` and `sw.js` must stay in the repository root, next to `index.html` — the service worker only covers the folder it sits in. The `app/` folder must keep its name and its `splash/` subfolder.
 
-**Updating content never touches the app files.** Replace the pages as usual and every installed app picks up the change. Only if the caching logic or the list of saved files inside `sw.js` is ever changed should its `VERSION` line be raised (it is `'v6'` since the 3 November 2026 update, which made the saved copies match Netlify's lower-case addresses such as `/aboutme`), so phones discard the old saved copies.
+**Updating content never touches the app files.** Replace the pages as usual and every installed app picks up the change. Only if the caching logic or the list of saved files inside `sw.js` is ever changed should its `VERSION` line be raised (it is `'v8'` since the 6 November 2026 update, which keeps *Adam & Hawwa's Lineage* for offline reading), so phones discard the old saved copies.
 
-**Adding a new companion page.** Copy the block between `<!-- ═══ THE CHRONICLES APP` and `<!-- ═══ /APP ═══ -->` from any existing page into the new page's `<head>`, and add the file name to the `PRECACHE` list in `sw.js` (then raise `VERSION`) if it should be readable offline.
+**The smooth-reading kit.** The same block, headed `THE SMOOTH-READING KIT`, stands just before `</head>` in every page. If it is ever changed, change it in all six pages. A new page needs it too if it uses the shared skies or fades.
+
+**Adding a new companion page.** Copy the block between `<!-- ═══ THE CHRONICLES APP` and `<!-- ═══ /APP ═══ -->` from any existing page into the new page's `<head>`, and add the file name to the `PRECACHE` list in `sw.js` (then raise `VERSION`) if it should be readable offline. To give it the same standing as the others (as *Adam & Hawwa's Lineage* has): a link in the header's `.hdr-ba` row of `index.html` (both the laptop and the phone masthead), its sections in the `PAGES` corpus that Ask Rayyan searches, its name in `PAGE_NAMES` (`app/hub.js`) and `pageKey2` (`app/app.js`) with the matching line in the Firebase rules, a shortcut in `manifest.json`, and a line in `sitemap.xml` and `llms.txt`.
 
 ---
 
@@ -403,7 +433,7 @@ The site stays free; readers can help run it through **Patreon** ([patreon.com/T
 
 ## Copyright, analytics and privacy
 
-**Copyright.** Every page carries its notice in the footer (on the timeline, in the masthead and on the opening screen): © 2026 Chaudhry Muhammad Rayyan Shahid for the timeline, *Karbala* and About the Author; © 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid for *Before Adam* and *Comparative Religion*. `LICENSE` states the terms: all rights reserved, short quotation with attribution and a link welcome. Each page also names its copyright holder and links `LICENSE` in its head and structured data, so search engines and AI services attribute it correctly; `llms.txt` gives AI assistants the same terms and the form of citation. A passage of 200 characters or more copied from any page carries its source (title, author, address and copyright line) beneath it. `security.txt` gives the address for reporting a security problem, a fake copy of the site, or anyone asking for money in its name, and the Help panel tells readers that The Chronicles never asks for money by message, call, email or social media.
+**Copyright.** Every page carries its notice in the footer (on the timeline, in the masthead and on the opening screen): © 2026 Chaudhry Muhammad Rayyan Shahid for the timeline, *Adam & Hawwa's Lineage*, *Karbala* and About the Author; © 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid for *Before Adam* and *Comparative Religion*. `LICENSE` states the terms: all rights reserved, short quotation with attribution and a link welcome. Each page also names its copyright holder and links `LICENSE` in its head and structured data, so search engines and AI services attribute it correctly; `llms.txt` gives AI assistants the same terms and the form of citation. A passage of 200 characters or more copied from any page carries its source (title, author, address and copyright line) beneath it. `security.txt` gives the address for reporting a security problem, a fake copy of the site, or anyone asking for money in its name, and the Help panel tells readers that The Chronicles never asks for money by message, call, email or social media.
 
 **Analytics.** The Google Analytics property is *The Chronicles* (Measurement ID `G-BKRDH90677`), set on the `GA_ID` line of `app/consent.js`. With no real ID there, the file does nothing. After the first deploy, link the property to Search Console in Google Analytics (Admin → Product links → Search Console links) to see search queries beside visits.
 
@@ -414,7 +444,7 @@ The site stays free; readers can help run it through **Patreon** ([patreon.com/T
 ## Credits
 
 - **Map data** — [Natural Earth](https://www.naturalearthdata.com/), public domain; converted from the [world-atlas](https://github.com/topojson/world-atlas) TopoJSON distribution (ISC licence).
-- **Typefaces** — Cinzel, EB Garamond and JetBrains Mono, via [Google Fonts](https://fonts.google.com/) (SIL Open Font Licence).
+- **Typefaces** — Cinzel, EB Garamond and JetBrains Mono, with Amiri, Noto Nastaliq Urdu and Noto Serif Hebrew for the scripts of *Adam & Hawwa's Lineage*, via [Google Fonts](https://fonts.google.com/) (SIL Open Font Licence).
 - **Engagement Tracker map** — country shapes from [Natural Earth](https://www.naturalearthdata.com/) 1:110m (public domain); city anchors and continents from [GeoNames](https://www.geonames.org/) (CC BY 4.0). Country lookup by [GeoJS](https://www.geojs.io/) and [country.is](https://country.is/).
 - ***Before Adam* and *Comparative Religion*** — THE CHRONICLES in collaboration with Polyhistors Institute; Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid.
 - **Sources** — the scriptural, hadith, classical and modern works cited are listed within each entry and in the bibliographies of the companion documents.
@@ -425,7 +455,7 @@ The site stays free; readers can help run it through **Patreon** ([patreon.com/T
 
 **Chaudhry Muhammad Rayyan Shahid**
 
-International relations and development professional. MA Global Development, University of East Anglia; BSc International Relations, Bahria University Islamabad.
+International relations and development professional. Master of Arts (MA) in Global Development, University of East Anglia; Bachelor of Social Sciences in International Relations, Bahria University, Islamabad Campus.
 
 [About the author](https://thechronicles.live/AboutMe.html)
 

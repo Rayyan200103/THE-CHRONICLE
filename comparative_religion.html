@@ -11,8 +11,11 @@
 <title>Comparative Religion — THE CHRONICLES × POLYHISTORS INSTITUTE</title>
 <meta name="description" content="Comparative Religion — the living traditions in their own vocabulary, with graded sources. Judaism, Christianity and Islam in depth, alongside the Dharmic, East Asian and Indigenous traditions. THE CHRONICLES in collaboration with POLYHISTORS INSTITUTE.">
 <meta name="theme-color" content="#03060F">
-<meta name="author" content="Ahmad Maaz Ali; Chaudhry Muhammad Rayyan Shahid">
-<meta property="og:type" content="website">
+<meta name="author" content="Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid">
+<meta property="og:type" content="article">
+<meta name="publish_date" property="og:publish_date" content="2026-08-06T16:10:48+01:00">
+<meta property="article:published_time" content="2026-08-06T16:10:48+01:00">
+<meta property="article:modified_time" content="2026-12-26T00:00:00+05:00">
 <meta property="og:title" content="Comparative Religion — THE CHRONICLES × POLYHISTORS INSTITUTE">
 <meta property="og:description" content="24 chapters across 3,500 years: what each tradition actually claims, from its own sources, with every claim graded. Where they converge, where they contradict, and which popular arguments do not survive their own evidence. By Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid.">
 <meta property="og:site_name" content="The Chronicles">
@@ -63,7 +66,7 @@
   --border-cool:rgba(120,150,210,0.13);
 
   /* — Text — */
-  --t1:#F0E6CC; --t2:#B8A882; --t3:#8A8270; --t4:#5C5646;
+  --t1:#F0E6CC; --t2:#B8A882; --t3:#8A8270; --t4:#8A826C;
 
   /* ── TRADITION CHANNELS ──────────────────────────────────
      One hue per tradition, applied without exception. Chosen
@@ -123,88 +126,16 @@ a{color:inherit}
 #sky{
   position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   background:
+    radial-gradient(circle at 24% 18%, rgba(120,86,190,.109) 0%, transparent 34%),
+    radial-gradient(circle at 76% 62%, rgba(40,120,170,.095) 0%, transparent 36%),
+    radial-gradient(circle at 52% 88%, rgba(150,110,60,.068) 0%, transparent 38%),
     radial-gradient(ellipse 120% 70% at 50% -10%, rgba(30,52,110,0.42) 0%, transparent 62%),
     radial-gradient(ellipse 90% 55% at 82% 22%, rgba(88,48,140,0.20) 0%, transparent 60%),
     radial-gradient(ellipse 80% 50% at 14% 72%, rgba(20,74,110,0.20) 0%, transparent 60%),
     linear-gradient(180deg, var(--navy0) 0%, var(--void) 45%, #04070F 100%);
 }
-#starfield{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
-#geometry{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block;opacity:.5}
-#links{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
-#nebula{
-  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;opacity:.68;
-  background:
-    radial-gradient(circle at 24% 18%, rgba(120,86,190,.16) 0%, transparent 34%),
-    radial-gradient(circle at 76% 62%, rgba(40,120,170,.14) 0%, transparent 36%),
-    radial-gradient(circle at 52% 88%, rgba(150,110,60,.10) 0%, transparent 38%);
-  animation:drift 62s ease-in-out infinite alternate;
-}
-@keyframes drift{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(-2.2%,1.6%,0) scale(1.07)}
-}
-/* ─── AURORA — LAYERED NORTHERN LIGHTS ──────────────────
-   Three independently fading curtains stacked with screen blend.
-   Each pulses on its own long cycle so the sky is never twice the
-   same: emerald cool, violet warm, and a rare sapphire spike. */
-#aurora{
-  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
-  mix-blend-mode:screen;overflow:hidden;
-}
-#aurora::before,
-#aurora::after,
-#aurora > i{
-  content:'';position:absolute;top:-10%;right:-10%;bottom:30%;left:-10%;inset:-10% -10% 30% -10%;
-  filter:blur(38px);pointer-events:none;
-}
-/* Emerald sheet — biggest, longest cycle, most of the time visible */
-#aurora::before{
-  background:
-    radial-gradient(ellipse 62% 28% at 26% 14%, rgba(64,200,170,.28) 0%, transparent 62%),
-    radial-gradient(ellipse 46% 20% at 68% 22%, rgba(40,180,140,.22) 0%, transparent 62%),
-    radial-gradient(ellipse 78% 22% at 48% 8%,  rgba(90,220,180,.18) 0%, transparent 62%);
-  animation:auroraA 46s ease-in-out infinite;
-  opacity:.55;
-}
-/* Violet-magenta sheet — mid opacity, out of phase */
-#aurora::after{
-  background:
-    radial-gradient(ellipse 54% 24% at 22% 22%, rgba(160,90,220,.28) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 22% at 78% 12%, rgba(210,110,180,.20) 0%, transparent 62%),
-    radial-gradient(ellipse 48% 18% at 40% 34%, rgba(120,80,200,.16) 0%, transparent 62%);
-  animation:auroraB 62s ease-in-out infinite;
-  opacity:0;
-}
-/* Sapphire spike — quiet 80% of the time, then a bright pulse */
-#aurora > i{
-  display:block;
-  background:
-    radial-gradient(ellipse 74% 28% at 52% 10%, rgba(80,160,235,.30) 0%, transparent 60%),
-    radial-gradient(ellipse 44% 18% at 84% 30%, rgba(120,190,240,.20) 0%, transparent 60%);
-  animation:auroraC 88s ease-in-out infinite;
-  opacity:0;
-}
-@keyframes auroraA{
-  0%  {transform:translate3d(-4%,0,0) scaleY(1);   opacity:.30}
-  22% {transform:translate3d(-1%,1%,0) scaleY(1.14);opacity:.62}
-  50% {transform:translate3d(2%,2%,0)  scaleY(1.28);opacity:.72}
-  76% {transform:translate3d(4%,-1%,0) scaleY(1.10);opacity:.40}
-  100%{transform:translate3d(-4%,0,0) scaleY(1);   opacity:.28}
-}
-@keyframes auroraB{
-  0%,  8% {opacity:0;    transform:translate3d(-6%,0,0)  scaleY(.9)}
-  30%     {opacity:.60;  transform:translate3d(-2%,2%,0) scaleY(1.18)}
-  55%     {opacity:.36;  transform:translate3d(3%,3%,0)  scaleY(1.30)}
-  78%     {opacity:.14;  transform:translate3d(6%,0,0)   scaleY(1.05)}
-  100%    {opacity:0;    transform:translate3d(-6%,0,0)  scaleY(.9)}
-}
-@keyframes auroraC{
-  0%,68%  {opacity:0;    transform:translate3d(0,0,0) scaleY(1)}
-  74%     {opacity:.30;  transform:translate3d(-2%,1%,0) scaleY(1.14)}
-  80%     {opacity:.85;  transform:translate3d(0,2%,0) scaleY(1.32)}
-  86%     {opacity:.35;  transform:translate3d(2%,1%,0) scaleY(1.16)}
-  100%    {opacity:0;    transform:translate3d(0,0,0) scaleY(1)}
-}
+/* Northern lights, lattice, constellation, stars and shooting stars are painted on this one sheet. */
+#starfield{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;display:block}
 
 /* ─── READING PROGRESS ──────────────────────────────────── */
 #ribbon{
@@ -212,17 +143,14 @@ a{color:inherit}
   background:rgba(201,168,76,.08);
 }
 #ribbon-fill{
-  height:100%;width:0;
+  height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;
   background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));
-  box-shadow:0 0 12px var(--gold-glow);
-  transition:width .08s linear;
 }
 
 /* ─── HEADER ────────────────────────────────────────────── */
 header{
   position:sticky;top:0;z-index:200;
-  background:linear-gradient(180deg,rgba(6,11,26,.97) 0%,rgba(3,6,15,.92) 100%);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,#060B1A 0%,#040813 100%);
   border-bottom:1px solid var(--borderB);
   padding:11px 28px 9px;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -246,8 +174,8 @@ header{
   background:linear-gradient(100deg,var(--gold-d) 0%,var(--gold-l) 42%,#FFF3D0 50%,var(--gold-l) 58%,var(--gold-d) 100%);
   background-size:280% 100%;
   -webkit-background-clip:text;background-clip:text;
+  background-position:50% 0;
   -webkit-text-fill-color:transparent;
-  animation:gilt 11s linear infinite;
   white-space:nowrap;
 }
 .hdr-brand-collab{
@@ -273,8 +201,7 @@ header{
 /* ─── SUBNAV ────────────────────────────────────────────── */
 .subnav{
   position:sticky;top:var(--hdr-h,74px);z-index:190;
-  background:linear-gradient(180deg,rgba(6,11,26,.96),rgba(6,11,26,.86));
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:linear-gradient(180deg,#060B1A,#060A18);
   border-bottom:1px solid var(--border-cool);
   display:flex;align-items:center;gap:6px;
   padding:7px 14px;overflow-x:auto;scrollbar-width:none;
@@ -313,10 +240,14 @@ header{
   background:linear-gradient(100deg,var(--gold-d) 0%,var(--gold-l) 42%,#FFF3D0 50%,var(--gold-l) 58%,var(--gold-d) 100%);
   background-size:280% 100%;
   -webkit-background-clip:text;background-clip:text;
+  background-position:50% 0;
   -webkit-text-fill-color:transparent;
-  animation:gilt 8.5s linear infinite;
 }
-@keyframes gilt{0%{background-position:200% 0}100%{background-position:-80% 0}}
+@keyframes giltPass{0%{background-position:50% 0}100%{background-position:-105.56% 0}}
+.chx-gilt{animation:giltPass 3.6s cubic-bezier(.35,.1,.3,1) 1}
+/* Everything decorative stands still while the page is moving, and on a slow computer. */
+.chx-scrolling .hero-scroll,.chx-scrolling .chx-gilt{animation-play-state:paused!important}
+.chx-lite .hero-scroll,.chx-lite .chx-gilt{animation:none!important}
 .hero-sub{
   font-family:'Cinzel',serif;font-size:clamp(12px,2.1vw,19px);
   color:var(--t2);font-weight:400;letter-spacing:.13em;margin-bottom:30px;
@@ -351,12 +282,12 @@ header{
 .hstat b{color:var(--gold-l);font-weight:600}
 .hero-scroll{
   font-family:'JetBrains Mono',monospace;font-size:8.5px;
-  color:var(--t4);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--t2);letter-spacing:.24em;text-transform:uppercase;
   display:flex;flex-direction:column;align-items:center;gap:9px;
-  animation:pulse 2.6s ease-in-out infinite;
 }
+.hero-scroll.chx-on{animation:pulse 2.6s ease-in-out infinite}
 .hero-scroll-line{width:1px;height:44px;background:linear-gradient(180deg,var(--gold-d),transparent)}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.72}50%{opacity:1}}
 
 /* ─── HOW TO READ ───────────────────────────────────────── */
 .howto{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 28px 4px}
@@ -853,7 +784,7 @@ th[data-ch="oth"]{color:var(--oth-l)}
 /* ─── SOURCES ───────────────────────────────────────────── */
 .sources{border-top:1px solid var(--borderB);padding:34px 0 0;margin-top:52px}
 .sources-title{font-family:'Cinzel',serif;font-size:16px;color:var(--gold);letter-spacing:.1em;margin-bottom:8px}
-.sources-sub{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--t4);letter-spacing:.14em;margin-bottom:20px}
+.sources-sub{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--t3);letter-spacing:.14em;margin-bottom:20px}
 .src-group{margin-bottom:24px}
 .src-group-head{
   font-family:'JetBrains Mono',monospace;font-size:8px;
@@ -879,7 +810,6 @@ th[data-ch="oth"]{color:var(--oth-l)}
   position:fixed;z-index:400;max-width:min(300px,84vw);
   border:1px solid var(--gold-d);border-radius:var(--rad);
   background:rgba(6,11,26,.97);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   padding:12px 15px;box-shadow:var(--shadow);
   opacity:0;pointer-events:none;transform:translateY(6px);display:none;
   transition:opacity .18s ease,transform .18s ease;
@@ -913,12 +843,12 @@ th[data-ch="oth"]{color:var(--oth-l)}
   position:absolute;left:28px;width:13px;height:13px;border-radius:50%;
   border:1px solid var(--gold);background:rgba(201,168,76,.22);
   box-shadow:0 0 14px var(--gold-glow);
-  transform:translateY(-50%);
-  transition:top .32s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s;
+  transform:translateY(-50%);will-change:transform;
+  transition:border-color .3s,box-shadow .3s;
 }
 #rail-marker::after{
   content:'';position:absolute;top:3px;right:3px;bottom:3px;left:3px;inset:3px;border-radius:50%;
-  background:var(--gold-l);animation:railPulse 2.6s ease-in-out infinite;
+  background:var(--gold-l);
 }
 @keyframes railPulse{0%,100%{opacity:.55;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
 
@@ -926,8 +856,7 @@ th[data-ch="oth"]{color:var(--oth-l)}
 #era{
   position:fixed;left:16px;bottom:16px;z-index:175;
   border:1px solid var(--border);border-left:2px solid var(--gold);
-  background:rgba(6,11,26,.9);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(6,11,26,.95);
   border-radius:0 var(--rad) var(--rad) 0;
   padding:8px 14px;max-width:min(330px,58vw);
   opacity:0;transform:translateY(8px);
@@ -947,7 +876,6 @@ th[data-ch="oth"]{color:var(--oth-l)}
   border:1px solid var(--gold-d);background:rgba(10,18,38,.9);
   color:var(--gold);font-size:14px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:opacity .3s,transform .2s,border-color .2s,background .2s,color .2s;
   opacity:0;pointer-events:none;flex-shrink:0;
   font-family:'JetBrains Mono',monospace;
@@ -960,7 +888,6 @@ th[data-ch="oth"]{color:var(--oth-l)}
   display:none;flex-direction:column;gap:4px;
   border:1px solid var(--border);border-radius:var(--rad);
   background:rgba(6,11,26,.96);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   padding:12px 13px;box-shadow:var(--shadow);
   max-width:min(268px,78vw);max-height:min(56vh,420px);overflow-y:auto;
 }
@@ -1011,8 +938,7 @@ body.no-script .ev-pl{display:none}
 /* ─── SEARCH ────────────────────────────────────────────── */
 #searchwrap{
   position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:420;display:none;
-  background:rgba(3,6,15,.86);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:rgba(3,6,15,.93);
   padding:12vh 20px 20px;
 }
 #searchwrap.open{display:block}
@@ -1167,7 +1093,6 @@ details.disc[open] > summary .disc-mark{transform:rotate(45deg)}
   color:var(--gold);font-size:15px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #totop.show{opacity:.85;pointer-events:auto}
 #totop:hover{opacity:1;transform:translateY(-2px)}
@@ -1188,8 +1113,12 @@ footer{
 }
 .footer-back:hover{color:var(--gold);border-color:var(--gold-d);background:var(--gold-pale)}
 
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
-.reveal.vis{opacity:1;transform:none}
+/* Small blocks fade in as they arrive; a whole chapter or a long table is simply there
+   (fading a sheet several screens tall is what made laptops stutter). */
+.chx-js .reveal.arm{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.chx-js .reveal.arm.vis{opacity:1;transform:none}
+.chx-js .reveal.arm.chx-tall{opacity:1;transform:none;transition:none}
+.chx-js .reveal.vis-now{transition:none!important}
 
 /* ═══════════════════════════════════════════════════════════
    RESPONSIVE — three targets, tested together
@@ -1370,15 +1299,12 @@ footer{
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .reveal{opacity:1;transform:none}
-  #nebula,#aurora,#aurora::before,#aurora::after,#aurora > i{animation:none}
-  #aurora::before{opacity:.4}
-  #aurora::after,#aurora > i{opacity:0}
+  .chx-js .reveal{opacity:1!important;transform:none!important}
   #rail-marker,#rail-marker::after{transition:none;animation:none}
   .demo-fill{transition:none}
 }
 @media print{
-  #sky,#starfield,#geometry,#links,#nebula,#aurora,#ribbon,#totop,#dock,#rail,#era,
+  #sky,#starfield,#ribbon,#totop,#dock,#rail,#era,
   .subnav,.hero-scroll,#searchwrap,#glosspop,.ev-copy{display:none!important}
   body{background:#fff;color:#000}
   body.lensing .ev,body.lensing .card,body.lensing .panel,body.lensing tr{opacity:1!important;filter:none!important}
@@ -1456,7 +1382,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 
 /* Per-chapter progress inside the era readout */
 #era-bar{height:2px;background:var(--border);border-radius:2px;margin-top:7px;overflow:hidden}
-#era-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .18s linear}
+#era-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:var(--gold)}
 
 /* Animated section labels */
 .section-label{position:relative}
@@ -1471,7 +1397,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 #keys{
   position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:520;display:none;
   align-items:center;justify-content:center;padding:24px;
-  background:rgba(3,6,15,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(3,6,15,.94);
 }
 #keys.open{display:flex}
 #keys-box{
@@ -1709,6 +1635,10 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 /* Narrowest phones (320 px): the header fits without sideways scrolling */
 @media (max-width:350px){header{padding:8px 8px 6px;gap:5px}.hdr-back{padding:5px 6px;letter-spacing:.05em}.hdr-brand-title{letter-spacing:.03em}.hdr-brand-collab,.hdr-brand-sub{letter-spacing:0}}
 @media (prefers-contrast: more){:root{--t3:#B3AA92;--t4:#A39A84;--gold-d:#C9A84C;--jud:#9CC0F0;--chr:#F09CB0;--isl:#43D89A;--hin:#F7A480;--bud:#F5CE72;--sik:#8FE0EC;--oth:#C6BAF0;--acad:#57BEE4;--cont:#E88A8A}.pin-hint{opacity:1}}
+/* The smallest labels, clear enough to read on any screen (WCAG 2.1 AA). */
+.toc-num,.chapter-read b{color:#98793A}
+.ev-ref,.pin-hint{opacity:1}
+.ev[data-ch="acad"] .ev-tag,.ev[data-ch="acad"] .ev-ref{color:#2A8FB6}
 </style>
 <!-- ═══ THE CHRONICLES APP — install, icons, launch screens, offline + auto-update ═══ -->
 <link rel="manifest" href="manifest.json">
@@ -1737,7 +1667,134 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 <script src="app/consent.js" defer></script>
 <script src="app/support.js" defer></script>
 <!-- ═══ /APP ═══ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.","headline":"Comparative Religion — Their Claims, Their Texts, and Where They Genuinely Differ","description":"Comparative Religion — the living traditions in their own vocabulary, with graded sources. Judaism, Christianity and Islam in depth, alongside the Dharmic, East Asian and Indigenous traditions. THE CHRONICLES in collaboration with POLYHISTORS INSTITUTE.","url":"https://thechronicles.live/comparative_religion","mainEntityOfPage":"https://thechronicles.live/comparative_religion","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.","headline":"Comparative Religion — Their Claims, Their Texts, and Where They Genuinely Differ","description":"Comparative Religion — the living traditions in their own vocabulary, with graded sources. Judaism, Christianity and Islam in depth, alongside the Dharmic, East Asian and Indigenous traditions. THE CHRONICLES in collaboration with POLYHISTORS INSTITUTE.","url":"https://thechronicles.live/comparative_religion","mainEntityOfPage":"https://thechronicles.live/comparative_religion","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"datePublished":"2026-08-06","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
+<script>
+/* ═══ THE SMOOTH-READING KIT (December 2026) ═══
+   The same block sits in the head of every page of The Chronicles. It keeps the
+   design moving without ever taking a frame away from the reader:
+   · while the page is being scrolled, everything decorative stands still;
+   · the skies are drawn at the pace the eye needs (about 20 times a second; 60 while a
+     meteor crosses), never while the tab is hidden;
+   · a decoration only runs while it is on the screen;
+   · if a computer still cannot keep up, the kit notices by itself and leaves the sky
+     still for the rest of the visit ("chx-lite"). Nothing to switch on, nothing lost. */
+(function(w,d){
+'use strict';
+var root=d.documentElement, K=w.CHXSmooth={scrolling:false,lite:false,reduced:false,speed:0};
+root.classList.add('chx-js');
+try{ K.reduced=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+var raf=w.requestAnimationFrame?function(f){return w.requestAnimationFrame(f);}:function(f){return setTimeout(function(){f(+new Date());},16);};
+var loops=[], endT=0, strikes=0, lastT=0, seen=0, slow=0;
+function wake(){ for(var i=0;i<loops.length;i++) loops[i].wake(); }
+function lite(){
+  if(K.lite) return; K.lite=true; root.classList.add('chx-lite');
+  try{ sessionStorage.setItem('chx-lite','1'); }catch(e){}
+  for(var i=0;i<loops.length;i++) loops[i].still();
+}
+K.goLite=lite;
+try{ if(sessionStorage.getItem('chx-lite')==='1') lite(); }catch(e){}
+/* The rhythm of the frames is timed only while the reader scrolls. */
+function probe(t){
+  if(!K.scrolling){ if(seen>17){ if(slow/seen>.4){ if(++strikes>1) lite(); } else if(strikes) strikes--; } lastT=seen=slow=0; return; }
+  if(lastT&&t-lastT<900){ seen++; if(t-lastT>42) slow++; }
+  lastT=t; raf(probe);
+}
+function ended(){ endT=0; K.scrolling=false; root.classList.remove('chx-scrolling'); wake(); }
+var py=0, pt=0;
+function moved(e){
+  if(!e||e.target===d){ var y=w.pageYOffset||0, n=+new Date(); if(n-pt>12){ K.speed=n-pt<400?Math.abs(y-py)/(n-pt):0; py=y; pt=n; } }
+  if(!K.scrolling){ K.scrolling=true; root.classList.add('chx-scrolling'); if(!K.lite&&!d.hidden){ lastT=seen=slow=0; raf(probe); } }
+  if(endT) clearTimeout(endT); endT=setTimeout(ended,150);
+}
+d.addEventListener('scroll',moved,w.addEventListener&&('PointerEvent' in w||'ontouchstart' in w)?{passive:true,capture:true}:true);
+d.addEventListener('visibilitychange',function(){ if(!d.hidden) wake(); });
+/* A drawing loop. rate() says how many frames a second are wanted now; 0 rests until woken.
+   draw(t,still) is given still=true when a single, motionless picture is all that is needed. */
+K.loop=function(draw,rate){
+  // cost: what one picture really takes, the painting included (the message arrives after the
+  // frame is finished). A sky may use a quarter of the computer's time at most: on a slow one
+  // it is simply drawn less often.
+  var waiting=0, due=0, cost=0, t0=0, port=null, L={
+    wake:function(){ if(waiting||d.hidden||K.scrolling||K.lite||K.reduced) return;
+      var r=rate(); if(!r) return; waiting=1; var gap=r>=50&&cost<4?0:Math.max(0,due-(+new Date()));
+      if(gap>4) setTimeout(function(){ raf(run); },gap-4); else raf(run); },
+    still:function(){ raf(function(t){ draw(t,true); }); } };
+  if('MessageChannel' in w){ port=new MessageChannel(); port.port1.onmessage=function(){ var c=Math.min(120,+new Date()-t0); cost=cost?cost*.8+c*.2:c; }; }
+  function run(t){ waiting=0; if(d.hidden||K.scrolling||K.lite) return; t0=+new Date();
+    due=t0+Math.max(1000/(rate()||20),cost*4); if(port) port.port2.postMessage(0); draw(t,false); L.wake(); }
+  loops.push(L); if(K.lite||K.reduced) L.still(); else L.wake(); return L;
+};
+/* Decorations that run only while they are on the screen: the class chx-on starts them. */
+K.ambient=function(sel){
+  var els=[].slice.call(d.querySelectorAll(sel)), i;
+  if(!('IntersectionObserver' in w)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList[e.isIntersecting?'add':'remove']('chx-on'); }); },{rootMargin:'40px'});
+  for(i=0;i<els.length;i++) io.observe(els[i]);
+};
+/* Blocks that fade in as they arrive. A block is only made ready (.arm) when it is about a screen
+   away; until then it is plain text, so the browser has nothing extra to carry. When the reader is
+   moving quickly, or has jumped ahead, the blocks are simply there. */
+K.reveal=function(els){
+  els=[].slice.call(els); var i;
+  if(!('IntersectionObserver' in w)||K.reduced){ for(i=0;i<els.length;i++) els[i].classList.add('vis','vis-now'); return; }
+  var arrive=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target.classList;
+    if(K.lite||(K.scrolling&&K.speed>1.5)) c.add('vis-now'); c.add('vis'); arrive.unobserve(e.target); }); },{rootMargin:'0px 0px 6% 0px'});
+  var near=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target.classList;
+    near.unobserve(e.target);
+    if(K.lite||K.scrolling&&K.speed>1.5||e.boundingClientRect.top<w.innerHeight*1.06){ c.add('vis-now','vis'); return; }
+    c.add('arm'); arrive.observe(e.target); }); },{rootMargin:'0px 0px 110% 0px'});
+  for(i=0;i<els.length;i++) near.observe(els[i]);
+};
+/* The positions of the sections, read once and kept until the page changes height, instead
+   of being measured again on every step of the scroll. */
+K.tops=function(els){
+  var T=null; function drop(){ T=null; }
+  if(w.ResizeObserver){ try{ new ResizeObserver(drop).observe(d.body); }catch(e){} }
+  w.addEventListener('resize',drop); w.addEventListener('load',drop); if(d.fonts&&d.fonts.ready) d.fonts.ready.then(drop);
+  return function(){ if(!T||!w.ResizeObserver){ var y=w.pageYOffset||0; T=[]; for(var i=0;i<els.length;i++) T.push(els[i]?els[i].getBoundingClientRect().top+y:1e9); } return T; };
+};
+/* The light that crosses the golden titles: one pass every few seconds instead of a repaint
+   on every frame. Only while the title is on the screen and the page is at rest. */
+K.gilt=function(sel,every,cls){
+  var els=[].slice.call(d.querySelectorAll(sel)); cls=cls||'chx-gilt'; if(!els.length||K.reduced) return;
+  (function pass(){ setTimeout(function(){
+    if(!K.lite&&!K.scrolling&&!d.hidden) els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.bottom<0||r.top>w.innerHeight||!r.width) return;
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); });
+    pass(); },every); })();
+};
+/* The northern lights. The curtains used to be four or five full-screen layers, each blurred
+   again on every frame. They are now painted on a sheet about 200 pixels wide and enlarged,
+   which gives the same softness for almost no work.
+   curtain: box [left,top,width,height] of the screen (fractions), ellipses [cx,cy,rx,ry,stop,colour,strength]
+   (fractions of the box), keys [at,x,y,scaleX,scaleY,skew(deg),opacity], seconds, alternate. */
+K.curtains=function(list){
+  var c=d.createElement('canvas'), g=c.getContext&&c.getContext('2d'), start=+new Date()-Math.random()*4e4;
+  function mix(a,b,k){ return a+(b-a)*k; }
+  return function(ctx,W,H,level,still){
+    if(!g||level<=.004) return; var w=200, h=Math.max(60,Math.round(200*H/W)); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); var now=(+new Date()-start)/1000;
+    list.forEach(function(q){
+      var p=still?.3:(now/q.dur), whole=Math.floor(p); p-=whole; if(q.alt&&whole%2) p=1-p;
+      var ks=q.keys, i=0; while(i<ks.length-2&&p>ks[i+1][0]) i++;
+      var a=ks[i], b=ks[i+1], k=(p-a[0])/((b[0]-a[0])||1); k=k<0?0:k>1?1:k; k=k*k*(3-2*k);
+      var op=mix(a[6],b[6],k); if(op<=.003) return;
+      var bx=q.box[0]*w, by=q.box[1]*h, bw=q.box[2]*w, bh=q.box[3]*h;
+      g.save(); g.globalAlpha=op;
+      g.translate(bx+bw/2+mix(a[1],b[1],k)*bw,by+bh/2+mix(a[2],b[2],k)*bh); g.scale(mix(a[3],b[3],k),mix(a[4],b[4],k)); g.transform(1,0,Math.tan(mix(a[5],b[5],k)*Math.PI/180),1,0,0);
+      q.el.forEach(function(e){ var col=typeof e[5]==='function'?e[5]():e[5], st=typeof e[6]==='function'?e[6]():e[6];
+        var rx=e[2]*bw, ry=e[3]*bh; if(!e[3]) rx=ry=Math.sqrt(Math.pow(Math.max(e[0],1-e[0])*bw,2)+Math.pow(Math.max(e[1],1-e[1])*bh,2));   // a circle to the farthest corner
+        g.save(); g.translate((e[0]-.5)*bw,(e[1]-.5)*bh); g.scale(rx*e[4]*1.12,ry*e[4]*1.12);
+        var r=g.createRadialGradient(0,0,0,0,0,1), s=[[0,.9],[.22,.76],[.45,.5],[.68,.23],[.86,.07],[1,0]];
+        for(var n=0;n<6;n++) r.addColorStop(s[n][0],'rgba('+col+','+(st*s[n][1]).toFixed(4)+')');
+        g.fillStyle=r; g.fillRect(-1,-1,2,2); g.restore(); });
+      g.restore(); });
+    ctx.save(); ctx.globalAlpha=level; ctx.imageSmoothingEnabled=true; ctx.drawImage(c,0,0,W,H); ctx.restore();
+  };
+};
+/* An even approach to a target, used for lights that arrive and withdraw. */
+K.ease=function(from,seconds){ var v=from,last=0; return function(to){ var n=+new Date(), dt=last?Math.min(.25,(n-last)/1000):0; last=n; var step=dt/seconds; v=v<to?Math.min(to,v+step):Math.max(to,v-step); return v*v*(3-2*v); }; };
+})(window,document);
+</script>
 </head>
 <body>
 
@@ -1746,10 +1803,6 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 <!-- LIVING NIGHT SKY -->
 <div id="sky" aria-hidden="true"></div>
 <canvas id="starfield" aria-hidden="true"></canvas>
-<canvas id="geometry" aria-hidden="true"></canvas>
-<div id="aurora" aria-hidden="true"><i></i></div>
-<div id="nebula" aria-hidden="true"></div>
-<canvas id="links" aria-hidden="true"></canvas>
 
 <div id="ribbon" aria-hidden="true"><div id="ribbon-fill"></div></div>
 
@@ -7677,12 +7730,14 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
   <div>
     <a class="footer-back" href="index.html">&larr; The Chronicles</a>
     <a class="footer-back" href="before_adam.html">Before Adam</a>
+    <a class="footer-back" href="adam_hawwa_lineage.html">Adam&rsquo;s Lineage</a>
     <a class="footer-back" href="karbala.html">Karbala</a>
     <a class="footer-back" href="AboutMe.html">About</a>
     <a class="footer-back" href="#top">&uarr; Top</a>
   </div>
   <div class="chx-legal" style="margin:22px auto 0;max-width:680px;padding-left:30px;padding-right:30px;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;line-height:1.6;color:var(--t2);letter-spacing:.01em;text-transform:none">© 2026 <span translate="no">Ahmad Maaz Ali</span> &amp; <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES × Polyhistors Institute</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
 </footer>
+<div id="chx-end" aria-hidden="true"></div>
 
 <button id="totop" type="button" aria-label="Back to top">&uarr;</button>
 
@@ -7774,6 +7829,7 @@ tbody tr:hover{background:rgba(201,168,76,.055)}
 <script>
 (function(){
 "use strict";
+var S = window.CHXSmooth;
 
 /* ══════════════════════════════════════════════════════════════
    COMPARATIVE RELIGION — interactive layer
@@ -7807,7 +7863,7 @@ function throttle(fn,ms){
 var header = $('header');
 function syncHeader(){
   if(!header) return;
-  var h = Math.round(header.getBoundingClientRect().height);
+  var h = Math.round(header.getBoundingClientRect().height); hdrOff = 0;
   if(h>0) document.documentElement.style.setProperty('--hdr-h', h+'px');
 }
 syncHeader();
@@ -7816,7 +7872,16 @@ window.addEventListener('orientationchange', function(){setTimeout(syncHeader,18
 if(window.ResizeObserver && header){ try{ new ResizeObserver(syncHeader).observe(header); }catch(e){} }
 if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){syncHeader();buildRail();}); }
 
-function headerOffset(){
+/* Positions kept from one reading to the next (see the kit in the head of the page). */
+var endMark = document.getElementById('chx-end'), partEls = $$('.part'), chapterEls = $$('.chapter');
+var spots = S.tops(partEls.concat(chapterEls, [endMark]));
+function docHeight(){ var t = spots(); return t[t.length-1]; }
+function partTop(i){ return spots()[i]; }
+function chapterTop(i){ return spots()[partEls.length+i]; }
+var hdrOff = 0;
+window.addEventListener('resize', function(){ hdrOff = 0; });
+function headerOffset(){ return hdrOff || (hdrOff = measureHeader()); }
+function measureHeader(){
   var v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h'),10);
   if(isNaN(v)) v = 74;
   var sn = $('#subnav');
@@ -7824,22 +7889,27 @@ function headerOffset(){
   return v + 14;
 }
 
-/* ── 2 · STARFIELD: PARALLAX, TWINKLE, SHOOTING STARS ───────── */
+/* ── 2 · THE SKY ─────────────────────────────────────────────── */
+/* One sheet for everything behind the text: the three curtains of northern light, the slow
+   compass-and-straightedge lattice, the drifting constellation, the stars and the shooting
+   stars. The shared kit in the head of the page decides when it is drawn: never while the
+   page is moving or the tab is hidden. */
 var sky = $('#starfield');
 var sctx = null;
 try{ if(sky && sky.getContext) sctx = sky.getContext('2d'); }catch(e){ sctx = null; }
 if(sctx){
-  var stars = [], shoots = [], ripples = [], sw=0, sh=0, dpr=1;
+  var stars = [], shoots = [], ripples = [], nodes = [], sw=0, sh=0, dpr=1, ang=0;
 
   function seedStars(){
-    dpr = Math.min(window.devicePixelRatio||1, 2);
-    sw = window.innerWidth; sh = window.innerHeight;
+    /* points of light look the same at 1.5x as at 2x or 3x, for a fraction of the work */
+    var nd = Math.min(window.devicePixelRatio||1, 1.5), nw = sky.clientWidth||window.innerWidth, nh = sky.clientHeight||window.innerHeight;
+    if(nw===sw && nh===sh && nd===dpr && stars.length) return false;
+    var keep = stars.length && nw===sw, k = keep ? nh/sh : 1;   /* only the height changed: the same sky */
+    sw = nw; sh = nh; dpr = nd;
     sky.width = Math.floor(sw*dpr); sky.height = Math.floor(sh*dpr);
-    sky.style.width = sw+'px'; sky.style.height = sh+'px';
     sctx.setTransform(dpr,0,0,dpr,0,0);
+    if(keep){ stars.forEach(function(s){ s.y *= k; }); nodes.forEach(function(s){ s.y *= k; }); return true; }
     var area = sw*sh;
-    /* Roughly doubled: previously 60–300, now 130–560 by area, with an
-       extra bright class of stars whose twinkle amplitude is larger. */
     var n = clamp(Math.round(area/2600), 130, 560);
     stars = [];
     for(var i=0;i<n;i++){
@@ -7858,9 +7928,19 @@ if(sctx){
         bright: bright
       });
     }
+    nodes = [];
+    if(!reduced) for(var j=0, m=clamp(Math.round(area/34000), 12, 44); j<m; j++)
+      nodes.push({x:Math.random()*sw, y:Math.random()*sh, vx:(Math.random()-.5)*0.13, vy:(Math.random()-.5)*0.13});
+    return true;
   }
   seedStars();
-  window.addEventListener('resize', throttle(seedStars,220));
+
+  /* a soft halo, painted once and stamped behind every bright star */
+  function halo(rgb){
+    var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d'), r = g.createRadialGradient(32,32,0,32,32,32);
+    r.addColorStop(0,'rgba('+rgb+',.55)'); r.addColorStop(1,'rgba('+rgb+',0)'); g.fillStyle = r; g.fillRect(0,0,64,64); return c;
+  }
+  var warmHalo = halo('232,201,122'), coolHalo = halo('200,220,255');
 
   function spawnShoot(){
     var fromLeft = Math.random()<.5;
@@ -7873,176 +7953,113 @@ if(sctx){
     });
   }
 
-  sky.addEventListener('pointerdown', function(e){
+  /* Northern lights: emerald (longest cycle, mostly visible), violet (out of phase) and a rare
+     sapphire spike. Each keeps its own long cycle, so the sky is never twice the same. */
+  var lights = S.curtains([
+    {box:[-.10,-.10,1.20,.80], dur:46, el:[[.26,.14,.62,.28,.62,'64,200,170',.28],[.68,.22,.46,.20,.62,'40,180,140',.22],[.48,.08,.78,.22,.62,'90,220,180',.18]],
+     keys:[[0,-.04,0,1,1,0,.30],[.22,-.01,.01,1,1.14,0,.62],[.5,.02,.02,1,1.28,0,.72],[.76,.04,-.01,1,1.10,0,.40],[1,-.04,0,1,1,0,.30]]},
+    {box:[-.10,-.10,1.20,.80], dur:62, el:[[.22,.22,.54,.24,.62,'160,90,220',.28],[.78,.12,.60,.22,.62,'210,110,180',.20],[.40,.34,.48,.18,.62,'120,80,200',.16]],
+     keys:[[0,-.06,0,1,.9,0,0],[.08,-.06,0,1,.9,0,0],[.30,-.02,.02,1,1.18,0,.60],[.55,.03,.03,1,1.30,0,.36],[.78,.06,0,1,1.05,0,.14],[1,-.06,0,1,.9,0,0]]},
+    {box:[-.10,-.10,1.20,.80], dur:88, el:[[.52,.10,.74,.28,.60,'80,160,235',.30],[.84,.30,.44,.18,.60,'120,190,240',.20]],
+     keys:[[0,0,0,1,1,0,0],[.68,0,0,1,1,0,0],[.74,-.02,.01,1,1.14,0,.30],[.80,0,.02,1,1.32,0,.85],[.86,.02,.01,1,1.16,0,.35],[1,0,0,1,1,0,0]]}
+  ]);
+
+  /* The stars drift against the text as the page moves. The drift is caught up in the moment
+     after a scroll, as a short glide, so it never competes with the scroll itself. */
+  var seenY = window.pageYOffset||0, owed = 0, slid = seenY*.2, prevT = 0, sinceShoot = 0, movedAt = 0;
+
+  function drawSky(t, still){
+    var n = still ? 1 : Math.min(6, Math.max(.5, (t-(prevT||t-16))/16.67)), i, j; prevT = t;
+    var py = window.pageYOffset||0;
+    if(py !== seenY){ owed = clamp(owed + clamp(py-seenY,-260,260), -420, 420); seenY = py; }
+    if(still) owed = 0; else if(owed){ var step = owed*(1-Math.pow(.93,n)); slid += step; owed -= step; if(Math.abs(owed)<.6) owed = 0; }
+    sctx.globalAlpha = 1; sctx.clearRect(0,0,sw,sh);
+    lights(sctx, sw, sh, 1, still);
+
+    /* seven-circle rosette: the generative figure behind both the Islamic girih tiling and the
+       Gothic rose window. Texture, not decoration. */
+    if(!reduced){
+      ang += 0.0004*n;
+      var R = Math.max(sw,sh)*0.30, cx = sw*0.5, cy = sh*0.46;
+      sctx.strokeStyle = 'rgba(201,168,76,0.026)'; sctx.lineWidth = 1;
+      for(var ring=0; ring<2; ring++){
+        var rr = R*(ring?0.62:1);
+        sctx.beginPath(); sctx.arc(cx,cy,rr,0,Math.PI*2); sctx.stroke();
+        for(i=0;i<6;i++){ var a0 = ang*(ring?-1:1) + i*Math.PI/3; sctx.beginPath(); sctx.arc(cx+Math.cos(a0)*rr, cy+Math.sin(a0)*rr, rr, 0, Math.PI*2); sctx.stroke(); }
+      }
+      sctx.strokeStyle = 'rgba(201,168,76,0.018)'; sctx.beginPath();
+      for(j=0;j<12;j++){ var a2 = -ang*0.6 + j*Math.PI/6; sctx.moveTo(cx+Math.cos(a2)*R*0.2, cy+Math.sin(a2)*R*0.2); sctx.lineTo(cx+Math.cos(a2)*R*1.75, cy+Math.sin(a2)*R*1.75); }
+      sctx.stroke();
+    }
+
+    /* stars: cool first, then warm, so the brush changes colour twice a frame */
+    for(var pass=0; pass<2; pass++){
+      sctx.fillStyle = pass ? 'rgb(232,201,122)' : 'rgb(226,236,255)';
+      for(i=0;i<stars.length;i++){
+        var s = stars[i]; if((s.warm?1:0)!==pass) continue;
+        var y = s.y - slid*s.depth*1.4;
+        y = ((y % (sh*2.2)) + sh*2.2) % (sh*2.2);
+        if(!still) s.tw += s.ts*n;
+        if(y>sh+8) continue;
+        var a = still ? s.base*.8 : s.base * (1 - s.amp + s.amp*Math.abs(Math.sin(s.tw)));
+        sctx.globalAlpha = a;
+        if(s.bright){ var hr = s.r*4; sctx.drawImage(pass?warmHalo:coolHalo, s.x-hr, y-hr, hr*2, hr*2); }
+        if(s.r<.95) sctx.fillRect(s.x-s.r*.89, y-s.r*.89, s.r*1.78, s.r*1.78);
+        else { sctx.beginPath(); sctx.arc(s.x, y, s.r, 0, 6.2832); sctx.fill(); }
+      }
+    }
+    sctx.globalAlpha = 1;
+
+    /* the drifting constellation */
+    if(nodes.length){
+      var lim = Math.min(sw,sh)*0.20, lim2 = lim*lim; sctx.lineWidth = .6; sctx.fillStyle = 'rgba(201,168,76,0.2)';
+      for(i=0;i<nodes.length;i++){
+        var p1 = nodes[i];
+        if(!still){ p1.x += p1.vx*n*.42; p1.y += p1.vy*n*.42; if(p1.x<0||p1.x>sw) p1.vx = p1.x<0?Math.abs(p1.vx):-Math.abs(p1.vx); if(p1.y<0||p1.y>sh) p1.vy = p1.y<0?Math.abs(p1.vy):-Math.abs(p1.vy); }
+        for(j=i+1;j<nodes.length;j++){
+          var q1 = nodes[j], dx=p1.x-q1.x, dy=p1.y-q1.y, d2=dx*dx+dy*dy;
+          if(d2<lim2){ sctx.strokeStyle='rgba(201,168,76,'+((1-d2/lim2)*0.13).toFixed(3)+')'; sctx.beginPath(); sctx.moveTo(p1.x,p1.y); sctx.lineTo(q1.x,q1.y); sctx.stroke(); }
+        }
+        sctx.beginPath(); sctx.arc(p1.x,p1.y,1,0,6.2832); sctx.fill();
+      }
+    }
+    if(still) return;
+
+    sinceShoot += n;
+    if(sinceShoot > 190 && shoots.length<3 && Math.random()<0.035*n){ spawnShoot(); sinceShoot = 0; }
+    for(var k=shoots.length-1;k>=0;k--){
+      var m = shoots[k];
+      m.x += m.vx*n; m.y += m.vy*n; m.life -= 0.011*n;
+      if(m.life<=0 || m.x<-200 || m.x>sw+200 || m.y>sh+200){ shoots.splice(k,1); continue; }
+      var mag = Math.sqrt(m.vx*m.vx+m.vy*m.vy)||1;
+      var tx = m.x-(m.vx/mag)*m.len, ty = m.y-(m.vy/mag)*m.len;
+      var g = sctx.createLinearGradient(m.x,m.y,tx,ty);
+      g.addColorStop(0,'rgba(240,230,204,'+(0.85*m.life).toFixed(3)+')');
+      g.addColorStop(.45,'rgba(201,168,76,'+(0.34*m.life).toFixed(3)+')');
+      g.addColorStop(1,'rgba(201,168,76,0)');
+      sctx.strokeStyle = g; sctx.lineWidth = 1.5; sctx.lineCap='round';
+      sctx.beginPath(); sctx.moveTo(m.x,m.y); sctx.lineTo(tx,ty); sctx.stroke();
+      sctx.beginPath(); sctx.arc(m.x,m.y,1.7,0,Math.PI*2);
+      sctx.fillStyle='rgba(255,248,225,'+(0.9*m.life).toFixed(3)+')'; sctx.fill();
+    }
+    for(var r=ripples.length-1;r>=0;r--){
+      var p = ripples[r];
+      p.r += 3.1*n; p.life -= 0.019*n;
+      if(p.life<=0){ ripples.splice(r,1); continue; }
+      sctx.beginPath(); sctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      sctx.strokeStyle='rgba(201,168,76,'+(0.3*p.life).toFixed(3)+')';
+      sctx.lineWidth=1; sctx.stroke();
+    }
+  }
+  var skyLoop = S.loop(drawSky, function(){ return shoots.length||ripples.length ? 60 : owed ? 30 : 20; });
+  window.addEventListener('resize', throttle(function(){ if(seedStars()) skyLoop.still(); },220));
+  /* a tap or click anywhere sends a ripple through the sky */
+  window.addEventListener('pointerdown', function(e){
     if(reduced) return;
     ripples.push({x:e.clientX, y:e.clientY, r:0, life:1});
     if(ripples.length>7) ripples.shift();
+    skyLoop.wake();
   }, {passive:true});
-
-  var scrollY = window.pageYOffset||0;
-  var lastShoot = 0;
-
-  function drawSky(t){
-    if(hidden || !sctx){ requestAnimationFrame(drawSky); return; }
-    sctx.clearRect(0,0,sw,sh);
-
-    for(var i=0;i<stars.length;i++){
-      var s = stars[i];
-      var y = s.y - scrollY*s.depth;
-      y = ((y % (sh*2.2)) + sh*2.2) % (sh*2.2);
-      if(y>sh+8) { continue; }
-      var a = s.base;
-      if(!reduced){ s.tw += s.ts; a = s.base * (1 - s.amp + s.amp*Math.abs(Math.sin(s.tw))); }
-      if(s.bright){
-        var halo = sctx.createRadialGradient(s.x,y,0,s.x,y,s.r*4);
-        halo.addColorStop(0, (s.warm?'rgba(232,201,122,':'rgba(200,220,255,') + (a*0.55).toFixed(3)+')');
-        halo.addColorStop(1, (s.warm?'rgba(232,201,122,0)':'rgba(200,220,255,0)'));
-        sctx.fillStyle = halo;
-        sctx.beginPath(); sctx.arc(s.x, y, s.r*4, 0, Math.PI*2); sctx.fill();
-      }
-      sctx.beginPath();
-      sctx.arc(s.x, y, s.r, 0, Math.PI*2);
-      sctx.fillStyle = s.warm ? 'rgba(232,201,122,'+a.toFixed(3)+')'
-                              : 'rgba(226,236,255,'+a.toFixed(3)+')';
-      sctx.fill();
-    }
-
-    if(!reduced){
-      if(t-lastShoot > 3200 && Math.random()<0.035 && shoots.length<3){ spawnShoot(); lastShoot = t; }
-      for(var k=shoots.length-1;k>=0;k--){
-        var m = shoots[k];
-        m.x += m.vx; m.y += m.vy; m.life -= 0.011;
-        if(m.life<=0 || m.x<-200 || m.x>sw+200 || m.y>sh+200){ shoots.splice(k,1); continue; }
-        var mag = Math.sqrt(m.vx*m.vx+m.vy*m.vy)||1;
-        var tx = m.x-(m.vx/mag)*m.len, ty = m.y-(m.vy/mag)*m.len;
-        var g = sctx.createLinearGradient(m.x,m.y,tx,ty);
-        g.addColorStop(0,'rgba(240,230,204,'+(0.85*m.life).toFixed(3)+')');
-        g.addColorStop(.45,'rgba(201,168,76,'+(0.34*m.life).toFixed(3)+')');
-        g.addColorStop(1,'rgba(201,168,76,0)');
-        sctx.strokeStyle = g; sctx.lineWidth = 1.5; sctx.lineCap='round';
-        sctx.beginPath(); sctx.moveTo(m.x,m.y); sctx.lineTo(tx,ty); sctx.stroke();
-        sctx.beginPath(); sctx.arc(m.x,m.y,1.7,0,Math.PI*2);
-        sctx.fillStyle='rgba(255,248,225,'+(0.9*m.life).toFixed(3)+')'; sctx.fill();
-      }
-      for(var r=ripples.length-1;r>=0;r--){
-        var p = ripples[r];
-        p.r += 3.1; p.life -= 0.019;
-        if(p.life<=0){ ripples.splice(r,1); continue; }
-        sctx.beginPath(); sctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        sctx.strokeStyle='rgba(201,168,76,'+(0.3*p.life).toFixed(3)+')';
-        sctx.lineWidth=1; sctx.stroke();
-      }
-    }
-    requestAnimationFrame(drawSky);
-  }
-  requestAnimationFrame(drawSky);
-  window.addEventListener('scroll', function(){ scrollY = window.pageYOffset||0; }, {passive:true});
-}
-
-/* ── 3 · GEOMETRY LAYER ─────────────────────────────────────── */
-/* A slow rotating lattice built from the compass-and-straightedge
-   constructions common to Islamic, Gothic and Hindu sacred design:
-   overlapping circles on a hexagonal grid. Very low opacity — it is
-   texture, not decoration. Skipped entirely under reduced motion. */
-var geo = $('#geometry');
-var gctx = null;
-try{ if(geo && geo.getContext && !reduced) gctx = geo.getContext('2d'); }catch(e){ gctx = null; }
-if(gctx){
-  var gw=0, gh=0, gdpr=1, ang=0;
-  function sizeGeo(){
-    gdpr = Math.min(window.devicePixelRatio||1, 1.5);
-    gw = window.innerWidth; gh = window.innerHeight;
-    geo.width = Math.floor(gw*gdpr); geo.height = Math.floor(gh*gdpr);
-    geo.style.width = gw+'px'; geo.style.height = gh+'px';
-    gctx.setTransform(gdpr,0,0,gdpr,0,0);
-  }
-  sizeGeo();
-  window.addEventListener('resize', throttle(sizeGeo,220));
-
-  var lastGeo = 0;
-  function drawGeo(t){
-    requestAnimationFrame(drawGeo);
-    if(hidden) return;
-    if(t-lastGeo < 66) return;            /* ~15fps: ambient, cheap */
-    lastGeo = t;
-    gctx.clearRect(0,0,gw,gh);
-    ang += 0.0016;
-    var R = Math.max(gw,gh)*0.30;
-    var cx = gw*0.5, cy = gh*0.46;
-    gctx.strokeStyle = 'rgba(201,168,76,0.052)';
-    gctx.lineWidth = 1;
-    /* seven-circle rosette: the generative figure behind both the
-       Islamic girih tiling and the Gothic rose window */
-    for(var ring=0; ring<2; ring++){
-      var rr = R*(ring?0.62:1);
-      gctx.beginPath(); gctx.arc(cx,cy,rr,0,Math.PI*2); gctx.stroke();
-      for(var i=0;i<6;i++){
-        var a = ang*(ring?-1:1) + i*Math.PI/3;
-        var x = cx + Math.cos(a)*rr, y = cy + Math.sin(a)*rr;
-        gctx.beginPath(); gctx.arc(x,y,rr,0,Math.PI*2); gctx.stroke();
-      }
-    }
-    /* twelve radiating chords */
-    gctx.strokeStyle = 'rgba(201,168,76,0.035)';
-    for(var j=0;j<12;j++){
-      var a2 = -ang*0.6 + j*Math.PI/6;
-      gctx.beginPath();
-      gctx.moveTo(cx + Math.cos(a2)*R*0.2, cy + Math.sin(a2)*R*0.2);
-      gctx.lineTo(cx + Math.cos(a2)*R*1.75, cy + Math.sin(a2)*R*1.75);
-      gctx.stroke();
-    }
-  }
-  requestAnimationFrame(drawGeo);
-}
-
-/* ── 4 · CONSTELLATION LINKS ────────────────────────────────── */
-var lk = $('#links');
-var lctx = null;
-try{ if(lk && lk.getContext && !reduced) lctx = lk.getContext('2d'); }catch(e){ lctx = null; }
-if(lctx){
-  var nodes=[], lw=0, lh=0, ldpr=1;
-  function sizeLinks(){
-    ldpr = Math.min(window.devicePixelRatio||1, 1.5);
-    lw = window.innerWidth; lh = window.innerHeight;
-    lk.width = Math.floor(lw*ldpr); lk.height = Math.floor(lh*ldpr);
-    lk.style.width = lw+'px'; lk.style.height = lh+'px';
-    lctx.setTransform(ldpr,0,0,ldpr,0,0);
-    var n = clamp(Math.round(lw*lh/34000), 12, 44);
-    nodes = [];
-    for(var i=0;i<n;i++){
-      nodes.push({x:Math.random()*lw, y:Math.random()*lh,
-                  vx:(Math.random()-.5)*0.13, vy:(Math.random()-.5)*0.13});
-    }
-  }
-  sizeLinks();
-  window.addEventListener('resize', throttle(sizeLinks,220));
-  var lastL = 0;
-  function drawLinks(t){
-    requestAnimationFrame(drawLinks);
-    if(hidden) return;
-    if(t-lastL < 40) return;
-    lastL = t;
-    lctx.clearRect(0,0,lw,lh);
-    var lim = Math.min(lw,lh)*0.20, lim2 = lim*lim;
-    for(var i=0;i<nodes.length;i++){
-      var a = nodes[i];
-      a.x += a.vx; a.y += a.vy;
-      if(a.x<0||a.x>lw) a.vx*=-1;
-      if(a.y<0||a.y>lh) a.vy*=-1;
-      for(var j=i+1;j<nodes.length;j++){
-        var b = nodes[j], dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy;
-        if(d2<lim2){
-          var o = (1-d2/lim2)*0.13;
-          lctx.strokeStyle='rgba(201,168,76,'+o.toFixed(3)+')';
-          lctx.lineWidth=.6;
-          lctx.beginPath(); lctx.moveTo(a.x,a.y); lctx.lineTo(b.x,b.y); lctx.stroke();
-        }
-      }
-      lctx.beginPath(); lctx.arc(a.x,a.y,1,0,Math.PI*2);
-      lctx.fillStyle='rgba(201,168,76,0.2)'; lctx.fill();
-    }
-  }
-  requestAnimationFrame(drawLinks);
 }
 
 /* ── 5 · REVEAL ON SCROLL ───────────────────────────────────── */
@@ -8053,17 +8070,12 @@ var revealSel = '.chapter,.part,.howto-card,.toc,.ev,.split,.cards,.table-wrap,.
    stays at opacity:0 permanently — an invisible section, not a gap. */
 var revealEls = $$(revealSel);
 $$('.reveal').forEach(function(el){ if(revealEls.indexOf(el) === -1) revealEls.push(el); });
-if('IntersectionObserver' in window && !reduced){
-  revealEls.forEach(function(el){ el.classList.add('reveal'); });
-  var ro = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){ en.target.classList.add('vis'); ro.unobserve(en.target); }
-    });
-  }, {rootMargin:'0px 0px -8% 0px', threshold:0.02});
-  revealEls.forEach(function(el){ ro.observe(el); });
-} else {
-  revealEls.forEach(function(el){ el.classList.add('vis'); });
-}
+/* heights are read first, classes written after, so nothing is measured twice */
+var tall = revealEls.map(function(el){ return el.offsetHeight > 700 || el.classList.contains('chapter'); });
+revealEls.forEach(function(el,i){ el.classList.add('reveal'); if(tall[i]) el.classList.add('chx-tall'); });
+S.reveal(revealEls);
+S.ambient('.hero-scroll');
+S.gilt('.hdr-brand-title,.hero-title em', 9000);
 /* Hard failsafe: no block may remain invisible because an observer
    never fired. Anything still hidden after 2.5s is forced visible. */
 setTimeout(function(){
@@ -8075,18 +8087,22 @@ setTimeout(function(){
 
 /* ── 6 · READING RIBBON + BACK TO TOP ───────────────────────── */
 var fill = $('#ribbon-fill'), toTop = $('#totop');
+var pastHero = null, dockBtns = $$('.dock-btn'), railBox = $('#rail'), eraEl = $('#era');
 function progress(){
-  var h = document.documentElement.scrollHeight - window.innerHeight;
-  var p = h>0 ? clamp((window.pageYOffset||0)/h,0,1) : 0;
-  if(fill) fill.style.width = (p*100).toFixed(2)+'%';
-  var deep = (window.pageYOffset||0) > window.innerHeight*0.9;
+  var y = window.pageYOffset||0, vh = window.innerHeight, h = docHeight() - vh;
+  var p = h>0 ? clamp(y/h,0,1) : 0;
+  if(fill) fill.style.transform = 'scaleX('+p.toFixed(4)+')';
+  var deep = y > vh*0.9, wide = window.innerWidth, key = deep+'|'+(wide>=1080)+'|'+(wide>=760);
+  if(key === pastHero) return; pastHero = key;
   if(toTop) toTop.classList.toggle('show', deep);
-  $$('.dock-btn').forEach(function(b){ b.classList.toggle('show', deep); });
-  var rail = $('#rail'), era = $('#era');
-  if(rail) rail.style.display = (window.innerWidth>=1080 && deep) ? 'block' : 'none';
-  if(era)  era.classList.toggle('show', deep && window.innerWidth>=760);
+  dockBtns.forEach(function(b){ b.classList.toggle('show', deep); });
+  if(railBox) railBox.style.display = (wide>=1080 && deep) ? 'block' : 'none';
+  if(eraEl)  eraEl.classList.toggle('show', deep && wide>=760);
 }
-window.addEventListener('scroll', throttle(progress,60), {passive:true});
+/* Every scroll-linked read-out runs once per frame at most, together. */
+var scrollJobs = [progress], scrollTick = false;
+function onScrollFrame(){ scrollTick = false; for(var i=0;i<scrollJobs.length;i++) scrollJobs[i](); }
+window.addEventListener('scroll', function(){ if(!scrollTick){ scrollTick = true; requestAnimationFrame(onScrollFrame); } }, {passive:true});
 window.addEventListener('resize', throttle(progress,150));
 if(toTop) toTop.addEventListener('click', function(){
   window.scrollTo({top:0, behavior: reduced?'auto':'smooth'});
@@ -8123,12 +8139,12 @@ document.addEventListener('click', function(e){
 var subnav = $('#subnav');
 var navLinks = subnav ? $$('a', subnav) : [];
 var parts = $$('.part');
+var curPart = null;
 function syncNav(){
   if(!navLinks.length || !parts.length) return;
   var probe = (window.pageYOffset||0) + headerOffset() + 40, cur = parts[0].id;
-  for(var i=0;i<parts.length;i++){
-    if(parts[i].getBoundingClientRect().top + (window.pageYOffset||0) <= probe) cur = parts[i].id;
-  }
+  for(var i=0;i<parts.length;i++){ if(partTop(i) <= probe) cur = parts[i].id; }
+  if(cur === curPart) return; curPart = cur;
   navLinks.forEach(function(a){
     var on = a.getAttribute('href') === '#'+cur;
     a.classList.toggle('active', on);
@@ -8138,7 +8154,7 @@ function syncNav(){
     }
   });
 }
-window.addEventListener('scroll', throttle(syncNav,140), {passive:true});
+scrollJobs.push(syncNav);
 
 /* ── 9 · RAIL + ERA READOUT ─────────────────────────────────── */
 var PART_LABELS = {
@@ -8172,16 +8188,18 @@ function buildRail(){
 setTimeout(buildRail, 400);
 window.addEventListener('resize', throttle(buildRail,300));
 
+var curChapter;
 function syncRail(){
-  var doc = document.documentElement.scrollHeight - window.innerHeight;
+  var doc = docHeight() - window.innerHeight;
   var p = doc>0 ? clamp((window.pageYOffset||0)/doc,0,1) : 0;
-  if(marker) marker.style.top = (16 + p*68)+'vh';
+  if(marker){ marker.style.top = '0'; marker.style.transform = 'translateY(calc('+(16 + p*68).toFixed(2)+'vh - 50%))'; }
   if(!eraWhen || !eraWhat || !chapters.length) return;
   var probe = (window.pageYOffset||0) + window.innerHeight*0.34;
   var cur = null;
   for(var i=0;i<chapters.length;i++){
-    if(chapters[i].getBoundingClientRect().top + (window.pageYOffset||0) <= probe) cur = chapters[i];
+    if(chapterTop(i) <= probe) cur = chapters[i];
   }
+  if(cur === curChapter) return; curChapter = cur;
   if(!cur){
     eraWhen.textContent = 'OPENING';
     eraWhat.textContent = 'How to read this page';
@@ -8200,7 +8218,7 @@ function syncRail(){
     }
   }
 }
-window.addEventListener('scroll', throttle(syncRail,90), {passive:true});
+scrollJobs.push(syncRail);
 
 /* ── 10 · CONTROL DOCK ──────────────────────────────────────── */
 var lensBtn = $('#lensBtn'), lensPanel = $('#lensPanel');
@@ -8830,7 +8848,7 @@ if(keysBox) keysBox.addEventListener('click', function(e){ if(e.target === keysB
 function nearestChapterIndex(){
   var probe = (window.pageYOffset||0) + headerOffset() + 30, idx = -1;
   for(var i=0;i<chapters.length;i++){
-    if(chapters[i].getBoundingClientRect().top + (window.pageYOffset||0) <= probe) idx = i;
+    if(chapterTop(i) <= probe) idx = i;
   }
   return idx;
 }
@@ -8876,14 +8894,12 @@ var eraBar = null;
 function syncChapterProgress(){
   if(!eraBar || !chapters.length) return;
   var i = nearestChapterIndex();
-  if(i < 0){ eraBar.style.width = '0%'; return; }
-  var ch = chapters[i];
-  var top = ch.getBoundingClientRect().top + (window.pageYOffset||0);
-  var h = ch.offsetHeight || 1;
+  if(i < 0){ eraBar.style.transform = 'scaleX(0)'; return; }
+  var top = chapterTop(i), h = Math.max(1, (i+1<chapters.length ? chapterTop(i+1) : docHeight()) - top);
   var p = clamp(((window.pageYOffset||0) + window.innerHeight*0.34 - top) / h, 0, 1);
-  eraBar.style.width = (p*100).toFixed(1) + '%';
+  eraBar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
 }
-window.addEventListener('scroll', throttle(syncChapterProgress,90), {passive:true});
+scrollJobs.push(syncChapterProgress);
 
 /* ── 24 · FIRST PAINT ───────────────────────────────────────── */
 progress(); syncNav(); syncRail(); syncChapterProgress();

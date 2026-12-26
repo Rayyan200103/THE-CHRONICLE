@@ -103,7 +103,7 @@
   /* ── styles ───────────────────────────────────────────────────────────── */
   var CSS = [
     '.hx-ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:22px;',
-    'background:rgba(8,1,3,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .28s ease}',
+    'background:rgba(8,1,3,.9);opacity:0;transition:opacity .28s ease}',
     '.hx-ov.on{opacity:1}',
     '.hx-sheet{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);',
     'background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(150,40,52,.22) 0%,transparent 70%),linear-gradient(172deg,#2B0A11 0%,#1F070C 46%,#170509 100%);',
@@ -675,7 +675,7 @@
     return { prev: prev, next: prev * 2 };
   }
 
-  var PAGE_NAMES = [['timeline', 'The Timeline'], ['before_adam', 'Before Adam'], ['karbala', 'Karbala'], ['comparative_religion', 'Comparative Religion'], ['about', 'About Me']];
+  var PAGE_NAMES = [['timeline', 'The Timeline'], ['before_adam', 'Before Adam'], ['karbala', 'Karbala'], ['lineage', 'Adam AS and Hawwa\u2019s Lineage'], ['comparative_religion', 'Comparative Religion'], ['about', 'About Me']];
   var SRC_NAMES = { direct: 'Direct, bookmarks & the app', google: 'Google', bing: 'Bing', search: 'Other search engines', facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', x: 'X (Twitter)', linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok', reddit: 'Reddit', telegram: 'Telegram', github: 'GitHub', ai: 'AI assistants', other: 'Other websites' };
   var CONT_COL = { AS: '#E8C97A', EU: '#7FA6E8', AF: '#E0915E', NA: '#6CCFA0', SA: '#48B8A8', OC: '#6AB8E0', AN: '#C8C8C8', '??': '#6E6250' };
 

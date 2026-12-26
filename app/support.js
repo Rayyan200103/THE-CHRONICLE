@@ -123,7 +123,7 @@
   /* ── styles ───────────────────────────────────────────────────────────── */
   var CSS = [
     '.sp-ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:22px;',
-    'background:rgba(8,1,3,.82);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .28s ease}',
+    'background:rgba(8,1,3,.9);opacity:0;transition:opacity .28s ease}',
     '.sp-ov[hidden]{display:none!important}.sp-ov.on{opacity:1}',
     '.sp-sheet{position:relative;display:flex;flex-direction:column;width:min(880px,100%);max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);',
     'background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(150,40,52,.24) 0%,transparent 70%),linear-gradient(172deg,#2B0A11 0%,#1F070C 46%,#170509 100%);',
@@ -686,16 +686,18 @@
       };
       var check = function () {
         var on = (window.scrollY || document.documentElement.scrollTop || 0) > Math.min(700, window.innerHeight * 0.8);
-        if (on !== shown) { shown = on; if (on) place(); fab.classList.toggle('on', on); }
+        if (on !== shown) { shown = on; sure = 0; if (on) place(); fab.classList.toggle('on', on); }
       };
       // Corner controls often fade in after scrolling stops: measure again then.
-      var settle = null;
+      // Twice is enough: once settled, the corner does not change until the window does.
+      var settle = null, sure = 0;
       window.addEventListener('scroll', function () {
         check();
+        if (sure > 1) return;
         clearTimeout(settle);
-        settle = setTimeout(function () { if (shown) place(); setTimeout(function () { if (shown) place(); }, 700); }, 450);
+        settle = setTimeout(function () { if (shown) place(); setTimeout(function () { if (shown) { place(); sure++; } }, 700); }, 450);
       }, { passive: true });
-      window.addEventListener('resize', function () { if (shown) place(); check(); });
+      window.addEventListener('resize', function () { sure = 0; if (shown) place(); check(); });
       check();
     }
   }

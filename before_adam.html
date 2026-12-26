@@ -11,9 +11,12 @@
 <title>Before Adam AS — THE CHRONICLES &times; Polyhistors Institute</title>
 <meta name="description" content="Before Adam AS — 13.8 billion years of cosmic, geological and human history read alongside Qur'an, Hadith and Bible. A prelude to THE CHRONICLES.">
 <meta name="theme-color" content="#03060F">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
+<meta name="publish_date" property="og:publish_date" content="2026-06-09T23:11:29+01:00">
+<meta property="article:published_time" content="2026-06-09T23:11:29+01:00">
+<meta property="article:modified_time" content="2026-12-26T00:00:00+05:00">
 <meta property="og:title" content="Before Adam AS — THE CHRONICLES &times; Polyhistors Institute">
-<meta name="author" content="Ahmad Maaz Ali; Chaudhry Muhammad Rayyan Shahid">
+<meta name="author" content="Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid">
 <meta property="og:description" content="13.8 billion years before the first human, in 32 chapters: from the beginning of the universe to Adam AS, read beside the Qur&#39;an, Hadith and Bible, with every claim graded by evidence. By Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid.">
 <meta property="og:site_name" content="The Chronicles">
 <meta property="og:image" content="https://thechronicles.live/app/card-before-adam.png">
@@ -48,7 +51,7 @@
   --border-cool:rgba(120,150,210,0.13);
 
   /* — Text — */
-  --t1:#F0E6CC; --t2:#B8A882; --t3:#8A8270; --t4:#5C5646;
+  --t1:#F0E6CC; --t2:#B8A882; --t3:#8A8270; --t4:#8A826C;
 
   /* — Evidence channels. Each source-class owns one hue, always. — */
   --quran:#B060D8;  --quran-l:#D9A0F5;  --quran-bg:rgba(176,96,216,0.07);
@@ -97,42 +100,30 @@ a{color:inherit}
 #sky{
   position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
   background:
+    radial-gradient(circle at 24% 18%, rgba(120,86,190,.088) 0%, transparent 34%),
+    radial-gradient(circle at 76% 62%, rgba(40,120,170,.077) 0%, transparent 36%),
+    radial-gradient(circle at 52% 88%, rgba(150,110,60,.055) 0%, transparent 38%),
     radial-gradient(ellipse 120% 70% at 50% -10%, rgba(30,52,110,0.42) 0%, transparent 62%),
     radial-gradient(ellipse 90% 55% at 82% 22%, rgba(88,48,140,0.20) 0%, transparent 60%),
     radial-gradient(ellipse 80% 50% at 14% 72%, rgba(20,74,110,0.20) 0%, transparent 60%),
     linear-gradient(180deg, var(--navy0) 0%, var(--void) 45%, #04070F 100%);
 }
-#starfield{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
-#nebula{
-  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;opacity:.55;
-  background:
-    radial-gradient(circle at 24% 18%, rgba(120,86,190,.16) 0%, transparent 34%),
-    radial-gradient(circle at 76% 62%, rgba(40,120,170,.14) 0%, transparent 36%),
-    radial-gradient(circle at 52% 88%, rgba(150,110,60,.10) 0%, transparent 38%);
-  animation:drift 62s ease-in-out infinite alternate;
-}
-@keyframes drift{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  100%{transform:translate3d(-2.2%,1.6%,0) scale(1.07)}
-}
-
+/* Stars, northern lights, constellation and meteors are all painted on this one sheet. */
+#starfield{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;display:block}
 /* ─── READING PROGRESS ──────────────────────────────────── */
 #ribbon{
   position:fixed;top:0;left:0;right:0;height:2px;z-index:210;
   background:rgba(201,168,76,.08);
 }
 #ribbon-fill{
-  height:100%;width:0;
+  height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;
   background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));
-  box-shadow:0 0 12px var(--gold-glow);
-  transition:width .08s linear;
 }
 
 /* ─── HEADER ────────────────────────────────────────────── */
 header{
   position:sticky;top:0;z-index:200;
-  background:linear-gradient(180deg,rgba(6,11,26,.97) 0%,rgba(3,6,15,.92) 100%);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,#060B1A 0%,#040813 100%);
   border-bottom:1px solid var(--borderB);
   padding:11px 28px 9px;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -154,8 +145,8 @@ header{
   background:linear-gradient(100deg,var(--gold-d) 0%,var(--gold-l) 42%,#FFF3D0 50%,var(--gold-l) 58%,var(--gold-d) 100%);
   background-size:280% 100%;
   -webkit-background-clip:text;background-clip:text;
+  background-position:50% 0;
   -webkit-text-fill-color:transparent;
-  animation:gilt 11s linear infinite;
 }
 .hdr-brand-collab{
   font-family:'Cinzel',serif;font-size:10px;font-weight:500;
@@ -185,8 +176,7 @@ header{
 /* ─── SUBNAV ────────────────────────────────────────────── */
 .subnav{
   position:sticky;top:var(--hdr-h,56px);z-index:190;
-  background:linear-gradient(180deg,rgba(6,11,26,.96),rgba(6,11,26,.86));
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:linear-gradient(180deg,#060B1A,#060A18);
   border-bottom:1px solid var(--border-cool);
   display:flex;align-items:center;gap:6px;
   padding:7px 14px;overflow-x:auto;scrollbar-width:none;
@@ -225,10 +215,11 @@ header{
   background:linear-gradient(100deg,var(--gold-d) 0%,var(--gold-l) 42%,#FFF3D0 50%,var(--gold-l) 58%,var(--gold-d) 100%);
   background-size:280% 100%;
   -webkit-background-clip:text;background-clip:text;
+  background-position:50% 0;
   -webkit-text-fill-color:transparent;
-  animation:gilt 8.5s linear infinite;
 }
-@keyframes gilt{0%{background-position:200% 0}100%{background-position:-80% 0}}
+@keyframes giltPass{0%{background-position:50% 0}100%{background-position:-105.56% 0}}
+.chx-gilt{animation:giltPass 3.6s cubic-bezier(.35,.1,.3,1) 1}
 .hero-sub{
   font-family:'Cinzel',serif;font-size:clamp(12px,2.1vw,19px);
   color:var(--t2);font-weight:400;letter-spacing:.13em;margin-bottom:30px;
@@ -256,8 +247,8 @@ header{
   font-family:'JetBrains Mono',monospace;font-size:8.5px;
   color:var(--t4);letter-spacing:.24em;text-transform:uppercase;
   display:flex;flex-direction:column;align-items:center;gap:9px;
-  animation:pulse 2.6s ease-in-out infinite;
 }
+.hero-scroll.chx-on{animation:pulse 2.6s ease-in-out infinite}
 .hero-scroll-line{width:1px;height:44px;background:linear-gradient(180deg,var(--gold-d),transparent)}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
 
@@ -720,90 +711,6 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
    Deep-time rail · tier focus · verse copy · aurora
    ═══════════════════════════════════════════════════════════ */
 
-/* ═══════════════════════════════════════════════════════════
-   AURORA — northern lights that arrive, hold and fade.
-   Three curtains, each with its own drift. Colours live in
-   custom properties so the JS cycler only swaps variables,
-   which keeps every transition on the compositor.
-   ═══════════════════════════════════════════════════════════ */
-#aurora{
-  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
-  mix-blend-mode:screen;
-  --a1:64,190,180; --a2:120,90,210; --a3:80,150,220;
-  --i1:.17; --i2:.15; --i3:.12;
-  opacity:0;
-  transition:opacity 5.5s cubic-bezier(.4,0,.3,1);
-}
-#aurora.lit{opacity:1}
-.aur{
-  position:absolute;left:-14%;right:-14%;
-  pointer-events:none;will-change:transform,opacity;
-}
-.aur-1{
-  top:-8%;height:62%;
-  background:
-    radial-gradient(ellipse 42% 34% at 24% 34%, rgba(var(--a1),var(--i1)) 0%, transparent 66%),
-    radial-gradient(ellipse 30% 26% at 58% 20%, rgba(var(--a1),calc(var(--i1)*.72)) 0%, transparent 68%);
-  filter:blur(30px);
-  animation:aurDrift1 52s ease-in-out infinite alternate;
-}
-.aur-2{
-  top:2%;height:56%;
-  background:
-    radial-gradient(ellipse 38% 30% at 72% 40%, rgba(var(--a2),var(--i2)) 0%, transparent 66%),
-    radial-gradient(ellipse 26% 22% at 40% 24%, rgba(var(--a2),calc(var(--i2)*.66)) 0%, transparent 68%);
-  filter:blur(38px);
-  animation:aurDrift2 67s ease-in-out infinite alternate;
-}
-.aur-3{
-  top:-4%;height:74%;
-  background:
-    radial-gradient(ellipse 54% 20% at 48% 26%, rgba(var(--a3),var(--i3)) 0%, transparent 70%);
-  filter:blur(46px);
-  animation:aurDrift3 83s ease-in-out infinite alternate;
-}
-/* A fourth, low band that answers from the horizon. */
-.aur-4{
-  bottom:-14%;top:auto;height:44%;
-  background:
-    radial-gradient(ellipse 46% 26% at 62% 62%, rgba(var(--a1),calc(var(--i1)*.5)) 0%, transparent 70%),
-    radial-gradient(ellipse 34% 20% at 26% 70%, rgba(var(--a3),calc(var(--i3)*.6)) 0%, transparent 72%);
-  filter:blur(52px);
-  animation:aurDrift4 96s ease-in-out infinite alternate;
-}
-#aurora .aur{
-  transition:background 6s linear;
-}
-@keyframes aurDrift1{
-  0%  {transform:translate3d(-4%,0,0)   scaleY(1)    skewX(-5deg)}
-  50% {transform:translate3d(3%,2.5%,0) scaleY(1.28) skewX(4deg)}
-  100%{transform:translate3d(6%,-1.5%,0)scaleY(.86)  skewX(-2deg)}
-}
-@keyframes aurDrift2{
-  0%  {transform:translate3d(5%,1%,0)   scaleY(.92) skewX(6deg)}
-  50% {transform:translate3d(-3%,-2%,0) scaleY(1.34)skewX(-6deg)}
-  100%{transform:translate3d(-6%,2%,0)  scaleY(1.05)skewX(3deg)}
-}
-@keyframes aurDrift3{
-  0%  {transform:translate3d(0,-2%,0)  scaleY(1.1)  scaleX(1)}
-  50% {transform:translate3d(-5%,1%,0) scaleY(.82)  scaleX(1.14)}
-  100%{transform:translate3d(4%,3%,0)  scaleY(1.22) scaleX(.94)}
-}
-@keyframes aurDrift4{
-  0%  {transform:translate3d(3%,0,0)   scaleY(1)   skewX(4deg)}
-  50% {transform:translate3d(-4%,-2%,0)scaleY(1.2) skewX(-5deg)}
-  100%{transform:translate3d(-1%,2%,0) scaleY(.9)  skewX(2deg)}
-}
-
-/* Corona — a rare, slow brightening across the whole sky. */
-#corona{
-  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;
-  mix-blend-mode:screen;opacity:0;
-  background:radial-gradient(ellipse 130% 60% at 50% -12%, rgba(190,235,225,.16) 0%, transparent 60%);
-  transition:opacity 4.5s ease-in-out;
-}
-#corona.lit{opacity:1}
-
 /* ─── DEEP-TIME RAIL ────────────────────────────────────── */
 #rail{
   position:fixed;right:0;top:0;bottom:0;width:64px;z-index:170;
@@ -828,13 +735,12 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
   position:absolute;left:25px;width:13px;height:13px;border-radius:50%;
   border:1px solid var(--gold);background:rgba(201,168,76,.22);
   box-shadow:0 0 14px var(--gold-glow);
-  transform:translateY(-50%);
-  transition:top .32s cubic-bezier(.4,0,.2,1);
+  transform:translateY(-50%);will-change:transform;
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
 }
 #rail-marker::after{
   content:'';position:absolute;top:3px;right:3px;bottom:3px;left:3px;inset:3px;border-radius:50%;
   background:var(--gold-l);
-  animation:railPulse 2.6s ease-in-out infinite;
 }
 @keyframes railPulse{0%,100%{opacity:.55;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}
 
@@ -842,8 +748,7 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
 #era{
   position:fixed;left:16px;bottom:16px;z-index:175;
   border:1px solid var(--border);border-left:2px solid var(--gold);
-  background:rgba(6,11,26,.9);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(6,11,26,.95);
   border-radius:0 var(--rad) var(--rad) 0;
   padding:8px 14px;max-width:min(320px,58vw);
   opacity:0;transform:translateY(8px);
@@ -870,7 +775,6 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
   border:1px solid var(--gold-d);background:rgba(10,18,38,.9);
   color:var(--gold);font-size:14px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   transition:opacity .3s,transform .2s,border-color .2s;
   opacity:0;pointer-events:none;
 }
@@ -881,7 +785,6 @@ td.eon{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l)}
   display:none;flex-direction:column;gap:4px;
   border:1px solid var(--border);border-radius:var(--rad);
   background:rgba(6,11,26,.95);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   padding:12px 13px;box-shadow:var(--shadow);
   max-width:min(250px,74vw);
 }
@@ -936,9 +839,6 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 .ev-copy:hover{color:var(--gold);border-color:var(--gold-d)}
 .ev-copy.done{color:var(--hadith-l);border-color:var(--hadith);opacity:1}
 
-/* ─── CONSTELLATION CANVAS sits with the starfield ──────── */
-#links{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;pointer-events:none;display:block}
-
 /* ─── RESPONSIVE FOR THE INTERACTIVE LAYER ──────────────── */
 @media(min-width:1180px){ #rail{display:block} }
 
@@ -949,10 +849,6 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
   #focus{right:11px;bottom:54px}
   #focus-toggle{width:34px;height:34px;font-size:12px}
   .ev-copy{opacity:.5;width:24px;height:24px}
-  /* Softer on small screens: less GPU, and the text stays first. */
-  #aurora.lit{opacity:.72}
-  .aur{filter:blur(26px)}
-  .aur-4{display:none}
 }
 
 @media(max-height:520px) and (orientation:landscape){
@@ -969,13 +865,10 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .aur{animation:none}
-  #aurora,#corona{transition:none}
   #rail-marker{transition:none}
-  #rail-marker::after{animation:none}
 }
 @media print{
-  #rail,#era,#focus,#aurora,#corona,#links,.ev-copy{display:none!important}
+  #rail,#era,#focus,.ev-copy{display:none!important}
   body.focusing .ev{opacity:1!important;filter:none!important}
 }
 
@@ -988,12 +881,12 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 
 /* ─── Evidence blocks respond in their own hue ───────────── */
 .ev{transition:transform .26s cubic-bezier(.3,0,.2,1),box-shadow .26s ease,background .26s ease}
-.ev:hover{transform:translateX(4px)}
-.ev.quran:hover {box-shadow:-3px 0 24px rgba(176,96,216,.24); background:rgba(176,96,216,.11)}
-.ev.hadith:hover{box-shadow:-3px 0 24px rgba(31,163,108,.24);  background:rgba(31,163,108,.11)}
-.ev.bible:hover {box-shadow:-3px 0 24px rgba(199,123,74,.24);  background:rgba(199,123,74,.11)}
-.ev.athar:hover {box-shadow:-3px 0 24px rgba(201,138,60,.24);  background:rgba(201,138,60,.11)}
-.ev.sci:hover   {box-shadow:-3px 0 24px rgba(33,131,168,.24);  background:rgba(33,131,168,.11)}
+html:not(.chx-scrolling) .ev:hover{transform:translateX(4px)}
+html:not(.chx-scrolling) .ev.quran:hover {box-shadow:-3px 0 24px rgba(176,96,216,.24); background:rgba(176,96,216,.11)}
+html:not(.chx-scrolling) .ev.hadith:hover{box-shadow:-3px 0 24px rgba(31,163,108,.24);  background:rgba(31,163,108,.11)}
+html:not(.chx-scrolling) .ev.bible:hover {box-shadow:-3px 0 24px rgba(199,123,74,.24);  background:rgba(199,123,74,.11)}
+html:not(.chx-scrolling) .ev.athar:hover {box-shadow:-3px 0 24px rgba(201,138,60,.24);  background:rgba(201,138,60,.11)}
+html:not(.chx-scrolling) .ev.sci:hover   {box-shadow:-3px 0 24px rgba(33,131,168,.24);  background:rgba(33,131,168,.11)}
 
 /* ─── Contents: an accent bar that grows on approach ─────── */
 .toc-item{position:relative;overflow:hidden}
@@ -1010,14 +903,14 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 /* ─── Part banners carry a slow gilt sweep ──────────────── */
 .part{overflow:hidden;position:relative}
 .part::before{
-  content:'';position:absolute;top:0;left:-60%;width:60%;height:100%;
+  content:'';position:absolute;top:0;left:0;width:60%;height:100%;transform:translateX(-101%);
   background:linear-gradient(100deg,transparent,rgba(201,168,76,.09),transparent);
-  animation:partSweep 9s ease-in-out infinite;
   pointer-events:none;
 }
+.part.chx-on::before{animation:partSweep 9s ease-in-out infinite}
 @keyframes partSweep{
-  0%,72%{left:-60%}
-  100%  {left:120%}
+  0%,72%{transform:translateX(-101%)}
+  100%  {transform:translateX(200%)}
 }
 .part-title{position:relative;z-index:1}
 .part-kicker,.part-sub{position:relative;z-index:1}
@@ -1034,7 +927,7 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 
 /* ─── Cards lift ────────────────────────────────────────── */
 .card{transition:border-color .24s,transform .24s cubic-bezier(.3,0,.2,1),box-shadow .24s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+html:not(.chx-scrolling) .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .card.pos:hover{border-left-width:3px}
 
 /* ─── Ayah rows in a continuous passage ─────────────────── */
@@ -1044,11 +937,15 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 .ayah:hover .ayah-n{background:rgba(176,96,216,.2);box-shadow:0 0 14px rgba(176,96,216,.3);transform:scale(1.06)}
 
 /* ─── The verdict box breathes ──────────────────────────── */
-.verdict{animation:verdictGlow 7s ease-in-out infinite}
-@keyframes verdictGlow{
-  0%,100%{box-shadow:0 0 34px rgba(201,168,76,.07) inset, 0 0 0 rgba(201,168,76,0)}
-  50%    {box-shadow:0 0 46px rgba(201,168,76,.12) inset, 0 0 26px rgba(201,168,76,.09)}
-}
+.verdict{position:relative;box-shadow:0 0 34px rgba(201,168,76,.07) inset}
+.verdict::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;opacity:0;
+  box-shadow:0 0 46px rgba(201,168,76,.10) inset,0 0 26px rgba(201,168,76,.09)}
+.verdict.chx-on::after{animation:verdictGlow 7s ease-in-out infinite}
+@keyframes verdictGlow{0%,100%{opacity:0}50%{opacity:1}}
+/* Everything decorative stands still while the page is moving, and on a slow computer. */
+.chx-scrolling .part::before,.chx-scrolling .verdict::after,.chx-scrolling .hero-scroll,.chx-scrolling .chx-gilt{animation-play-state:paused!important}
+.chx-lite .part::before,.chx-lite .verdict::after,.chx-lite .hero-scroll,.chx-lite .chx-gilt{animation:none!important}
+.chx-lite .part::before{display:none}
 
 /* ─── Hero stat chips ───────────────────────────────────── */
 .hstat{transition:border-color .22s,color .22s,transform .22s,background .22s}
@@ -1094,8 +991,8 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 
 /* ─── Touch devices: no hover transforms that can stick ─── */
 @media(hover:none){
-  .ev:hover{transform:none;box-shadow:none;background:inherit}
-  .card:hover{transform:none;box-shadow:none}
+  html:not(.chx-scrolling) .ev:hover{transform:none;box-shadow:none;background:inherit}
+  html:not(.chx-scrolling) .card:hover{transform:none;box-shadow:none}
   .ayah:hover{padding-left:0}
   .src:hover{padding-left:13px}
   .roster-row:hover{padding-left:0}
@@ -1103,7 +1000,7 @@ body.focusing .ev:not(.ev-hit):hover{transform:none;box-shadow:none}
 
 @media(prefers-reduced-motion:reduce){
   .part::before{animation:none;display:none}
-  .verdict{animation:none}
+  .verdict::after{animation:none}
   .chapter-title::after{transform:scaleX(1);transition:none}
 }
 @media print{
@@ -1137,14 +1034,19 @@ footer{
   color:var(--gold);font-size:15px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 #totop.show{opacity:.85;pointer-events:auto}
 #totop:hover{opacity:1;transform:translateY(-2px)}
 
 /* ─── REVEAL ────────────────────────────────────────────── */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
-.reveal.vis{opacity:1;transform:none}
+/* Small blocks fade in as they arrive; a whole chapter never does (it would have to be
+   repainted as one sheet several screens tall), only its heading. */
+.chx-js .reveal.arm{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.chx-js .reveal.arm.vis{opacity:1;transform:none}
+.chx-js .chapter.reveal.arm,.chx-js .section.reveal.arm{opacity:1;transform:none;transition:none}
+.chx-js .chapter.arm>.chapter-marker,.chx-js .chapter.arm>.chapter-title,.chx-js .chapter.arm>.chapter-arabic,.chx-js .chapter.arm>.chapter-when{opacity:0;transition:opacity .6s ease}
+.chx-js .chapter.arm.vis>.chapter-marker,.chx-js .chapter.arm.vis>.chapter-title,.chx-js .chapter.arm.vis>.chapter-arabic,.chx-js .chapter.arm.vis>.chapter-when{opacity:1}
+.chx-js .vis-now,.chx-js .vis-now.chapter>*{transition:none!important}
 
 /* ═══════════════════════════════════════════════════════════
    RESPONSIVE — three targets, tested together
@@ -1292,17 +1194,19 @@ footer{
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .reveal{opacity:1;transform:none}
-  #nebula{animation:none}
+  .chx-js .reveal,.chx-js .chapter.reveal>*{opacity:1!important;transform:none!important}
 }
 @media print{
-  #sky,#starfield,#nebula,#ribbon,#totop,.subnav,.hero-scroll{display:none!important}
+  #sky,#starfield,#ribbon,#totop,.subnav,.hero-scroll{display:none!important}
   body{background:#fff;color:#000}
   header{position:static}
   .split,.cards{grid-template-columns:1fr 1fr}
   p,li,td{color:#222}
 }
 @media (prefers-contrast: more){:root{--t3:#B3AA92;--t4:#A39A84;--gold-d:#C9A84C;--quran:#D9A0F5;--hadith:#43D89A;--bible:#E8A87C;--sci:#57BEE4;--athar:#E8B76A;--caution:#E88A8A}}
+/* The smallest labels, clear enough to read on any screen (WCAG 2.1 AA). */
+.toc-num,.chapter-read b{color:#98793A}
+.ev-ref,.pin-hint{opacity:1}
 </style>
 <!-- ═══ THE CHRONICLES APP — install, icons, launch screens, offline + auto-update ═══ -->
 <link rel="manifest" href="manifest.json">
@@ -1331,7 +1235,134 @@ footer{
 <script src="app/consent.js" defer></script>
 <script src="app/support.js" defer></script>
 <!-- ═══ /APP ═══ -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.","headline":"Before Adam AS — What Existed Before the First Human","description":"Before Adam AS — 13.8 billion years of cosmic, geological and human history read alongside Qur'an, Hadith and Bible. A prelude to THE CHRONICLES.","url":"https://thechronicles.live/before_adam","mainEntityOfPage":"https://thechronicles.live/before_adam","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"dateModified":"2026-10-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","license":"https://thechronicles.live/LICENSE","copyrightNotice":"© 2026 Ahmad Maaz Ali and Chaudhry Muhammad Rayyan Shahid (THE CHRONICLES × Polyhistors Institute). All rights reserved.","headline":"Before Adam AS — What Existed Before the First Human","description":"Before Adam AS — 13.8 billion years of cosmic, geological and human history read alongside Qur'an, Hadith and Bible. A prelude to THE CHRONICLES.","url":"https://thechronicles.live/before_adam","mainEntityOfPage":"https://thechronicles.live/before_adam","inLanguage":"en","isAccessibleForFree":true,"image":"https://thechronicles.live/app/social-card.png","author":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightHolder":[{"@type":"Person","name":"Ahmad Maaz Ali"},{"@type":"Person","@id":"https://thechronicles.live/#rayyan","name":"Chaudhry Muhammad Rayyan Shahid","alternateName":"Rayyan Shahid","url":"https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/","sameAs":["https://www.linkedin.com/in/rayyan-shahid-4169b5271","https://rayyan200103.github.io/Chaudhry-Muhammad-Rayyan-Shahid-/"]}],"copyrightYear":2026,"datePublished":"2026-06-09","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","@id":"https://thechronicles.live/#website","name":"The Chronicles","url":"https://thechronicles.live/"},"contributor":{"@type":"Organization","name":"Polyhistors Institute"}}</script>
+<script>
+/* ═══ THE SMOOTH-READING KIT (December 2026) ═══
+   The same block sits in the head of every page of The Chronicles. It keeps the
+   design moving without ever taking a frame away from the reader:
+   · while the page is being scrolled, everything decorative stands still;
+   · the skies are drawn at the pace the eye needs (about 20 times a second; 60 while a
+     meteor crosses), never while the tab is hidden;
+   · a decoration only runs while it is on the screen;
+   · if a computer still cannot keep up, the kit notices by itself and leaves the sky
+     still for the rest of the visit ("chx-lite"). Nothing to switch on, nothing lost. */
+(function(w,d){
+'use strict';
+var root=d.documentElement, K=w.CHXSmooth={scrolling:false,lite:false,reduced:false,speed:0};
+root.classList.add('chx-js');
+try{ K.reduced=!!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+var raf=w.requestAnimationFrame?function(f){return w.requestAnimationFrame(f);}:function(f){return setTimeout(function(){f(+new Date());},16);};
+var loops=[], endT=0, strikes=0, lastT=0, seen=0, slow=0;
+function wake(){ for(var i=0;i<loops.length;i++) loops[i].wake(); }
+function lite(){
+  if(K.lite) return; K.lite=true; root.classList.add('chx-lite');
+  try{ sessionStorage.setItem('chx-lite','1'); }catch(e){}
+  for(var i=0;i<loops.length;i++) loops[i].still();
+}
+K.goLite=lite;
+try{ if(sessionStorage.getItem('chx-lite')==='1') lite(); }catch(e){}
+/* The rhythm of the frames is timed only while the reader scrolls. */
+function probe(t){
+  if(!K.scrolling){ if(seen>17){ if(slow/seen>.4){ if(++strikes>1) lite(); } else if(strikes) strikes--; } lastT=seen=slow=0; return; }
+  if(lastT&&t-lastT<900){ seen++; if(t-lastT>42) slow++; }
+  lastT=t; raf(probe);
+}
+function ended(){ endT=0; K.scrolling=false; root.classList.remove('chx-scrolling'); wake(); }
+var py=0, pt=0;
+function moved(e){
+  if(!e||e.target===d){ var y=w.pageYOffset||0, n=+new Date(); if(n-pt>12){ K.speed=n-pt<400?Math.abs(y-py)/(n-pt):0; py=y; pt=n; } }
+  if(!K.scrolling){ K.scrolling=true; root.classList.add('chx-scrolling'); if(!K.lite&&!d.hidden){ lastT=seen=slow=0; raf(probe); } }
+  if(endT) clearTimeout(endT); endT=setTimeout(ended,150);
+}
+d.addEventListener('scroll',moved,w.addEventListener&&('PointerEvent' in w||'ontouchstart' in w)?{passive:true,capture:true}:true);
+d.addEventListener('visibilitychange',function(){ if(!d.hidden) wake(); });
+/* A drawing loop. rate() says how many frames a second are wanted now; 0 rests until woken.
+   draw(t,still) is given still=true when a single, motionless picture is all that is needed. */
+K.loop=function(draw,rate){
+  // cost: what one picture really takes, the painting included (the message arrives after the
+  // frame is finished). A sky may use a quarter of the computer's time at most: on a slow one
+  // it is simply drawn less often.
+  var waiting=0, due=0, cost=0, t0=0, port=null, L={
+    wake:function(){ if(waiting||d.hidden||K.scrolling||K.lite||K.reduced) return;
+      var r=rate(); if(!r) return; waiting=1; var gap=r>=50&&cost<4?0:Math.max(0,due-(+new Date()));
+      if(gap>4) setTimeout(function(){ raf(run); },gap-4); else raf(run); },
+    still:function(){ raf(function(t){ draw(t,true); }); } };
+  if('MessageChannel' in w){ port=new MessageChannel(); port.port1.onmessage=function(){ var c=Math.min(120,+new Date()-t0); cost=cost?cost*.8+c*.2:c; }; }
+  function run(t){ waiting=0; if(d.hidden||K.scrolling||K.lite) return; t0=+new Date();
+    due=t0+Math.max(1000/(rate()||20),cost*4); if(port) port.port2.postMessage(0); draw(t,false); L.wake(); }
+  loops.push(L); if(K.lite||K.reduced) L.still(); else L.wake(); return L;
+};
+/* Decorations that run only while they are on the screen: the class chx-on starts them. */
+K.ambient=function(sel){
+  var els=[].slice.call(d.querySelectorAll(sel)), i;
+  if(!('IntersectionObserver' in w)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList[e.isIntersecting?'add':'remove']('chx-on'); }); },{rootMargin:'40px'});
+  for(i=0;i<els.length;i++) io.observe(els[i]);
+};
+/* Blocks that fade in as they arrive. A block is only made ready (.arm) when it is about a screen
+   away; until then it is plain text, so the browser has nothing extra to carry. When the reader is
+   moving quickly, or has jumped ahead, the blocks are simply there. */
+K.reveal=function(els){
+  els=[].slice.call(els); var i;
+  if(!('IntersectionObserver' in w)||K.reduced){ for(i=0;i<els.length;i++) els[i].classList.add('vis','vis-now'); return; }
+  var arrive=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target.classList;
+    if(K.lite||(K.scrolling&&K.speed>1.5)) c.add('vis-now'); c.add('vis'); arrive.unobserve(e.target); }); },{rootMargin:'0px 0px 6% 0px'});
+  var near=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var c=e.target.classList;
+    near.unobserve(e.target);
+    if(K.lite||K.scrolling&&K.speed>1.5||e.boundingClientRect.top<w.innerHeight*1.06){ c.add('vis-now','vis'); return; }
+    c.add('arm'); arrive.observe(e.target); }); },{rootMargin:'0px 0px 110% 0px'});
+  for(i=0;i<els.length;i++) near.observe(els[i]);
+};
+/* The positions of the sections, read once and kept until the page changes height, instead
+   of being measured again on every step of the scroll. */
+K.tops=function(els){
+  var T=null; function drop(){ T=null; }
+  if(w.ResizeObserver){ try{ new ResizeObserver(drop).observe(d.body); }catch(e){} }
+  w.addEventListener('resize',drop); w.addEventListener('load',drop); if(d.fonts&&d.fonts.ready) d.fonts.ready.then(drop);
+  return function(){ if(!T||!w.ResizeObserver){ var y=w.pageYOffset||0; T=[]; for(var i=0;i<els.length;i++) T.push(els[i]?els[i].getBoundingClientRect().top+y:1e9); } return T; };
+};
+/* The light that crosses the golden titles: one pass every few seconds instead of a repaint
+   on every frame. Only while the title is on the screen and the page is at rest. */
+K.gilt=function(sel,every,cls){
+  var els=[].slice.call(d.querySelectorAll(sel)); cls=cls||'chx-gilt'; if(!els.length||K.reduced) return;
+  (function pass(){ setTimeout(function(){
+    if(!K.lite&&!K.scrolling&&!d.hidden) els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.bottom<0||r.top>w.innerHeight||!r.width) return;
+      el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); });
+    pass(); },every); })();
+};
+/* The northern lights. The curtains used to be four or five full-screen layers, each blurred
+   again on every frame. They are now painted on a sheet about 200 pixels wide and enlarged,
+   which gives the same softness for almost no work.
+   curtain: box [left,top,width,height] of the screen (fractions), ellipses [cx,cy,rx,ry,stop,colour,strength]
+   (fractions of the box), keys [at,x,y,scaleX,scaleY,skew(deg),opacity], seconds, alternate. */
+K.curtains=function(list){
+  var c=d.createElement('canvas'), g=c.getContext&&c.getContext('2d'), start=+new Date()-Math.random()*4e4;
+  function mix(a,b,k){ return a+(b-a)*k; }
+  return function(ctx,W,H,level,still){
+    if(!g||level<=.004) return; var w=200, h=Math.max(60,Math.round(200*H/W)); if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,w,h); var now=(+new Date()-start)/1000;
+    list.forEach(function(q){
+      var p=still?.3:(now/q.dur), whole=Math.floor(p); p-=whole; if(q.alt&&whole%2) p=1-p;
+      var ks=q.keys, i=0; while(i<ks.length-2&&p>ks[i+1][0]) i++;
+      var a=ks[i], b=ks[i+1], k=(p-a[0])/((b[0]-a[0])||1); k=k<0?0:k>1?1:k; k=k*k*(3-2*k);
+      var op=mix(a[6],b[6],k); if(op<=.003) return;
+      var bx=q.box[0]*w, by=q.box[1]*h, bw=q.box[2]*w, bh=q.box[3]*h;
+      g.save(); g.globalAlpha=op;
+      g.translate(bx+bw/2+mix(a[1],b[1],k)*bw,by+bh/2+mix(a[2],b[2],k)*bh); g.scale(mix(a[3],b[3],k),mix(a[4],b[4],k)); g.transform(1,0,Math.tan(mix(a[5],b[5],k)*Math.PI/180),1,0,0);
+      q.el.forEach(function(e){ var col=typeof e[5]==='function'?e[5]():e[5], st=typeof e[6]==='function'?e[6]():e[6];
+        var rx=e[2]*bw, ry=e[3]*bh; if(!e[3]) rx=ry=Math.sqrt(Math.pow(Math.max(e[0],1-e[0])*bw,2)+Math.pow(Math.max(e[1],1-e[1])*bh,2));   // a circle to the farthest corner
+        g.save(); g.translate((e[0]-.5)*bw,(e[1]-.5)*bh); g.scale(rx*e[4]*1.12,ry*e[4]*1.12);
+        var r=g.createRadialGradient(0,0,0,0,0,1), s=[[0,.9],[.22,.76],[.45,.5],[.68,.23],[.86,.07],[1,0]];
+        for(var n=0;n<6;n++) r.addColorStop(s[n][0],'rgba('+col+','+(st*s[n][1]).toFixed(4)+')');
+        g.fillStyle=r; g.fillRect(-1,-1,2,2); g.restore(); });
+      g.restore(); });
+    ctx.save(); ctx.globalAlpha=level; ctx.imageSmoothingEnabled=true; ctx.drawImage(c,0,0,W,H); ctx.restore();
+  };
+};
+/* An even approach to a target, used for lights that arrive and withdraw. */
+K.ease=function(from,seconds){ var v=from,last=0; return function(to){ var n=+new Date(), dt=last?Math.min(.25,(n-last)/1000):0; last=n; var step=dt/seconds; v=v<to?Math.min(to,v+step):Math.max(to,v-step); return v*v*(3-2*v); }; };
+})(window,document);
+</script>
 </head>
 <body>
 
@@ -1340,15 +1371,6 @@ footer{
 <!-- LIVING NIGHT SKY -->
 <div id="sky" aria-hidden="true"></div>
 <canvas id="starfield" aria-hidden="true"></canvas>
-<div id="aurora" aria-hidden="true">
-  <div class="aur aur-1"></div>
-  <div class="aur aur-2"></div>
-  <div class="aur aur-3"></div>
-  <div class="aur aur-4"></div>
-</div>
-<div id="corona" aria-hidden="true"></div>
-<div id="nebula" aria-hidden="true"></div>
-<canvas id="links" aria-hidden="true"></canvas>
 
 <div id="ribbon" aria-hidden="true"><div id="ribbon-fill"></div></div>
 
@@ -2414,7 +2436,7 @@ footer{
 
     <div class="section-label">THE FOUR EONS</div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -2455,7 +2477,7 @@ footer{
 
     <div class="section-label">THE THREE ERAS OF THE PHANEROZOIC</div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -2505,7 +2527,7 @@ footer{
 
     <div class="section-label">THE EPOCHS OF THE CENOZOIC — THE ERA WE OCCUPY</div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -3955,7 +3977,7 @@ footer{
 
     <p>The narrations say <em>al-Hind</em>. That word does not mean the modern Republic of India. In classical Arabic geography <em>al-Hind</em> was the whole Indian subcontinent <em>together with its islands</em>, Ceylon included — which is why the same reports specify <strong>Sarandīb</strong> in the next breath. Rendering it "India" imports a twentieth-century border into a ninth-century sentence. Below is what each place was called, and what it is called now.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -4075,7 +4097,7 @@ footer{
 
     <p>This single report does a great deal of theological work. It establishes that the earliest human religion was monotheism, and that <em>shirk</em> was a later corruption rather than an original condition — a claim Qur'an 10:19 supports directly ("Mankind was not but one community, then they differed"). The story of Nuh AS then becomes intelligible: he is sent not to introduce monotheism but to restore it.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -4145,6 +4167,7 @@ footer{
     </div>
 
     <div class="bridge">
+      <p><strong>The lineage in full.</strong> How the children of Adam AS and Hawwa AS became humanity, every account of the first marriages weighed by evidence, and the line from Adam AS through Nuh AS and Ibrahim AS to Muhammad &#xFDFA;, is the subject of its own companion study: <a href="adam_hawwa_lineage.html">Adam &amp; Hawwa&rsquo;s Lineage</a>.</p>
       <p><strong>Where this page hands over.</strong> Everything before Adam AS is preparation. Everything from Adam AS onward is history — and history is what THE CHRONICLES was built to hold. The prophetic register, the eight world regions and the thematic band of twenty-five columns, the dual BCE/CE and AH calendars, the 800 events and counting: all of it begins where this page ends.</p>
       <p>The story of everything before Adam AS is the story of a world being made ready. The story of Adam AS is the story of a beginning. Every human being who has ever lived is a continuation of what began when the breath entered the clay — and history, in the only sense that concerns a <em>khalīfah</em>, started then.</p>
     </div>
@@ -4171,7 +4194,7 @@ footer{
   <div class="section">
     <p>Where Genesis and the Qur'anic material describe the same sequence, and where they part:</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -4387,7 +4410,7 @@ footer{
   <div class="section">
     <p>Everything on this page in one place. The left column is time; the centre is what the physical record shows; the right is what scripture says about the same moment — where it says anything at all. The dashes are deliberate and they are honest: neither book claims to cover the other's subject exhaustively.</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -4624,7 +4647,7 @@ footer{
       <p><strong>Three.</strong> Where the classical exegetes read a verse differently from the modern rendering, <strong>the classical reading is given</strong>, not buried. The clearest instances are al-Ṭabarī, al-Qurṭubī and Ibn Kathīr on <em>ratq/fatq</em> as an agricultural image (<a href="#ch7">Chapter VII</a>) and on <em>anzalnā</em> at 57:25 as divine bestowal rather than physical descent (<a href="#ch9">Chapter IX</a>).</p>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0">
       <table>
         <thead>
           <tr>
@@ -4908,8 +4931,10 @@ footer{
     13.8 BILLION YEARS &nbsp;·&nbsp; 32 CHAPTERS &nbsp;·&nbsp; SOURCED AND TIERED THROUGHOUT
   </div>
   <a class="footer-back" href="index.html">&larr; RETURN TO THE CHRONICLES</a>
+  <a class="footer-back" href="adam_hawwa_lineage.html">ADAM &amp; HAWWA&rsquo;S LINEAGE &rarr;</a>
   <div class="chx-legal" style="margin:22px auto 0;max-width:680px;padding-left:30px;padding-right:30px;font-family:'EB Garamond',Georgia,serif;font-size:13.5px;line-height:1.6;color:var(--t2);letter-spacing:.01em;text-transform:none">© 2026 <span translate="no">Ahmad Maaz Ali</span> &amp; <span translate="no">Chaudhry Muhammad Rayyan Shahid</span> · <span translate="no">THE CHRONICLES × Polyhistors Institute</span>. All rights reserved. No reproduction without written permission.<span class="chx-legal-links"> · <a href="privacy.html">Privacy</a><span data-chx-consent-wrap hidden> · <button type="button" data-chx-consent>Cookie settings</button></span></span></div>
 </footer>
+<div id="chx-end" aria-hidden="true"></div>
 
 <!-- DEEP-TIME RAIL -->
 <div id="rail" aria-hidden="true">
@@ -4943,6 +4968,7 @@ footer{
 <script>
 (function(){
   'use strict';
+  var S = window.CHXSmooth;
 
   var reduce = window.matchMedia &&
                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4980,21 +5006,20 @@ footer{
     var stars = [], shooting = [], ripples = [];
     var px = 0, py = 0;          // current parallax offset
     var tx = 0, ty = 0;          // target parallax offset
-    var t = 0;
-    var running = true;
+    var mx = -9999, my = -9999;  // pointer, for the constellation
+    var t = 0, movedAt = 0;
+    var REACH = 132;
 
     var PALETTE = [
-      '255,255,255',
-      '232,201,122',   // gold-l
-      '201,168,76',    // gold
-      '190,215,255',   // cool blue-white
-      '216,160,245'    // faint violet
+      'rgb(255,255,255)',
+      'rgb(232,201,122)',   // gold-l
+      'rgb(201,168,76)',    // gold
+      'rgb(190,215,255)',   // cool blue-white
+      'rgb(216,160,245)'    // faint violet
     ];
 
     function makeStars(){
       stars = [];
-      // Density scaled to area, capped so phones stay smooth.
-      // Denser than before. Phones stay capped so scrolling never stutters.
       var narrow = W < 760;
       var target = Math.round((W * H) / (narrow ? 3400 : 2300));
       var count  = Math.max(170, Math.min(target, narrow ? 500 : 950));
@@ -5015,21 +5040,22 @@ footer{
           col: PALETTE[Math.random() < 0.72 ? 0 : 1 + ((Math.random() * 4) | 0)]
         });
       }
-      // Published for the constellation layer, which needs positions but
-      // must not own or mutate them.
-      window.__stars = stars;
+      // Grouped by colour, so the brush changes colour five times a frame, not 950.
+      stars.sort(function(a, b){ return a.col < b.col ? -1 : a.col > b.col ? 1 : 0; });
     }
 
     function resize(){
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
+      // Points of light look the same at 1.5x as at 2x or 3x, for a fraction of the work.
+      var nd = Math.min(window.devicePixelRatio || 1, 1.5);
+      var nw = cvs.clientWidth || window.innerWidth, nh = cvs.clientHeight || window.innerHeight;
+      if(nw === W && nh === H && nd === DPR) return;
+      var keep = stars.length && nw === W;    // only the height changed: the same sky
+      if(keep) for(var i = 0; i < stars.length; i++) stars[i].y *= nh / H;
+      W = nw; H = nh; DPR = nd;
       cvs.width  = Math.round(W * DPR);
       cvs.height = Math.round(H * DPR);
-      cvs.style.width  = W + 'px';
-      cvs.style.height = H + 'px';
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      makeStars();
+      if(!keep) makeStars();
     }
 
     function spawnShootingStar(){
@@ -5049,127 +5075,130 @@ footer{
       ripples.push({x:x, y:y, r:0, life:1});
     }
 
-    function draw(){
-      if(!running){ return; }
-      t += 1;
+    var prev = 0;
+    function draw(now, still){
+      // n = how many sixtieths of a second have passed: the sky moves at the same pace
+      // whatever the frame rate.
+      var n = still ? 1 : Math.min(6, Math.max(0.5, (now - (prev || now - 16)) / 16.67)); prev = now;
+      t += n;
       ctx.clearRect(0, 0, W, H);
+      if(window.__chxAurora) window.__chxAurora(ctx, W, H, still);
 
       // Ease parallax toward target
-      px += (tx - px) * 0.045;
-      py += (ty - py) * 0.045;
-      window.__starOffset = {x:px, y:py};
+      var e = 1 - Math.pow(0.955, n);
+      px += (tx - px) * e;
+      py += (ty - py) * e;
 
       // ── stars ──
+      var last = '', near = [];
       for(var i = 0; i < stars.length; i++){
         var s = stars[i];
-        var tw = reduce ? 0.78
-                        : 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
+        var tw = still ? 0.78 : 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
         // Occasional bloom: a star brightens hard, then decays.
-        if(!reduce){
-          if(s.flare > 0) s.flare -= 0.014;
-          else if(t % 2400 > s.flareAt && t % 2400 < s.flareAt + 2) s.flare = 1;
+        if(!still){
+          if(s.flare > 0) s.flare -= 0.014 * n;
+          else if(t % 2400 > s.flareAt && t % 2400 < s.flareAt + 2 + n) s.flare = 1;
         }
         var a = s.base * tw + (s.flare > 0 ? s.flare * 0.55 : 0);
-        var ox = px * (0.25 + s.depth * 1.5);
-        var oy = py * (0.25 + s.depth * 1.5);
+        var x = s.x + px * (0.25 + s.depth * 1.5);
+        var y = s.y + py * (0.25 + s.depth * 1.5);
 
-        // ripple boost — stars near a tap brighten briefly
+        // stars near a tap brighten as the ripple passes
         for(var k = 0; k < ripples.length; k++){
-          var rp = ripples[k];
-          var dx = (s.x + ox) - rp.x, dy = (s.y + oy) - rp.y;
-          var d = Math.sqrt(dx*dx + dy*dy);
-          var band = Math.abs(d - rp.r);
-          if(band < 46){
-            a += (1 - band / 46) * rp.life * 0.85;
-          }
+          var rp = ripples[k], dx = x - rp.x, dy = y - rp.y;
+          var band = Math.abs(Math.sqrt(dx*dx + dy*dy) - rp.r);
+          if(band < 46) a += (1 - band / 46) * rp.life * 0.85;
+        }
+        if(mx > -9000 && near.length < 14){
+          var ex = x - mx, ey = y - my;
+          if(ex*ex + ey*ey < REACH*REACH) near.push({x:x, y:y});
         }
         if(a <= 0.01) continue;
         if(a > 1) a = 1;
 
-        ctx.beginPath();
-        ctx.arc(s.x + ox, s.y + oy, s.r, 0, 6.2832);
-        ctx.fillStyle = 'rgba(' + s.col + ',' + a.toFixed(3) + ')';
-        ctx.fill();
+        if(s.col !== last){ ctx.fillStyle = ctx.strokeStyle = last = s.col; }
+        ctx.globalAlpha = a;
+        if(s.r < 0.95) ctx.fillRect(x - s.r * 0.89, y - s.r * 0.89, s.r * 1.78, s.r * 1.78);
+        else { ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.2832); ctx.fill(); }
 
         // brightest near stars get a soft halo
         if(s.depth > 0.82 && a > 0.42){
-          ctx.beginPath();
-          ctx.arc(s.x + ox, s.y + oy, s.r * 4.2, 0, 6.2832);
-          ctx.fillStyle = 'rgba(' + s.col + ',' + (a * 0.13).toFixed(3) + ')';
-          ctx.fill();
+          ctx.globalAlpha = a * 0.13;
+          ctx.beginPath(); ctx.arc(x, y, s.r * 4.2, 0, 6.2832); ctx.fill();
         }
-
-        // Diffraction spikes — what makes a bright star read as a star
-        // rather than a dot. Only on the few that have earned it.
+        // Diffraction spikes — what makes a bright star read as a star rather than a dot.
         if(s.spike && a > 0.55){
-          var len = s.r * (5.5 + s.flare * 9);
-          var sa  = (a * 0.34).toFixed(3);
-          ctx.strokeStyle = 'rgba(' + s.col + ',' + sa + ')';
-          ctx.lineWidth = 0.7;
+          var len = s.r * (5.5 + Math.max(0, s.flare) * 9);
+          ctx.globalAlpha = a * 0.34; ctx.lineWidth = 0.7;
           ctx.beginPath();
-          ctx.moveTo(s.x + ox - len, s.y + oy); ctx.lineTo(s.x + ox + len, s.y + oy);
-          ctx.moveTo(s.x + ox, s.y + oy - len); ctx.lineTo(s.x + ox, s.y + oy + len);
+          ctx.moveTo(x - len, y); ctx.lineTo(x + len, y);
+          ctx.moveTo(x, y - len); ctx.lineTo(x, y + len);
           ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // ── the constellation knit around the pointer ──
+      if(near.length){
+        for(var a1 = 0; a1 < near.length; a1++){
+          var qx = near[a1].x - mx, qy = near[a1].y - my;
+          var al = (1 - Math.sqrt(qx*qx + qy*qy) / REACH) * 0.4;
+          if(al > 0.01){
+            ctx.strokeStyle = 'rgba(201,168,76,' + al.toFixed(3) + ')'; ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(near[a1].x, near[a1].y); ctx.stroke();
+          }
+          for(var b1 = a1 + 1; b1 < near.length; b1++){
+            var ddx = near[a1].x - near[b1].x, ddy = near[a1].y - near[b1].y;
+            var dd = Math.sqrt(ddx*ddx + ddy*ddy);
+            if(dd > REACH * 0.82) continue;
+            ctx.strokeStyle = 'rgba(232,201,122,' + ((1 - dd / (REACH * 0.82)) * 0.19).toFixed(3) + ')'; ctx.lineWidth = 0.5;
+            ctx.beginPath(); ctx.moveTo(near[a1].x, near[a1].y); ctx.lineTo(near[b1].x, near[b1].y); ctx.stroke();
+          }
         }
       }
 
       // ── ripples ──
       for(var r = ripples.length - 1; r >= 0; r--){
-        ripples[r].r += 7.5;
-        ripples[r].life -= 0.016;
-        if(ripples[r].life <= 0 || ripples[r].r > Math.max(W, H)){
-          ripples.splice(r, 1);
-        }
+        ripples[r].r += 7.5 * n;
+        ripples[r].life -= 0.016 * n;
+        if(ripples[r].life <= 0 || ripples[r].r > Math.max(W, H)) ripples.splice(r, 1);
       }
 
       // ── shooting stars ──
-      // Base rate, plus a lift from how fast the reader is moving.
-      var rate = 0.0026 + Math.min(window.__scrollBoost || 0, 0.022);
-      if(!reduce && Math.random() < rate && shooting.length < 4){
-        spawnShootingStar();
-      }
-      if(window.__scrollBoost) window.__scrollBoost *= 0.94;
+      // Base rate, plus a lift from how fast the reader has been moving.
+      var rate = (0.0026 + Math.min(window.__scrollBoost || 0, 0.022)) * n;
+      if(!still && Math.random() < rate && shooting.length < 4) spawnShootingStar();
+      if(window.__scrollBoost) window.__scrollBoost *= Math.pow(0.94, n);
       for(var j = shooting.length - 1; j >= 0; j--){
         var m = shooting[j];
-        m.x += m.vx; m.y += m.vy; m.life -= 0.0125;
-        if(m.life <= 0 || m.x < -220 || m.x > W + 220 || m.y > H + 120){
-          shooting.splice(j, 1);
-          continue;
-        }
-        var nx = m.x - m.vx * (m.len / 9);
-        var ny = m.y - m.vy * (m.len / 9);
+        m.x += m.vx * n; m.y += m.vy * n; m.life -= 0.0125 * n;
+        if(m.life <= 0 || m.x < -220 || m.x > W + 220 || m.y > H + 120){ shooting.splice(j, 1); continue; }
+        var nx = m.x - m.vx * (m.len / 9), ny = m.y - m.vy * (m.len / 9);
         var g = ctx.createLinearGradient(m.x, m.y, nx, ny);
         g.addColorStop(0, 'rgba(255,246,220,' + (m.life * 0.85).toFixed(3) + ')');
         g.addColorStop(1, 'rgba(201,168,76,0)');
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(m.x, m.y);
-        ctx.lineTo(nx, ny);
-        ctx.stroke();
+        ctx.strokeStyle = g; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(nx, ny); ctx.stroke();
       }
-
-      requestAnimationFrame(draw);
     }
 
     resize();
-
-    var rT;
-    window.addEventListener('resize', function(){
-      clearTimeout(rT);
-      rT = setTimeout(resize, 160);
-    }, {passive:true});
-    window.addEventListener('orientationchange', function(){
-      setTimeout(resize, 260);
+    var loop = S.loop(draw, function(){
+      return shooting.length || ripples.length ? 60 : (Date.now() - movedAt < 900 ? 30 : 20);
     });
+    function resized(){ var w0 = cvs.width, h0 = cvs.height; resize(); if(cvs.width !== w0 || cvs.height !== h0) loop.still(); }
+    var rT;
+    window.addEventListener('resize', function(){ clearTimeout(rT); rT = setTimeout(resized, 160); }, {passive:true});
+    window.addEventListener('orientationchange', function(){ setTimeout(resized, 260); });
 
-    // Pointer parallax — canvas has pointer-events:none, so listen on window.
+    // Pointer parallax and constellation — the sheet ignores the pointer, so listen on window.
     if(!reduce){
       window.addEventListener('mousemove', function(e){
         tx = (e.clientX / W - 0.5) * 26;
         ty = (e.clientY / H - 0.5) * 26;
+        mx = e.clientX; my = e.clientY; movedAt = Date.now();
       }, {passive:true});
-
+      document.documentElement.addEventListener('mouseleave', function(){ mx = my = -9999; });
       // Touch drag gives the same parallax on phones.
       window.addEventListener('touchmove', function(e){
         if(!e.touches || !e.touches.length) return;
@@ -5177,68 +5206,40 @@ footer{
         ty = (e.touches[0].clientY / H - 0.5) * 20;
       }, {passive:true});
     }
-
     // Tap / click anywhere sends a ripple through the sky.
-    window.addEventListener('pointerdown', function(e){
-      addRipple(e.clientX, e.clientY);
-    }, {passive:true});
-
-    // Pause when the tab is hidden — saves battery on phones.
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden){
-        running = false;
-      } else if(!running){
-        running = true;
-        requestAnimationFrame(draw);
-      }
-    });
-
-    requestAnimationFrame(draw);
+    window.addEventListener('pointerdown', function(e){ addRipple(e.clientX, e.clientY); loop.wake(); }, {passive:true});
   }
 
   /* ─────────────────────────────────────────────────────
      3 · SCROLL REVEAL
      ───────────────────────────────────────────────────── */
-  var revealables = document.querySelectorAll('.reveal, .chapter, .part, .section');
-  if('IntersectionObserver' in window && !reduce){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          en.target.classList.add('vis');
-          io.unobserve(en.target);
-        }
-      });
-    }, {threshold:0.04, rootMargin:'0px 0px -30px 0px'});
-
-    Array.prototype.forEach.call(revealables, function(el){
-      el.classList.add('reveal');
-      io.observe(el);
-    });
-  } else {
-    Array.prototype.forEach.call(revealables, function(el){
-      el.classList.add('reveal','vis');
-    });
-  }
+  S.reveal(document.querySelectorAll('.reveal, .part'));
+  S.ambient('.part,.verdict,.hero-scroll');
+  S.gilt('.hdr-brand-title,.hero-title em', 9000);
 
   /* ─────────────────────────────────────────────────────
      4 · READING PROGRESS + BACK-TO-TOP
      ───────────────────────────────────────────────────── */
   var fill  = document.getElementById('ribbon-fill');
   var toTop = document.getElementById('totop');
-  var ticking = false;
+  var ticking = false, past = null, spots = null;
 
   function onScroll(){
+    if(!spots) spots = S.tops(parts.map(function(q){ return q.el; }).concat(eraNodes.map(function(q){ return q.el; }), [document.getElementById('chx-end')]));
     var doc = document.documentElement;
-    var max = (doc.scrollHeight - doc.clientHeight);
     var y   = window.pageYOffset || doc.scrollTop || 0;
-    var pct = max > 0 ? (y / max) * 100 : 0;
-    if(pct < 0) pct = 0;
-    if(pct > 100) pct = 100;
-    if(fill) fill.style.width = pct + '%';
-    if(toTop) toTop.classList.toggle('show', y > 700);
-    updateSubnav(y);
-    updateEra();
-    if(focusBtn) focusBtn.classList.toggle('show', y > 700);
+    // read first (from the kept positions), then write: nothing is measured twice
+    var tops = spots(), last = tops.length - 1;
+    var max = tops[last] - window.innerHeight;
+    var k   = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    if(fill) fill.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+    if((y > 700) !== past){
+      past = y > 700;
+      if(toTop) toTop.classList.toggle('show', past);
+      if(focusBtn) focusBtn.classList.toggle('show', past);
+    }
+    updateSubnav(y, tops);
+    updateEra(y, tops);
     ticking = false;
   }
 
@@ -5270,15 +5271,12 @@ footer{
   });
 
   var lastActive = null;
-  function updateSubnav(y){
+  function updateSubnav(y, tops){
     if(!parts.length) return;
     var current = parts[0];
-    // getBoundingClientRect is viewport-relative and therefore always correct.
-    // offsetTop would be measured against <main>, which is position:relative,
-    // and would be wrong by the full height of the hero and contents.
-    var probe = window.innerHeight * 0.32;
+    var probe = y + window.innerHeight * 0.32;
     for(var i = 0; i < parts.length; i++){
-      if(parts[i].el.getBoundingClientRect().top <= probe) current = parts[i];
+      if(tops[i] <= probe) current = parts[i];
     }
     if(current !== lastActive){
       if(lastActive) lastActive.link.classList.remove('on');
@@ -5333,85 +5331,6 @@ footer{
     onScroll();
   });
 
-
-  /* ═════════════════════════════════════════════════════
-     7 · CONSTELLATION WEB
-     Faint lines knit between stars near the pointer.
-     Draws on its own canvas so the starfield stays cheap.
-     ═════════════════════════════════════════════════════ */
-  var lc = document.getElementById('links');
-  var lctx = lc && lc.getContext ? lc.getContext('2d') : null;
-  if(lctx && !reduce){
-    var lW=0, lH=0, lDPR=1, mx=-9999, my=-9999, lRun=true;
-    var REACH = 132;
-
-    function lResize(){
-      lDPR = Math.min(window.devicePixelRatio || 1, 2);
-      lW = window.innerWidth; lH = window.innerHeight;
-      lc.width = Math.round(lW*lDPR); lc.height = Math.round(lH*lDPR);
-      lc.style.width = lW+'px'; lc.style.height = lH+'px';
-      lctx.setTransform(lDPR,0,0,lDPR,0,0);
-    }
-    lResize();
-
-    var lrT;
-    window.addEventListener('resize', function(){
-      clearTimeout(lrT); lrT = setTimeout(lResize, 160);
-    }, {passive:true});
-    window.addEventListener('orientationchange', function(){ setTimeout(lResize, 260); });
-
-    window.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; }, {passive:true});
-    window.addEventListener('mouseout',  function(){ mx=-9999; my=-9999; }, {passive:true});
-    window.addEventListener('touchmove', function(e){
-      if(e.touches && e.touches.length){ mx=e.touches[0].clientX; my=e.touches[0].clientY; }
-    }, {passive:true});
-    window.addEventListener('touchend', function(){
-      setTimeout(function(){ mx=-9999; my=-9999; }, 900);
-    }, {passive:true});
-
-    function drawLinks(){
-      if(!lRun) return;
-      lctx.clearRect(0,0,lW,lH);
-
-      if(mx > -9000 && window.__stars){
-        var near = [], sArr = window.__stars, off = window.__starOffset || {x:0,y:0};
-        for(var i=0;i<sArr.length;i++){
-          var st = sArr[i];
-          var sx = st.x + off.x*(0.25+st.depth*1.5);
-          var sy = st.y + off.y*(0.25+st.depth*1.5);
-          var dx = sx-mx, dy = sy-my;
-          if(dx*dx+dy*dy < REACH*REACH){ near.push({x:sx,y:sy}); if(near.length>13) break; }
-        }
-        // pointer to star
-        for(var a=0;a<near.length;a++){
-          var d = Math.sqrt((near[a].x-mx)*(near[a].x-mx)+(near[a].y-my)*(near[a].y-my));
-          var al = (1-d/REACH)*0.4;
-          if(al<=0.01) continue;
-          lctx.strokeStyle='rgba(201,168,76,'+al.toFixed(3)+')';
-          lctx.lineWidth=0.6;
-          lctx.beginPath(); lctx.moveTo(mx,my); lctx.lineTo(near[a].x,near[a].y); lctx.stroke();
-        }
-        // star to star
-        for(var b=0;b<near.length;b++){
-          for(var c=b+1;c<near.length;c++){
-            var ddx=near[b].x-near[c].x, ddy=near[b].y-near[c].y;
-            var dd=Math.sqrt(ddx*ddx+ddy*ddy);
-            if(dd>REACH*0.82) continue;
-            var al2=(1-dd/(REACH*0.82))*0.19;
-            lctx.strokeStyle='rgba(232,201,122,'+al2.toFixed(3)+')';
-            lctx.lineWidth=0.5;
-            lctx.beginPath(); lctx.moveTo(near[b].x,near[b].y); lctx.lineTo(near[c].x,near[c].y); lctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(drawLinks);
-    }
-    document.addEventListener('visibilitychange', function(){
-      if(document.hidden){ lRun=false; }
-      else if(!lRun){ lRun=true; requestAnimationFrame(drawLinks); }
-    });
-    requestAnimationFrame(drawLinks);
-  }
 
   /* ═════════════════════════════════════════════════════
      8 · DEEP-TIME RAIL + ERA READOUT
@@ -5486,21 +5405,20 @@ footer{
     });
   }
 
-  var lastEra = null;
-  function updateEra(){
+  var lastEra = null, eraOn = null;
+  function updateEra(y, tops){
     if(!eraNodes || !eraNodes.length) return;
-    var probe = window.innerHeight * 0.42;
-    var cur = eraNodes[0], found = false;
+    var probe = y + window.innerHeight * 0.42;
+    var cur = eraNodes[0];
     for(var i=0;i<eraNodes.length;i++){
-      if(eraNodes[i].el.getBoundingClientRect().top <= probe){ cur = eraNodes[i]; found = true; }
+      if(tops[parts.length + i] <= probe) cur = eraNodes[i];
     }
-    var y = window.pageYOffset || 0;
-    if(eraBox) eraBox.classList.toggle('show', y > 620);
+    if((y > 620) !== eraOn){ eraOn = y > 620; if(eraBox) eraBox.classList.toggle('show', eraOn); }
     if(cur === lastEra) return;
     lastEra = cur;
     if(eraWhen) eraWhen.textContent = cur.when;
     if(eraWhat) eraWhat.textContent = cur.what;
-    if(railMark) railMark.style.top = (16 + cur.pos*68) + 'vh';
+    if(railMark){ railMark.style.top = '0'; railMark.style.transform = 'translateY(calc(' + (16 + cur.pos*68) + 'vh - 50%))'; }
   }
 
   /* ═════════════════════════════════════════════════════
@@ -5612,13 +5530,10 @@ footer{
   /* ═════════════════════════════════════════════════════
      11 · AURORA CYCLE
      Six kinds of northern light. Each arrives, holds for a
-     spell, then withdraws and another takes its place.
-     Only CSS custom properties change, so every transition
-     runs on the compositor rather than the main thread.
+     spell, then withdraws and another takes its place. The
+     curtains are painted on the star sheet (section 2) by
+     the shared kit in the head of the page.
      ═════════════════════════════════════════════════════ */
-  var auroraEl = document.getElementById('aurora');
-  var coronaEl = document.getElementById('corona');
-
   var AURORAS = [
     // name              band 1 (emerald/teal)  band 2 (violet/rose)   band 3 (blue/gold)   intensities
     ['Boreal',           '64,196,168',          '96,120,214',          '72,150,220',        [.19,.14,.12]],
@@ -5628,62 +5543,50 @@ footer{
     ['Rose Veil',        '212,118,158',         '154,106,208',         '96,140,208',        [.14,.13,.11]],
     ['Ice Fire',         '96,226,206',          '206,96,168',          '68,132,224',        [.18,.14,.12]]
   ];
+  (function(){
+    var au = AURORAS[Math.floor(Math.random() * AURORAS.length)], lit = 0, crown = 0, timer = null;
+    function col(i){ return function(){ return au[i]; }; }
+    function str(i, k){ return function(){ return au[4][i] * k; }; }
+    var narrow = window.innerWidth <= 720;
+    var bands = [
+      {box:[-.14,-.08,1.28,.62], dur:52, alt:true, el:[[.24,.34,.42,.34,.66,col(1),str(0,1)],[.58,.20,.30,.26,.68,col(1),str(0,.72)]],
+       keys:[[0,-.04,0,1,1,-5,1],[.5,.03,.025,1,1.28,4,1],[1,.06,-.015,1,.86,-2,1]]},
+      {box:[-.14,.02,1.28,.56], dur:67, alt:true, el:[[.72,.40,.38,.30,.66,col(2),str(1,1)],[.40,.24,.26,.22,.68,col(2),str(1,.66)]],
+       keys:[[0,.05,.01,1,.92,6,1],[.5,-.03,-.02,1,1.34,-6,1],[1,-.06,.02,1,1.05,3,1]]},
+      {box:[-.14,-.04,1.28,.74], dur:83, alt:true, el:[[.48,.26,.54,.20,.70,col(3),str(2,1)]],
+       keys:[[0,0,-.02,1,1.1,0,1],[.5,-.05,.01,1.14,.82,0,1],[1,.04,.03,.94,1.22,0,1]]}
+    ];
+    // A fourth, low band that answers from the horizon.
+    if(!narrow) bands.push({box:[-.14,.70,1.28,.44], dur:96, alt:true, el:[[.62,.62,.46,.26,.70,col(1),str(0,.5)],[.26,.70,.34,.20,.72,col(3),str(2,.6)]],
+       keys:[[0,.03,0,1,1,4,1],[.5,-.04,-.02,1,1.2,-5,1],[1,-.01,.02,1,.9,2,1]]});
+    var paint = S.curtains(bands);
+    // Corona — a rare, slow brightening across the whole sky.
+    var paintCrown = S.curtains([{box:[0,0,1,1], dur:60, el:[[.5,-.12,1.3,.6,.6,'190,235,225',.16]], keys:[[0,0,0,1,1,0,1],[1,0,0,1,1,0,1]]}]);
+    var rise = S.ease(0, 5.5), riseCrown = S.ease(0, 4.5), top = narrow ? .72 : 1;
+    window.__chxAurora = function(ctx, W, H, still){
+      paint(ctx, W, H, still ? top : rise(lit) * top, still);
+      if(!still) paintCrown(ctx, W, H, riseCrown(crown), false);
+    };
+    if(reduce) return;                         // reduced motion: one calm, static display
 
-  if(auroraEl && !reduce){
-    var auIdx = Math.floor(Math.random() * AURORAS.length);
-    var auTimer = null;
-
-    function paintAurora(i){
-      var a = AURORAS[i];
-      auroraEl.style.setProperty('--a1', a[1]);
-      auroraEl.style.setProperty('--a2', a[2]);
-      auroraEl.style.setProperty('--a3', a[3]);
-      auroraEl.style.setProperty('--i1', a[4][0]);
-      auroraEl.style.setProperty('--i2', a[4][1]);
-      auroraEl.style.setProperty('--i3', a[4][2]);
-      auroraEl.setAttribute('data-aurora', a[0]);
-    }
-
-    function auroraCycle(){
-      // Withdraw.
-      auroraEl.classList.remove('lit');
-      if(coronaEl) coronaEl.classList.remove('lit');
-
-      auTimer = setTimeout(function(){
+    function cycle(){
+      lit = 0; crown = 0;                      // withdraw
+      timer = setTimeout(function(){
         // Swap while dark, so no colour ever cross-fades mid-air.
-        auIdx = (auIdx + 1 + Math.floor(Math.random() * (AURORAS.length - 1))) % AURORAS.length;
-        paintAurora(auIdx);
-
-        auTimer = setTimeout(function(){
-          auroraEl.classList.add('lit');
-          // Roughly one display in four brings a corona with it.
-          if(coronaEl && Math.random() < 0.26){
-            setTimeout(function(){ coronaEl.classList.add('lit'); }, 4200);
-            setTimeout(function(){ coronaEl.classList.remove('lit'); }, 17000);
-          }
-          // Hold 24–40s, then withdraw again.
-          auTimer = setTimeout(auroraCycle, 24000 + Math.random() * 16000);
-        }, 900);
-      }, 6000);
+        var next; do { next = AURORAS[Math.floor(Math.random() * AURORAS.length)]; } while(next === au);
+        au = next; lit = 1;
+        // Roughly one display in four brings a corona with it.
+        if(Math.random() < 0.26){ setTimeout(function(){ crown = 1; }, 4200); setTimeout(function(){ crown = 0; }, 17000); }
+        timer = setTimeout(cycle, 24000 + Math.random() * 16000);
+      }, 6900);
     }
-
-    paintAurora(auIdx);
-    setTimeout(function(){ auroraEl.classList.add('lit'); }, 700);
-    auTimer = setTimeout(auroraCycle, 26000);
-
-    // Stop the chain when the tab is hidden; restart on return.
+    setTimeout(function(){ lit = 1; }, 700);
+    timer = setTimeout(cycle, 26000);
     document.addEventListener('visibilitychange', function(){
-      if(document.hidden){
-        clearTimeout(auTimer);
-      } else {
-        clearTimeout(auTimer);
-        auTimer = setTimeout(auroraCycle, 6000);
-      }
+      clearTimeout(timer);
+      if(!document.hidden) timer = setTimeout(cycle, 6000);
     });
-  } else if(auroraEl){
-    // Reduced motion: one calm, static display.
-    auroraEl.classList.add('lit');
-  }
+  })();
 
   /* ═════════════════════════════════════════════════════
      12 · SCROLL VELOCITY -> METEOR RATE

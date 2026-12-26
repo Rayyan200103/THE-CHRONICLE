@@ -27,9 +27,11 @@
    (served by Netlify at /aboutme) opens offline too.
    v7 (5 Nov 2026): the tracker's country answer (/cc and app/cc.txt) always goes to
    the network and is never saved, since it differs for every reader.
+   v8 (6 Nov 2026): the new companion page, Adam & Hawwa's Lineage
+   (adam_hawwa_lineage.html), is kept for offline reading.
    ═══════════════════════════════════════════════════════════════════════ */
 
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CORE    = 'chronicles-core-'    + VERSION;   // pages + app shell
 const FONTS   = 'chronicles-fonts-'   + VERSION;   // Google Fonts (CSS + files)
 const KEEP    = [CORE, FONTS];
@@ -40,6 +42,7 @@ const PRECACHE = [
   './',
   'index.html',
   'before_adam.html',
+  'adam_hawwa_lineage.html',
   'karbala.html',
   'comparative_religion.html',
   'AboutMe.html',

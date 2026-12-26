@@ -380,6 +380,15 @@
     if (p === 'aboutme') return 'about';
     return null;
   }
+  // Pages whose own tally is sent on its own, after the opening is counted. The
+  // database accepts only page names written into its rules; a page added later
+  // (Adam & Hawwa's Lineage, 7 November 2026) is counted in every other tally at
+  // once and in its own row as soon as its name is added to the rules.
+  function pageKey2() {
+    var p = PAGE.toLowerCase().replace(/\.html?$/, '');
+    if (p === 'adam_hawwa_lineage') return 'lineage';
+    return null;
+  }
 
   function sourceKey() {
     try {
@@ -539,7 +548,13 @@
       credentials: 'omit',
       keepalive: !!leaving
     }).then(function (r) {
-      if (r.ok) return 'ok';
+      if (r.ok) {
+        if (v.page2) {
+          var pb = {}; pb['p/' + v.page2] = { '.sv': { increment: 1 } };
+          try { fetch(trk.base + '/v1.json?print=silent', { method: 'PATCH', body: JSON.stringify(pb), cache: 'no-store', credentials: 'omit', keepalive: !!leaving }).catch(function () {}); } catch (e) {}
+        }
+        return 'ok';
+      }
       // 401/403: the database refused (rules not published yet) — retrying won't help.
       return (r.status === 401 || r.status === 403) ? 'refused' : 'retry';
     }, function () { return 'retry'; });
@@ -626,6 +641,7 @@
     var v = {
       t: Date.now(),
       page: pageKey(),
+      page2: pageKey2(),
       src: sourceKey(),
       dev: deviceKey(),
       app: standalone,
